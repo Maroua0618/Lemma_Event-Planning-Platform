@@ -11,7 +11,7 @@ body {
   line-height: 1.6;
 }
 
-/* Header Section - Hero section with background image */
+/* Header Section*/
 .header {
   background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
     url("photos/graduation_pose.jpg");
@@ -129,11 +129,11 @@ body {
 .quote {
   display: block;
   font-weight: bold;
-  color: #666; /* Slightly darker color for better contrast */
-  font-size: 1rem; /* Increase font size */
-  line-height: 0.8; /* Improve readability */
+  color: #666; 
+  font-size: 1rem; 
+  line-height: 0.8; 
   padding: 10px 15px; /* Increase padding for a more spacious look */
-  margin-bottom: 10px; /* Increase bottom margin for spacing */
+  margin-bottom: 10px; 
   border-left: 5px solid #a87b7b; /* Visual marker for quotes */
 }
 
