@@ -1,3 +1,4 @@
+/* Global Styles - Resets and ensures uniformity */
 * {
   margin: 0;
   padding: 0;
@@ -6,13 +7,14 @@
 }
 
 body {
-  background-color: #ffffff;
+  background-color: #f3efec;
   line-height: 1.6;
 }
 
-/* Header Section */
+/* Header Section - Hero section with background image */
 .header {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url("photos/graduation_pose.jpg");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+    url("photos/graduation_pose.jpg");
   background-size: cover;
   background-position: center;
   height: 500px;
@@ -28,16 +30,17 @@ body {
   text-transform: uppercase;
   letter-spacing: 2px;
   font-weight: 300;
+  text-align: center;
 }
 
-/* Services Section */
+/* Services Section - Container for service cards */
 .Services {
   max-width: 1200px;
   margin: 0 auto;
   padding: 40px 20px;
 }
 
-/* Individual Service Cards */
+/* Service Cards - Positioning and layout */
 .section {
   position: relative;
   margin-bottom: 100px;
@@ -50,7 +53,7 @@ body {
   justify-content: flex-start;
 }
 
-/* Modifications pour les images */
+/* Styling images inside sections */
 .section img {
   width: 45%;
   height: 300px;
@@ -59,10 +62,10 @@ body {
   top: 0;
   left: 0;
   z-index: 1;
-  border-radius: 15px; /* Ajoute des coins arrondis */
-  padding: 8px; /* Crée un espace pour le cadre */
-  background-color: white; /* Couleur du cadre */
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Ajoute une ombre légère */
+  border-radius: 15px;
+  padding: 8px;
+  background-color: white;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 .section:nth-child(even) img {
@@ -70,23 +73,25 @@ body {
   right: 0;
 }
 
+/* Content styling inside each service card */
 .content {
   width: 70%;
-  background-color: #f9f3f3;
+  background-color: #e6ded8;
   padding: 40px;
   margin-top: 50px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 15px;
 }
 
 .content h2 {
-  color: #3c3c3c;
-  font-size: 1.8rem;
+  color: #69594e;
+  font-size: 2rem;
   font-weight: 300;
   margin-bottom: 20px;
   letter-spacing: 1px;
 }
 
-/* Styles spécifiques pour les sections paires */
+/* Adjustments for even sections */
 .section:nth-child(even) .content {
   text-align: left;
   padding-left: 2cm;
@@ -99,6 +104,7 @@ body {
   line-height: 1.6;
 }
 
+/* Adjustments for odd sections */
 .section:nth-child(odd) .content p {
   color: #666;
   font-size: 0.95rem;
@@ -114,14 +120,29 @@ body {
   line-height: 1.6;
 }
 
+/* Left-align heading for odd sections */
 .section:nth-child(odd) .content h2 {
   margin-left: 5cm;
 }
 
+/* Styling for quotes */
+.quote {
+  display: block;
+  font-weight: bold;
+  color: #666; /* Slightly darker color for better contrast */
+  font-size: 1rem; /* Increase font size */
+  line-height: 0.8; /* Improve readability */
+  padding: 10px 15px; /* Increase padding for a more spacious look */
+  margin-bottom: 10px; /* Increase bottom margin for spacing */
+  border-left: 5px solid #a87b7b; /* Visual marker for quotes */
+}
+
+/* Link adjustments for odd sections */
 .section:nth-child(odd) .content a {
   margin-left: 5cm;
 }
 
+/* General link styling */
 .content a {
   color: #a87b7b;
   text-decoration: none;
@@ -135,35 +156,75 @@ body {
   color: #805959;
 }
 
-/* Responsive Design */
-@media (max-width: 968px) {
-  .section {
-    flex-direction: column;
-    margin-bottom: 60px;
-    height: auto;
-  }
-
-  .section img {
-    width: 100%;
-    height: 250px;
-    position: relative;
+/* Responsive Design - Adjustments for smaller screens */
+@media (max-width: 1200px) {
+  .Services {
+    padding: 40px 40px;
   }
 
   .content {
-    width: 90%;
-    margin: 20px auto 0;
-    text-align: left;
+    width: 60%;
+  }
+
+  .section img {
+    width: 40%;
+  }
+}
+
+@media (max-width: 992px) {
+  .content {
+    width: 55%;
+  }
+
+  .section img {
+    width: 45%;
+  }
+
+  .section:nth-child(even) .content p,
+  .section:nth-child(odd) .content p,
+  .section:nth-child(odd) .content h2,
+  .section:nth-child(odd) .content a {
+    margin-left: 0;
+    margin-right: 0;
   }
 
   .section:nth-child(even) .content {
+    padding-left: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .Event_Name h1 {
+    font-size: 3rem;
+  }
+
+  .section {
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 60px;
+  }
+
+  .section img {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    margin-bottom: 20px;
+  }
+
+  .content {
+    width: 100%;
+    margin-top: 0;
+    padding: 30px;
+  }
+
+  .section:nth-child(even) .content,
+  .section:nth-child(odd) .content {
     text-align: left;
+    padding-left: 30px;
   }
+}
 
-  .section:nth-child(even) img {
-    right: auto;
-    left: 0;
-  }
-
+@media (max-width: 576px) {
   .header {
     height: 300px;
   }
