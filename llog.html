@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="llog.css">
+
+</head>
+
+<body>
+
+    <!--general sign-->
+    <div class="generalSign" id="generalSign">
+        <div class="genrsing sign-up">
+            <form>
+                <h1>Create Account</h1>
+                <input type="text" placeholder="Name">
+                <input type="email" name="user_email" placeholder="Enter Your Email" required>
+                <input type="password" name="user_password" class="passwordEye" id="passEye" placeholder="Enter Your Password" required minlength="8">
+                <select name="role" id="role" class="input-style">
+                    <option value="user">User</option>
+                    <option value="provider">Service Provider</option>
+                </select>
+                <input type="submit" value="Submit">
+            </form>
+<!--             
+            <style>
+                .input-style {
+                    width: 100%;
+                    /* Adjust width as needed */
+                    padding: 8px;
+                    /* Same padding for consistency */
+                    font-size: 16px;
+                    /* Same font size for consistency */
+                    border: 1px solid #ccc;
+                    /* Same border style */
+                    border-radius: 4px;
+                    /* Same border radius */
+                    box-sizing: border-box;
+                    /* Ensures padding is included in width */
+                }
+            
+                select.input-style {
+                    -webkit-appearance: none;
+                    /* Remove default styling in WebKit browsers */
+                    -moz-appearance: none;
+                    /* Remove default styling in Firefox */
+                    appearance: none;
+                    /* Remove default styling in other browsers */
+                    background: white url('data:image/png;base64,...') no-repeat right;
+                    /* Optional: Custom arrow */
+                    background-size: 12px;
+                    /* Adjust size of the arrow */
+                    padding-right: 30px;
+                    /* Adjust padding to accommodate the arrow */
+                }
+            </style> -->
+
+                <button>Sign Up</button>
+            </form>
+        </div>
+        <div class="genrsing sign-in">
+            <form>
+                <h1>Sign In</h1>
+                <input type="email" name="user_email" placeholder="Enter Your Email" required>
+                <input type="password" name="user_password" placeholder="Enter Your Password" required minlength="8">
+                <lin rel=""
+                <a href="#">Forget Your Password?</a>
+                <button>Sign In</button>
+            </form>
+            <!-- swap animation -->
+        </div>
+        <div class="generalSwap">
+            <!-- swap left -->
+            <div class="swap">
+                <div class="genswap swap-left">
+                    <h1>Welcome Back!</h1>
+                    <p>Welcome back to Lemma! Log in to access all our features and continue enjoying your event
+                        planning
+                        experience!</p>
+                    <button class="hidden" id="login">Sign In</button>
+                </div>
+                <div class="genswap swap-right">
+                    <h1>Excited to Have You Join Us!</h1>
+                    <p>Become a part of Lemma by creating your profile, and enjoy full access to all our features!</p>
+                    <button class="hidden" id="logup">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="llog.js"></script>
+</body>
+
+</html>
