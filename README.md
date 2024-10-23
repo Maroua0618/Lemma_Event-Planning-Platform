@@ -1,46 +1,6 @@
 
 # Lemma / لمة - Event management website
-# Description
-**Lemma/لمَّة** is an Algerian online platform designed to help users plan and organize various events (weddings, graduation parties, etc.) by connecting them with service providers like photographers, decorators, and pastry chefs.
-
-## Key Features:
-
-1. **Messaging:** Enables communication between event hosts, service providers, and platform owners.
-2. **Rating & Feedback:** Users rate and review service providers to guide others.
-3. **Search:** Search and filter providers by service type, location, price, and more.
-4. **Service Samples:** Providers upload images showcasing their work.
-5. **Log In/Sign Up:** Manage accounts, events, and vendor connections.
-6. **Payment Integration:** Secure payment processing for bookings.
-7. **Personalized Services:** Hosts request customized services tailored to their needs.
-8. **Filtering:** Narrow down service provider lists by various criteria.
-
-## Target Audience:,
-
-- **Individuals**: People planning events (age 15+, both genders, from urban and rural areas in Algeria).
-- **Service Providers**: Project owners and startups (e.g., photographers, decorators) looking to promote their services.
-
-## Purpose:
-
-- **For Event Hosts**: Simplify the event planning process by offering easy access to service providers and comparison tools.
-- **For Service Providers**: Advertise products and services to a broad audience.
-
-## Why Use Lemma:
-
-- **For Event Hosts**:
-- Efficiently manage event planning.
-- Compare and choose from a wide range of service providers.
-- View service samples and read reviews to make informed decisions.
-
-- **For Service Providers**:
-- Advertise products and services to a broad audience.
-- Expand business opportunities by showcasing work, gathering customer feedback, and connecting with potential clients.
-
-Here’s a tailored README file for Lemma/لمَّة based on the provided details:
-
----
-
-# Lemma/لمَّة README
-
+## Description
 Lemma/لمَّة is an Algerian online platform that helps users plan and organize various events, such as weddings, graduation parties, and corporate gatherings, by connecting them with local service providers. These providers include photographers, decorators, pastry chefs, and more, offering services to create memorable experiences.
 
 ## Key Features
