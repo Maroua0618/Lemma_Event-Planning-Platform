@@ -1,6 +1,6 @@
 
-# " Lemma / لمة " an event management website
-# Lemma/لمَّة README
+# Lemma / لمة - Event management website
+# Description
 **Lemma/لمَّة** is an Algerian online platform designed to help users plan and organize various events (weddings, graduation parties, etc.) by connecting them with service providers like photographers, decorators, and pastry chefs.
 
 ## Key Features:
