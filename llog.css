@@ -1,10 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
-
 * {
+    -webkit-box-sizing: border-box;/* Ensures padding and border are included in the total width and height */
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Montserrat', sans-serif;
+    font-family: serif;
 }
 
 
@@ -17,19 +16,20 @@ body {
     height: 100vh;
 }
 
+
 .generalSign {
     background-color: #fff;
-    border-radius: 30px;
+    border-radius: px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
     position: relative;
-    overflow: hidden;
     width: 768px;
     max-width: 100%;
     min-height: 480px;
+
 }
 
 .generalSign p {
-    font-size: 14px;
+    font-size: 16px;
     line-height: 20px;
     letter-spacing: 0.3px;
     margin: 20px 0;
@@ -37,8 +37,9 @@ body {
 
 
 .generalSign a {
+
     color: #333;
-    font-size: 13px;
+    font-size: 15px;
     text-decoration: none;
     margin: 15px 0 10px;
 }
@@ -73,19 +74,21 @@ body {
     height: 100%;
 }
 
-.generalSign input {
+.generalSign input,
+.userType {
+    color: #7b7878;
     background-color: #eee;
     border: none;
     margin: 8px 0;
     padding: 10px 15px;
-    font-size: 13px;
+    font-size: 15px;
     border-radius: 8px;
     width: 100%;
     outline: none;
 }
 
-.genrsing{
-    position: absolute;
+.genrsing {
+    position: absolute;/* Positioning for swapping effect */
     top: 0;
     height: 100%;
     transition: all 0.6s ease-in-out;
@@ -159,14 +162,15 @@ body {
     height: 100%;
     width: 200%;
     transform: translateX(0);
+    /* Animation for smooth transition */
     transition: all 0.6s ease-in-out;
 }
 
-.generalSign.active .swap {
+.generalSign.active .swap {/* Move swap area into view */
     transform: translateX(50%);
 }
 
-.genswap{
+.genswap {
     position: absolute;
     width: 50%;
     height: 100%;
@@ -182,6 +186,7 @@ body {
 }
 
 .swap-left {
+/* Move out of view */
     transform: translateX(-200%);
 }
 
@@ -191,9 +196,11 @@ body {
 
 .swap-right {
     right: 0;
+    /* Reset position */
     transform: translateX(0);
 }
 
 .generalSign.active .swap-right {
+/* Move out of view on activation */
     transform: translateX(200%);
 }
