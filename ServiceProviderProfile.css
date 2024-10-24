@@ -183,3 +183,21 @@ input[type="text"] {
 .checked {
     color: orange;
 }
+.iconee {
+    display: flex;
+    /* Use flexbox for better alignment */
+    align-items: center;
+    /* Center items vertically */
+    justify-content: center;
+}
+
+.icon {
+    height: 25px;
+    width: 25px;
+    margin-right: 8px;
+    /* Add some space between the icon and text */
+}
+
+.iconParagraphe {
+    display: inline;
+}
