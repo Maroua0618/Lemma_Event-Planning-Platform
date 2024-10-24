@@ -1,0 +1,201 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: serif;
+}
+
+body {
+    background-color: #eadfd8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 10px;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.outer-container {
+    background-color: #d5bdac;
+    border-radius: 15px;
+    padding: 1px;
+    color: #5b4a3e;
+    max-height: 100vh;
+    overflow: auto;
+    /* Allow scrolling for overflow */
+    width: 100%;
+    /* Ensuring full width of outer container */
+    max-width: 900px;
+    /* Limit the width */
+}
+
+.container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    background-color: #fff;
+    border-radius: 10px;
+    height: 500px;
+    /* Maintain original height */
+}
+
+.profile-sidebar {
+    flex:1 1  5%;
+    /* Adjusted to 15% to make it narrower */
+    background-color: #837062;
+    color: white;
+    text-align: center;
+    padding: 30px 10px;
+    border-radius: 10px 50px 50px 10px;
+}
+
+.profile-pic {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    object-fit: cover;
+}
+
+.name {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.email {
+    font-size: 0.9em;
+    color: #ddd;
+    overflow-wrap: break-word;
+}
+
+.profile-content,
+.experience-section {
+    flex: 1;
+    /* Allow flexible growth for content */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    /* Align content to the top */
+    align-items: center;
+    /* Center horizontally */
+}
+
+.profile-content h2,
+.experience-section h2 {
+    font-size: 1.4em;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.form-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.form-group {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 2px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 6px;
+    font-size: 0.8em;
+    border: 2px solid #837062;
+    border-radius: 5px;
+}
+
+.button {
+    background-color: #9e8675;
+    color: #fff;
+    font-size: 12px;
+    padding: 10px 45px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin: 20px;
+    /* Adjusted button margins */
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: #7c6a58;
+}
+
+@media screen and (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        /* Stack sections on smaller screens */
+        height: auto;
+        /* Allow auto height for flexibility */
+    }
+
+    .profile-sidebar {
+        flex: 1 1 25%;
+        /* Slightly wider on small screens, 25% */
+        display: block;
+        /* Make sure it displays as a block */
+    }
+
+    .profile-content,
+    .experience-section {
+        width: 100%;
+        /* Full width for smaller screens */
+        margin: 10px 0;
+    }
+
+    .button {
+        margin: 20px;
+        /* Adjust button margins for small screens */
+    }
+}
+
+.pic2 {
+    width: 140px;
+    height: 140px;
+    border-radius: 30px;
+}
+
+.proDetails {
+    padding: 7px;
+    margin: 0px 10px;
+    outline: 3px solid #805332;
+    width: fit-content;
+    align-items: center;
+    border-radius: 5px;
+}
+.iconee {
+    display: flex;
+    /* Use flexbox for better alignment */
+    align-items: center;
+    /* Center items vertically */
+    justify-content: center;
+}
+.icon {
+    height: 25px;
+    width: 25px;
+    margin-right: 8px;
+    /* Add some space between the icon and text */
+}
+
+.iconParagraphe {
+    display: inline;
+}
