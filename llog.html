@@ -1,68 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="llog.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="llog.css" />
     <title>Sign In</title>
+  </head>
 
-</head>
-
-<body>
-
+  <body>
     <!--general sign-->
     <div class="generalSign" id="generalSign">
-        <div class="genrsing sign-up">
-            <form>
-                <h1>Create Account</h1>
-                <input type="text" placeholder="Name">
-                <input type="email" name="user_email" placeholder="Enter Your Email" required>
-                <input type="password" name="user_password" class="passwordEye" id="passEye" placeholder="Enter Your Password" required minlength="8">
-                <select for="userType" id="userType" name="userType" class="userType" placeholder="Type Of User" required>
-                <optgroup>
-                    <option value="" selected  hidden>Choose your type</option>
-                    <option value="1">Service Provider</option>
-                    <option value="2">User</option>
-                </optgroup>
-                </select>
-                 <button>Sign Up</button>
-
-            </form>
+      <div class="genrsing sign-up">
+        <form>
+          <h1>Create Account</h1>
+          <input type="text" placeholder="Name" />
+          <input
+            type="email"
+            name="user_email"
+            placeholder="Enter Your Email"
+            required
+          />
+          <input
+            type="password"
+            name="user_password"
+            class="passwordEye"
+            id="passEye"
+            placeholder="Enter Your Password"
+            required
+            minlength="8"
+          />
+          <select
+            for="userType"
+            id="userType"
+            name="userType"
+            class="userType"
+            placeholder="Type Of User"
+            required
+          >
+            <optgroup>
+              <option value="" selected hidden>Choose your type</option>
+              <option value="1">Service Provider</option>
+              <option value="2">User</option>
+            </optgroup>
+          </select>
+          <button>Sign Up</button>
+        </form>
+      </div>
+      <div class="genrsing sign-in">
+        <form>
+          <h1>Sign In</h1>
+          <input
+            type="email"
+            name="user_email"
+            placeholder="Enter Your Email"
+            required
+          />
+          <input
+            type="password"
+            name="user_password"
+            placeholder="Enter Your Password"
+            required
+            minlength="8"
+          />
+          <lin rel=""></lin>
+          <a href="#">Forget Your Password?</a>
+          <button>Sign In</button>
+        </form>
+        <!-- swap animation -->
+      </div>
+      <div class="generalSwap">
+        <!-- swap left -->
+        <div class="swap">
+          <div class="genswap swap-left">
+            <h1>Excited to Have You Join Us!</h1>
+            <br />
+            <p>
+              Become a part of Lemma by creating your profile, and enjoy full
+              access to all our features!
+            </p>
+            <button class="hidden" id="login">Sign In</button>
+          </div>
+          <div class="genswap swap-right">
+            <h1>Welcome Back!</h1>
+            <br />
+            <p>
+              Welcome back to Lemma! Log in to access all our features and
+              continue enjoying your event planning experience!
+            </p>
+            <button class="hidden" id="logup">Sign Up</button>
+          </div>
         </div>
-        <div class="genrsing sign-in">
-            <form>
-                <h1>Sign In</h1>
-                <input type="email" name="user_email" placeholder="Enter Your Email" required>
-                <input type="password" name="user_password" placeholder="Enter Your Password" required minlength="8">
-                <lin rel=""></lin>
-                <a href="#">Forget Your Password?</a>
-                <button>Sign In</button>
-            </form>
-            <!-- swap animation -->
-        </div>
-        <div class="generalSwap">
-            <!-- swap left -->
-            <div class="swap">
-                <div class="genswap swap-left">
-                    <h1>Welcome Back!</h1>
-                    <br>
-                    <p>Welcome back to Lemma! Log in to access all our features and continue enjoying your event
-                        planning
-                        experience!</p>
-                    <button class="hidden" id="login">Sign In</button>
-                </div>
-                <div class="genswap swap-right">
-                    <h1>Excited to Have You Join Us!</h1>
-                    <br>
-                    <p>Become a part of Lemma by creating your profile, and enjoy full access to all our features!</p>
-                    <button class="hidden" id="logup">Sign Up</button>
-                </div>
-            </div>
-        </div>
+      </div>
     </div>
 
     <script src="llog.js"></script>
-</body>
-
+  </body>
 </html>
