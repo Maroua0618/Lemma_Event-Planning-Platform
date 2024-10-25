@@ -11,26 +11,91 @@ body {
   line-height: 1.6;
 }
 
-/* Header Section - Hero section with background image */
+/* Header section */
 .header {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
-    url("photos/graduation_pose.jpg");
-  background-size: cover;
-  background-position: center;
   height: 500px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  background-position: center;
+  background-size: cover;
   position: relative;
+  z-index: 1;
 }
 
 .Event_Name h1 {
-  color: #ffffff;
+  color: #3d342e;
   font-size: 4rem;
-  text-transform: uppercase;
   letter-spacing: 2px;
   font-weight: 300;
   text-align: center;
+  padding-top: 90px;
+}
+
+/* Navigation styles */
+nav {
+  display: flex;
+  padding: 0% 2%;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 10; /* Ensures the nav bar stays on top */
+}
+
+nav img {
+  width: 150px;
+}
+
+.nav-link {
+  flex: 1;
+  text-align: right;
+}
+
+.nav-link ul li {
+  list-style: none;
+  display: inline-block;
+  padding: 8px 12px;
+  position: relative;
+}
+nav ul li img {
+  width: 35px;
+  height: auto;
+  vertical-align: middle; /* Ensures icon aligns with text */
+}
+
+.nav-link ul li a {
+  font-family: "Quicksand", sans-serif;
+  font-weight: 500;
+  color: #3d342e;
+  text-decoration: none;
+  font-size: 17px;
+}
+
+.nav-link ul li a::after {
+  content: "";
+  width: 0%;
+  height: 2px;
+  background: #69594e;
+  display: block;
+  margin: auto;
+  transition: 0.5s;
+}
+
+.nav-link ul li a:hover::after {
+  width: 100%;
+}
+.nav-link ul li a img:hover {
+  background: none;
+  transform: none;
+}
+.nav-link ul li img:hover::after {
+  width: 0%;
+}
+/* SVG Overlay */
+.svg-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  z-index: 0; /* Make sure the SVG overlay stays behind the nav */
 }
 
 /* Services Section - Container for service cards */
@@ -66,8 +131,11 @@ body {
   padding: 8px;
   background-color: white;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
 }
-
+.section img:hover {
+  transform: scale(1.02);
+}
 .section:nth-child(even) img {
   left: auto;
   right: 0;
@@ -81,8 +149,11 @@ body {
   margin-top: 50px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   border-radius: 15px;
+  transition: transform 0.3s ease;
 }
-
+.content:hover {
+  transform: translateY(-5px);
+}
 .content h2 {
   color: #69594e;
   font-size: 2rem;
