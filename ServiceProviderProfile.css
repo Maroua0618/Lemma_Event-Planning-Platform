@@ -10,10 +10,10 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    height: fit-content;
     padding: 10px;
     flex-direction: column;
-    overflow: hidden;
+    overflow:auto;
     align-content: center;
 }
 
@@ -35,7 +35,7 @@ body {
     background-color: #fff;
     border-radius: 10px;
     height: auto;
-    min-height: 550px;
+    min-height: 520px;
 }
 
 .profile-sidebar {
@@ -183,21 +183,78 @@ input[type="text"] {
 .checked {
     color: orange;
 }
-.iconee {
+
+.header {
+    height: 60px;
+    width: 100%;
+    
+    position: relative;
+    z-index: 1;
+}
+
+/* Navigation styles */
+nav {
     display: flex;
-    /* Use flexbox for better alignment */
+    padding: 0% 2%;
+    justify-content: space-between;
     align-items: center;
-    /* Center items vertically */
-    justify-content: center;
+    position: relative;
+    z-index: 10;
+    /* Ensures the nav bar stays on top */
 }
 
-.icon {
-    height: 25px;
-    width: 25px;
-    margin-right: 8px;
-    /* Add some space between the icon and text */
+nav img {
+    width: 150px;
 }
 
-.iconParagraphe {
-    display: inline;
+.nav-link {
+    flex: 1;
+    text-align: right;
+}
+
+.nav-link ul li {
+    list-style: none;
+    display: inline-block;
+    padding: 8px 12px;
+    position: relative;
+}
+
+nav ul li img {
+    width: 35px;
+    height: auto;
+    vertical-align: middle;
+    /* Ensures icon aligns with text */
+}
+
+
+.nav-link ul li a {
+    font-family: "Quicksand", sans-serif;
+    font-weight: 500;
+    color: #3d342e;
+    text-decoration: none;
+    font-size: 17px;
+
+}
+
+.nav-link ul li a::after {
+    content: '';
+    width: 0%;
+    height: 2px;
+    background: #69594e;
+    display: block;
+    margin: auto;
+    transition: 0.5s;
+}
+
+.nav-link ul li a:hover::after {
+    width: 100%;
+}
+
+.nav-link ul li a img:hover {
+    background: none;
+    transform: none;
+}
+
+.nav-link ul li img:hover::after {
+    width: 0%;
 }
