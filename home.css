@@ -266,7 +266,7 @@ nav ul li img {
 
     .image-container img {
         max-width: 150px;
-        
+        margin-top: -50px;
     }
      .messaging-icon{
         border: 2px solid #f3efec;      /* Beige border */
