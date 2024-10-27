@@ -230,7 +230,26 @@ nav ul li img {
 }
 
 
-
+.messaging-icon {
+    position: fixed;
+    bottom: 20px; /* Adjust as needed */
+    right: 20px;  /* Adjust as needed */
+    z-index: 20;
+    background-color:#69594e;      /* Brown fill */
+    border: 3px solid #f3efec;      /* Beige border */
+    border-radius: 50%;           /* Makes it circular */
+    width: 60px;                  /* Adjust size */
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+  }
+  
+  .messaging-icon img {
+    width: 30px;  /* Adjust icon size */
+    height: 30px;
+  }
 /*for smaller screens*/
 @media (max-width: 700px) {
     .main-content {
@@ -248,6 +267,16 @@ nav ul li img {
     .image-container img {
         max-width: 150px;
         
+    }
+     .messaging-icon{
+        border: 2px solid #f3efec;      /* Beige border */
+        border-radius: 50%;           /* Makes it circular */
+        width: 50px;                  /* Adjust size */
+        height: 50px;
+    }
+    .messaging-icon img{
+        width: 25px;  
+        height: 25px;
     }
    
 }
