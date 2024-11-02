@@ -54,3 +54,9 @@ Lemma/لمَّة is an Algerian online platform that helps users plan and organi
 - Backend Technologies: PHP, MySQL
 - Version Control: Git
 - Platform: Mobile and desktop-friendly, hosted on Vercel
+
+  ## Work Distibution
+  - Nour ZAMICHE: Events' services (Décor,Photography,Event Staffing,Gourmet Culinary,Stylish Attir)+rating commenting and purchasing.
+  - Belkeis SALHI: Home page (Logo, Header and Footer)
+  - Imene TIFOUR: Log in and Sign in , Events Hosts and Service Provider profiles.
+  - Maroua SAYAH: Events' pages ( Wedding, Graduation, Baby Arrival,Corporate and signature events)+about us page
