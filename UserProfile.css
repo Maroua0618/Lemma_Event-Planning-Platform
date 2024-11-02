@@ -10,23 +10,21 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height:fit-content;
+    height: fit-content;
     flex-direction: column;
-    overflow: hidden;
+    overflow: auto;
 }
 
 .outer-container {
     background-color: #d5bdac;
     border-radius: 15px;
-    
-    color: #5b4a3e;
-    max-height:fit-content;
+     color: #5b4a3e;
+    max-height: fit-content;
     overflow: auto;
-    /* Allow scrolling for overflow */
     width: 100%;
-    /* Ensuring full width of outer container */
+    
     max-width: 900px;
-    overflow:auto;
+    overflow: auto;
 }
 
 .container {
@@ -38,12 +36,11 @@ body {
     overflow: hidden;
     height: auto;
     /* Maintain original height */
-        min-height: 500px;
+    min-height: 500px;
 }
 
 .profile-sidebar {
-    flex:1 1  5%;
-    /* Adjusted to 15% to make it narrower */
+    flex: 1 1 5%;
     background-color: #837062;
     color: white;
     text-align: center;
@@ -52,11 +49,52 @@ body {
 }
 
 .profile-pic {
-    width: 80px;
-    height: 80px;
+    width: 100px;
+    height: 100px;
+    position: relative;
     border-radius: 50%;
-    margin-bottom: 10px;
-    object-fit: cover;
+    margin: 10px 100px;
+    background: rgba(0, 0, 0, 0.5) url(profile.jpg) no-repeat center center;
+    background-size: cover;
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    
+}
+
+#file {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    opacity: 0;
+}
+
+.file-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.profile-pic:hover .file-label {
+    opacity: 1;
+}
+
+.overlay {
+    font-size: 14px;
+    font-weight: bold;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 .name {
@@ -140,7 +178,6 @@ input[type="text"] {
 .button:hover {
     background-color: #7c6a58;
 }
-
 @media screen and (max-width: 768px) {
     .container {
         flex-direction: column;
@@ -150,10 +187,13 @@ input[type="text"] {
     }
 
     .profile-sidebar {
-        flex: 1 1 25%;
-        /* Slightly wider on small screens, 25% */
+        flex: 1 1 100%;
+        /* Full width on small screens */
         display: block;
         /* Make sure it displays as a block */
+        padding: 20px;
+        text-align: center;
+        /* Center content inside */
     }
 
     .profile-content,
@@ -161,28 +201,37 @@ input[type="text"] {
         width: 100%;
         /* Full width for smaller screens */
         margin: 10px 0;
+        padding: 15px;
+        /* Add padding for breathing room */
     }
 
     .button {
-        margin: 20px;
-        /* Adjust button margins for small screens */
+        margin: 10px auto;
+        /* Center button on smaller screens */
+        padding: 8px 25px;
     }
-                  .messaging-icon {
-                      border: 2px solid #f3efec;
-                      /* Beige border */
-                      border-radius: 50%;
-                      /* Makes it circular */
-                      width: 50px;
-                      /* Adjust size */
-                      height: 50px;
-                  }
-        
-                  .messaging-icon img {
-                      width: 25px;
-                      height: 25px;
-                  }
-}
 
+    .messaging-icon {
+        border: 2px solid #f3efec;
+        /* Beige border */
+        border-radius: 50%;
+        /* Makes it circular */
+        width: 50px;
+        /* Adjust size */
+        height: 50px;
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .profile-pic {
+        width: 80px;
+        height: 80px;
+        margin: 10px auto;
+        /* Center profile pic on smaller screens */
+        object-fit: cover;
+        /* Ensure it keeps its aspect ratio */
+    }
+}
 .pic2 {
     width: 140px;
     height: 140px;
@@ -205,6 +254,7 @@ input[type="text"] {
     position: relative;
     z-index: 1;
 }
+
 /* Navigation styles */
 nav {
     display: flex;
@@ -271,50 +321,51 @@ nav ul li img {
 .nav-link ul li img:hover::after {
     width: 0%;
 }
-        .image-container img {
-            max-width: 150px;
-            margin-top: -50px;
-        }
-    
-        .messaging-icon {
-            border: 2px solid #f3efec;
-            /* Beige border */
-            border-radius: 50%;
-            /* Makes it circular */
-            width: 50px;
-            /* Adjust size */
-            height: 50px;
-        }
-    
-        .messaging-icon img {
-            width: 25px;
-            height: 25px;
-        }
-    
-        .messaging-icon {
-            position: fixed;
-            bottom: 20px;
-            /* Adjust as needed */
-            right: 20px;
-            /* Adjust as needed */
-            z-index: 20;
-            background-color: #69594e;
-            /* Brown fill */
-            border: 3px solid #f3efec;
-            /* Beige border */
-            border-radius: 50%;
-            /* Makes it circular */
-            width: 60px;
-            /* Adjust size */
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-    
-        }
-    
-        .messaging-icon img {
-            width: 30px;
-            /* Adjust icon size */
-            height: 30px;
-        }
+
+.image-container img {
+    max-width: 150px;
+    margin-top: -50px;
+}
+
+.messaging-icon {
+    border: 2px solid #f3efec;
+    /* Beige border */
+    border-radius: 50%;
+    /* Makes it circular */
+    width: 50px;
+    /* Adjust size */
+    height: 50px;
+}
+
+.messaging-icon img {
+    width: 25px;
+    height: 25px;
+}
+
+.messaging-icon {
+    position: fixed;
+    bottom: 20px;
+    /* Adjust as needed */
+    right: 20px;
+    /* Adjust as needed */
+    z-index: 20;
+    background-color: #69594e;
+    /* Brown fill */
+    border: 3px solid #f3efec;
+    /* Beige border */
+    border-radius: 50%;
+    /* Makes it circular */
+    width: 60px;
+    /* Adjust size */
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.messaging-icon img {
+    width: 30px;
+    /* Adjust icon size */
+    height: 30px;
+}
