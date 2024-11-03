@@ -21,7 +21,7 @@ footer {
 
 .flower-image {
     position: absolute;
-    bottom: 555px; 
+    bottom: 565px; 
     left: 50%;
     transform: translateX(-50%); /* Center horizontally */
     z-index: 9;
