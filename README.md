@@ -60,3 +60,7 @@ Lemma/لمَّة is an Algerian online platform that helps users plan and organi
   - Belkeis SALHI: Home page (Logo, Header and Footer)
   - Imene TIFOUR: Log in and Sign in , Events Hosts and Service Provider profiles.
   - Maroua SAYAH: Events' pages ( Wedding, Graduation, Baby Arrival,Corporate and signature events)+about us page
+  ## Site Map:
+  ![photo_2024-11-02_18-56-33](https://github.com/user-attachments/assets/47158a4a-35c8-4344-a373-4270014dbf79)
+
+    
