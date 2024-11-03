@@ -1,304 +1,282 @@
 /* Font styles */
 .quicksand {
-  font-family: "Quicksand", sans-serif;
+    font-family: "Quicksand", sans-serif;
 }
 
 .playfair-display {
-  font-family: "Playfair Display", serif;
+    font-family: "Playfair Display", serif;
 }
 
 /* General body and HTML */
-body,
-html {
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+body, html {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
 }
 
+/* Header section */
 .header {
-  height: 500px;
-  width: 100%;
-  position: relative;
-  z-index: 1;
-  overflow: hidden; /* Prevent video from spilling out */
+    height: 500px;
+    width: 100%;
+    background-image: linear-gradient(to top, rgba(105, 89, 78, 0.8), rgba(105, 89, 78, 0)),
+        url('photos/header.jpg');
+    background-position: center;
+    background-size: cover;
+    position: relative;
+    z-index: 1;
 }
 
-/* Add styles for video container */
-.video-container {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1; /* Place behind other content */
-  overflow: hidden;
-}
 
-/* Style the video element */
-.header-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* Cover the entire container */
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  min-width: 100%;
-  min-height: 100%;
-}
 
-/* Add a slight overlay to ensure text readability */
-.video-container::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(255, 255, 255, 0.2);
-}
 
-/* Update media query for smaller screens */
-@media (max-width: 576px) {
-  .header {
-    height: 300px;
-  }
 
-  .header-video {
-    height: 100%;
-  }
-}
 /* Navigation styles */
 nav {
-  display: flex;
-  padding: 0% 2%;
-  justify-content: space-between;
-  align-items: center;
-  position: relative;
-  z-index: 10; /* Ensures the nav bar stays on top */
+    display: flex;
+    padding: 0% 2%;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10; /* Ensures the nav bar stays on top */
 }
 
 nav img {
-  width: 150px;
+    width: 150px;
 }
 
 .nav-link {
-  flex: 1;
-  text-align: right;
+    flex: 1;
+    text-align: right;
 }
 
 .nav-link ul li {
-  list-style: none;
-  display: inline-block;
-  padding: 8px 12px;
-  position: relative;
+    list-style: none;
+    display: inline-block;
+    padding: 8px 12px;
+    position: relative;
 }
 nav ul li img {
-  width: 35px;
-  height: auto;
-  vertical-align: middle; /* Ensures icon aligns with text */
+    width: 35px;
+    height: auto;
+    vertical-align: middle; /* Ensures icon aligns with text */
 }
 
+
 .nav-link ul li a {
-  font-family: "Playfair Display", serif;
-  font-weight: 800;
-  color: #3d342e;
-  text-decoration: none;
-  font-size: 20px;
+    font-family: "Quicksand", sans-serif;
+    font-weight: 500;
+    color: #3d342e;
+    text-decoration: none;
+    font-size: 17px;
+
 }
 
 .nav-link ul li a::after {
-  content: "";
-  width: 0%;
-  height: 2px;
-  background: #69594e;
-  display: block;
-  margin: auto;
-  transition: 0.5s;
+    content: '';
+    width: 0%;
+    height: 2px;
+    background: #69594e;
+    display: block;
+    margin: auto;
+    transition: 0.5s;
 }
 
 .nav-link ul li a:hover::after {
-  width: 100%;
+    width: 100%;
 }
 .nav-link ul li a img:hover {
-  background: none;
-  transform: none;
+    background: none;
+    transform: none;
 }
 .nav-link ul li img:hover::after {
-  width: 0%;
+    width: 0%;
 }
 /* SVG Overlay */
 .svg-overlay {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: auto;
-  z-index: 0; /* Make sure the SVG overlay stays behind the nav */
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    z-index: 0; /* Make sure the SVG overlay stays behind the nav */
 }
+
+
 
 /* Main content */
 .main-content {
-  flex: 1;
-  justify-content: center;
-  align-items: center;
-  background-color: #f7f4f3;
-  padding: 60px 20px;
-  position: relative;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    background-color: #f7f4f3;
+    padding: 60px 20px;
+    position: relative;
 }
 
 .description {
-  padding: 20px;
-  text-align: center;
+    padding: 20px;
+    text-align: center;
+
 }
+
 
 .description p {
-  font-family: "quicksand", serif;
-  font-size: 25px;
-  color: #69594e;
-  margin-top: 10px;
-  margin-left: 200px;
-  margin-right: 200px;
+    font-family: "quicksand", serif;
+    font-size: 25px;
+    color: #69594e;
+    margin-top: 10px;
+    margin-left: 200px;
+    margin-right: 200px;
 }
 
+
 .image-container img {
-  max-width: 200px;
-  margin-bottom: 10px;
-  z-index: 5;
-  margin-top: -80px;
+    max-width: 200px;
+    margin-bottom: 10px;
+    z-index: 5;
+    margin-top: -80px;
 }
 
 /* Type of Events */
 #types-of-events {
-  padding: 50px 0;
-  text-align: center;
+    padding: 50px 0;
+    text-align: center;
 }
 
-h2 {
-  font-family: "Playfair Display", serif;
-  color: #69594e;
-  font-size: 2.5em;
+ h2{
+    font-family: "Playfair Display", serif;
+    color: #69594e;
+    font-size: 2.5em;
 }
 .cards-area {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-  max-width: 960px; /* Set a maximum width for the cards area */
-  margin: 0 auto; /* Center the cards area */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 960px; /* Set a maximum width for the cards area */
+    margin: 0 auto; /* Center the cards area */
 }
 .card {
-  width: 300px;
-  height: 400px; /* Ensures fixed size for all cards */
-  position: relative;
-  overflow: hidden;
-  border-radius: 150px 150px 0 0;
-  box-shadow: 5px 5px 15px rgba(105, 89, 78, 0.5);
-  transition: transform 0.3s;
+    width: 300px;
+    height: 400px; /* Ensures fixed size for all cards */
+    position: relative;
+    overflow: hidden;
+    border-radius: 150px 150px 0 0;
+    box-shadow: 5px 5px 15px rgba(105, 89, 78, 0.5);
+    transition: transform 0.3s;
+    
 }
 
 .card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .overlay {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 0;
-  background: linear-gradient(to top, rgba(105, 89, 78, 0.8), transparent);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  transition: height 0.5s;
-  color: #f3efec;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: linear-gradient(to top, rgba(105, 89, 78, 0.8), transparent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: height 0.5s;
+    color: #f3efec;
+    
 }
-.overlay h3 {
-  font-family: "Playfair Display", serif;
+.overlay h3{
+    font-family:"Playfair Display", serif ;
+    
 }
 
-.overlay p {
-  font-family: "Quicksand", sans-serif;
+.overlay p{
+    font-family: "Quicksand", sans-serif;
+    
 }
-.button-check-services {
-  display: inline-block;
-  background-color: #f3efec;
-  color: #69594e;
-  text-decoration: none;
-  border-radius: 5px;
-  padding: 5px 8px;
-  font-size: 1rem; /* Font size */
-  transition: background-color 0.3s;
-  transition: transform 0.1s;
+.button-check-services{
+    display: inline-block;
+    background-color: #f3efec;
+    color: #69594e;
+    text-decoration: none;
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: 1rem; /* Font size */
+    transition: background-color 0.3s;
+    transition: transform 0.1s;
 }
-.button-check-services:hover {
-  transform: scale(1.05);
+.button-check-services:hover{
+    transform: scale(1.05);
+
 }
 .card:hover .overlay {
-  height: 100%;
+    height: 100%;
 }
 
 .card:hover {
-  transform: scale(1.05);
+    transform: scale(1.05);
 }
-.overlay.button {
-  background-color: #f3efec;
-  color: #69594e;
-  border: none;
-  text-align: center;
-  text-decoration: none;
+.overlay.button{
+    background-color: #f3efec;
+    color: #69594e;
+    border: none;
+    text-align: center;
+    text-decoration: none;
 }
+
 
 .messaging-icon {
-  position: fixed;
-  bottom: 20px; /* Adjust as needed */
-  right: 20px; /* Adjust as needed */
-  z-index: 20;
-  background-color: #69594e; /* Brown fill */
-  border: 3px solid #f3efec; /* Beige border */
-  border-radius: 50%; /* Makes it circular */
-  width: 60px; /* Adjust size */
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.messaging-icon img {
-  width: 30px; /* Adjust icon size */
-  height: 30px;
-}
+    position: fixed;
+    bottom: 20px; /* Adjust as needed */
+    right: 20px;  /* Adjust as needed */
+    z-index: 20;
+    background-color:#69594e;      /* Brown fill */
+    border: 3px solid #f3efec;      /* Beige border */
+    border-radius: 50%;           /* Makes it circular */
+    width: 60px;                  /* Adjust size */
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+  }
+  
+  .messaging-icon img {
+    width: 30px;  /* Adjust icon size */
+    height: 30px;
+  }
 /*for smaller screens*/
 @media (max-width: 700px) {
-  .main-content {
-    padding: 40px 15px;
-  }
+    .main-content {
+        padding: 40px 15px;
+        
+    }
 
-  .description p {
-    font-size: 20px;
-    margin-top: 10px;
-    margin-left: 100px;
-    margin-right: 100px;
-  }
+    .description p {
+        font-size: 20px;
+        margin-top: 10px;
+        margin-left: 100px;
+        margin-right: 100px;
+    }
 
-  .image-container img {
-    max-width: 150px;
-    margin-top: -50px;
-  }
-  .messaging-icon {
-    border: 2px solid #f3efec; /* Beige border */
-    border-radius: 50%; /* Makes it circular */
-    width: 50px; /* Adjust size */
-    height: 50px;
-  }
-  .messaging-icon img {
-    width: 25px;
-    height: 25px;
-  }
+    .image-container img {
+        max-width: 150px;
+        margin-top: -50px;
+    }
+     .messaging-icon{
+        border: 2px solid #f3efec;      /* Beige border */
+        border-radius: 50%;           /* Makes it circular */
+        width: 50px;                  /* Adjust size */
+        height: 50px;
+    }
+    .messaging-icon img{
+        width: 25px;  
+        height: 25px;
+    }
+   
 }
