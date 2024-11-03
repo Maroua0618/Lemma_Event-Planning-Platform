@@ -1,186 +1,219 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lemma</title>
-    <link rel="stylesheet" href="home.css">
-    <link rel="stylesheet" href="footer.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
-        rel="stylesheet">
-</head>
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="footer.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
 
-<body>
-    <!-- Header with navigation -->
+  <body>
     <section class="header">
-        <nav>
-            <a href="home.html"><img src="photos/lemma logo dark.png" alt="Lemma Logo"></a>
-            <div class="nav-link">
-                <ul>
-                    <li><a href="home.html">Home</a></li>
-                    <li><a href="About.html">About us</a></li>
-                    <li><a href="llog.html">Log in</a></li>
-                    <li><a href="ServiceProviderProfile.html"><img src="photos/account.png" alt="Account Icon"></a></li>
-                </ul>
-            </div>
-        </nav>
+      <div class="video-container">
+        <video autoplay muted loop playsinline class="header-video">
+          <source src="home.mp4" type="video/mp4" />
 
-        <img class="svg-overlay" src="photos/Untitled-1.svg" alt="SVG Overlay">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <nav>
+        <a href="home.html"
+          ><img src="photos/lemma logo dark.png" alt="Lemma Logo"
+        /></a>
+        <div class="nav-link">
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="About.html">About us</a></li>
+            <li><a href="llog.html">Log in</a></li>
+            <li>
+              <a href="ServiceProviderProfile.html"
+                ><img src="photos/account.png" alt="Account Icon"
+              /></a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <img class="svg-overlay" src="photos/Untitled-1.svg" alt="SVG Overlay" />
     </section>
-
-
 
     <!-- Main content with curved beige background -->
     <section class="main-content">
-        <div class="description">
-            <div class="image-container">
-                <img src="photos/flower-for-main.png" alt="Small Image">
-            </div>
-            <p>
-                Welcome to <span class="playfair-display"><strong>Lemma</strong></span>, your one-stop platform for
-                organizing unforgettable events!
-                Whether it's a wedding, graduation, or any special celebration, we have all the services you need in one
-                place.
-            </p>
+      <div class="description">
+        <div class="image-container">
+          <img src="photos/flower-for-main.png" alt="Small Image" />
         </div>
+        <p>
+          Welcome to <span class="playfair-display"><strong>Lemma</strong></span
+          >, your one-stop platform for organizing unforgettable events! Whether
+          it's a wedding, graduation, or any special celebration, we have all
+          the services you need in one place.
+        </p>
+      </div>
 
-        <!-- Type of events with 6 cards -->
-        <section id="types-of-events">
-            <h2>Type of Events</h2>
-            <div class="cards-area">
-
-                <div class="card">
-                    <img src="photos/graduations.jpg" alt="Graduation Event">
-                    <div class="overlay ">
-                        <h3>Graduation Glitz & Glam</h3>
-                        <p>"A proud moment deserves an unforgettable celebration."</p>
-                        <a href="Graduation.html" class="button-check-services">Check services</a>
-                    </div>
-                </div>
-                <div class="card">
-                    <img src="photos/weddings.jpg" alt="Wedding Event">
-                    <div class="overlay">
-                        <h3>Ever After Weddings</h3>
-                        <p>"Your love story deserves the perfect beginning."</p>
-                        <a href="Wedding.html" class="button-check-services">Check services</a>
-                    </div>
-                </div>
-                <div class="card">
-                    <img src="photos/birthday2s.jpg" alt="Birthday Event">
-                    <div class="overlay">
-                        <h3>Whimsical Birthday Bash</h3>
-                        <p>"Celebrate life with a party as unique as you are."</p>
-                        <a href="Birthday.html" class="button-check-services">Check services</a>
-                    </div>
-                </div>
-
-
-                <div class="card">
-                    <img src="photos/formal partys.jpg" alt="Corporate Event">
-                    <div class="overlay">
-                        <h3>Corporate Prestige Events</h3>
-                        <p>"Creating memorable experiences for your business and team."</p>
-                        <a href="CorporatePrestigeEvents.html" class="button-check-services">Check services</a>
-                    </div>
-                </div>
-                <div class="card">
-                    <img src="photos/party1s.jpg" alt="Party Event">
-                    <div class="overlay">
-                        <h3>Signature Events for Every Occasion</h3>
-                        <p>"Because every moment deserves to be celebrated."</p>
-                        <a href="SignatureEvents.html" class="button-check-services">Check services</a>
-                    </div>
-                </div>
-                <div class="card">
-                    <img src="photos/babys.jpg" alt="Baby Celebration">
-                    <div class="overlay">
-                        <h3>Joyful Baby Arrival Celebration</h3>
-                        <p>"Welcoming a precious new life with love and laughter!"</p>
-                        <a href="BabyArrivalCelebration.html" class="button-check-services">Check services</a>
-                    </div>
-
-                </div>
+      <!-- Type of events with 6 cards -->
+      <section id="types-of-events">
+        <h2>Type of Events</h2>
+        <div class="cards-area">
+          <div class="card">
+            <img src="photos/graduations.jpg" alt="Graduation Event" />
+            <div class="overlay">
+              <h3>Graduation Glitz & Glam</h3>
+              <p>"A proud moment deserves an unforgettable celebration."</p>
+              <a href="Graduation.html" class="button-check-services"
+                >Check services</a
+              >
             </div>
-        </section>
+          </div>
+          <div class="card">
+            <img src="photos/weddings.jpg" alt="Wedding Event" />
+            <div class="overlay">
+              <h3>Ever After Weddings</h3>
+              <p>"Your love story deserves the perfect beginning."</p>
+              <a href="Wedding.html" class="button-check-services"
+                >Check services</a
+              >
+            </div>
+          </div>
+          <div class="card">
+            <img src="photos/birthday2s.jpg" alt="Birthday Event" />
+            <div class="overlay">
+              <h3>Whimsical Birthday Bash</h3>
+              <p>"Celebrate life with a party as unique as you are."</p>
+              <a href="Birthday.html" class="button-check-services"
+                >Check services</a
+              >
+            </div>
+          </div>
 
+          <div class="card">
+            <img src="photos/formal partys.jpg" alt="Corporate Event" />
+            <div class="overlay">
+              <h3>Corporate Prestige Events</h3>
+              <p>
+                "Creating memorable experiences for your business and team."
+              </p>
+              <a
+                href="CorporatePrestigeEvents.html"
+                class="button-check-services"
+                >Check services</a
+              >
+            </div>
+          </div>
+          <div class="card">
+            <img src="photos/party1s.jpg" alt="Party Event" />
+            <div class="overlay">
+              <h3>Signature Events for Every Occasion</h3>
+              <p>"Because every moment deserves to be celebrated."</p>
+              <a href="SignatureEvents.html" class="button-check-services"
+                >Check services</a
+              >
+            </div>
+          </div>
+          <div class="card">
+            <img src="photos/babys.jpg" alt="Baby Celebration" />
+            <div class="overlay">
+              <h3>Joyful Baby Arrival Celebration</h3>
+              <p>"Welcoming a precious new life with love and laughter!"</p>
+              <a
+                href="BabyArrivalCelebration.html"
+                class="button-check-services"
+                >Check services</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
     </section>
 
     <!-- Footer with brown and beige parts -->
     <footer>
-        <div class="footer-brown">
-            <p class="motivation">LET US BE THE ONE WHO REALIZES YOUR DREAM EVENTS CEREMONY.</p>
-
+      <div class="footer-brown">
+        <p class="motivation">
+          LET US BE THE ONE WHO REALIZES YOUR DREAM EVENTS CEREMONY.
+        </p>
+      </div>
+      <div class="flower-image">
+        <img src="photos\flower-for-footer.png" alt="Flower Overlay" />
+      </div>
+      <div class="footer-beige">
+        <div class="footer-beige-header">
+          <h2>One Platform, Endless Possibilities for Your Big Day.</h2>
+          <div class="social-icons">
+            <a href="#"
+              ><img src="photos/icons8-linkedin-96.png" alt="LinkedIn"
+            /></a>
+            <a href="#"
+              ><img src="photos/icons8-facebook-96.png" alt="Facebook"
+            /></a>
+            <a href="#"
+              ><img src="photos/icons8-instagram-96.png" alt="Instagram"
+            /></a>
+          </div>
         </div>
-        <div class="flower-image">
-            <img src="photos\flower-for-footer.png" alt="Flower Overlay">
+        <div class="footer-content">
+          <div class="column">
+            <h4>ABOUT</h4>
+            <ul>
+              <li>About Us</li>
+              <li>Our Story</li>
+              <li>why choose us</li>
+              <li>our team</li>
+            </ul>
+          </div>
+          <div class="column">
+            <h4>SERVICES</h4>
+            <ul>
+              <li>Venue</li>
+              <li>Catering</li>
+              <li>Decoration</li>
+              <li>Band Music</li>
+              <li>Photo & Video</li>
+            </ul>
+          </div>
+          <div class="column">
+            <h4>EVENTS</h4>
+            <ul>
+              <li><a href="Graduation.html">Graduation</a></li>
+              <li><a href="wedding.html">Weddings</a></li>
+              <li><a href="Birthday.html">Birthday</a></li>
+              <li>
+                <a href="CorporatePrestigeEvents.html">Prestige Events</a>
+              </li>
+              <li><a href="SignatureEvents.html">General events</a></li>
+              <li><a href="BabyArrivalCelebration.html">Baby Arrival</a></li>
+            </ul>
+          </div>
+          <div class="column">
+            <h4>CONTACT</h4>
+            <ul>
+              <li>Phone Number</li>
+              <li>Email Address</li>
+              <li>Our Location</li>
+              <li>Social Media</li>
+              <li>User Policy</li>
+            </ul>
+          </div>
         </div>
-        <div class="footer-beige">
-            <div class="footer-beige-header">
-                <h2>One Platform, Endless Possibilities for Your Big Day.</h2>
-                <div class="social-icons">
-                    <a href="#" ><img src="photos/icons8-linkedin-96.png" alt="LinkedIn" ></a>
-                    <a href="#" ><img src="photos/icons8-facebook-96.png" alt="Facebook" ></a>
-                    <a href="#" ><img src="photos/icons8-instagram-96.png" alt="Instagram" ></a>
-                </div>
-            </div>
-             <div class="footer-content">
-                <div class="column">
-                    <h4>ABOUT</h4>
-                    <ul>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="about.html#our-story">Our Story</a></li>
-                        <li><a href="about.html#why-choose-us">Why Choose Us</a></li>
-                        <li><a href="about.html#our-team">Our Team</a></li>
-
-                    </ul>
-                </div>
-                <div class="column">
-                    <h4>SERVICES</h4>
-                    <ul>
-                        <li><a href="">Decoration</a></li>
-                        <li><a href="">Catering</a></li>
-                        <li><a href="">Event Staffing</a></li>
-                        <li><a href="">Fashion Essentials</a></li>
-                        <li><a href="">Photo & Video</a></li>
-                    </ul>
-                </div>
-                <div class="column">
-                    <h4>EVENTS</h4>
-                    <ul>
-                        <li><a href="Graduation.html">Graduation</a></li>
-                        <li><a href="Wedding.html">Weddings</a></li>
-                        <li><a href="Birthday.html">Birthday</a></li>
-                        <li><a href="CorporatePrestigeEvents.html">Prestige Events</a></li>
-                        <li><a href="SignatureEvents.html">General Events</a></li>
-                        <li><a href="BabyArrivalCelebration.html">Baby Arrival</a></li>
-                    </ul>
-                </div>
-                
-                <div class="column">
-                    <h4>CONTACT</h4>
-                    <ul>
-                        <li><a href="#">Phone Number</a></li>
-                        <li><a href="#">Email Address</a></li>
-                        <li><a href="#">Our Location</a></li>
-                        <li><a href="#">Social Media</a></li>
-                        <li><a href="#">User Policy</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="copyright">
-                <div class="line-above"></div>
-                <p>&copy; 2024 Lemma . All rights reserved.</p>
-            </div>
+        <div class="copyright">
+          <div class="line-above"></div>
+          <p>&copy; 2024 Lemma . All rights reserved.</p>
         </div>
-
+      </div>
     </footer>
     <div class="messaging-icon">
-            <a href="#"><img src="photos/conversation.png"></a>
+      <a href="#"><img src="photos/conversation.png" /></a>
     </div>
-</body>
-
+  </body>
 </html>
