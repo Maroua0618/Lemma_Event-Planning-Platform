@@ -3,13 +3,13 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Playfair Display", serif;
 }
 
 body {
   background-color: #f7f4f3;
   color: #69594e;
   line-height: 1.5;
+  font-family: "Playfair Display", serif;
 }
 
 .header {
