@@ -204,3 +204,32 @@ body {
 /* Move out of view on activation */
     transform: translateX(200%);
 }
+
+
+
+
+ /* For valid inputs */
+
+
+.error-message {
+    color: red;
+    font-size: 14px;
+    margin-top: 5px;
+    text-align: left;
+    width: 100%;
+    font-weight: bold;
+    text-align: center;
+}
+input.valid {
+    border: 2px solid green;
+    /* Green border for valid input */
+    background-color: #e6ffe6;
+    /* Light green background for valid input */
+}
+
+input.invalid {
+    border: 2px solid red;
+    /* Red border for invalid input */
+    background-color: #ffe6e6;
+    /* Light red background for invalid input */
+}

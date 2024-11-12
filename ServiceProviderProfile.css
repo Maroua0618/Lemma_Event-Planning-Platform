@@ -48,19 +48,24 @@ body {
     overflow: hidden;
 }
 
-.profile-pic {
-    width: 100px;
-    height: 100px;
-    position: relative;
-    border-radius: 50%;
-    margin: 10px 50px;
-    background: rgba(0, 0, 0, 0.5) url(profile.jpg) no-repeat center center;
-    background-size: cover;
-    overflow: hidden;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
+ .profile-pic {
+     width: 100px;
+     height: 100px;
+     position: relative;
+     border-radius: 50%;
+     margin: 10px 50px;
+     background: rgba(0, 0, 0, 0.5) url(profile.jpg) no-repeat center center;
+     background-size: cover;
+     overflow: hidden;
+     justify-content: center;
+     align-items: center;
+     flex-direction: column;
 
+ }
+.profile-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 #file {
@@ -336,4 +341,53 @@ nav ul li img {
     width: 30px;
     /* Adjust icon size */
     height: 30px;
+}
+
+.error-message {
+    color: red;
+    font-size: 0.9em;
+    margin-top: 5px;
+    font-weight: bold;
+}
+/* js validation */
+.success-message {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: green;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 14px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+}
+
+.error-message {
+    color: red;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+input {
+    padding: 8px;
+    border: 2px solid #ccc;
+    /* Default border color */
+    margin-bottom: 10px;
+}
+
+input:focus {
+    outline: none;
+}
+
+button {
+    padding: 10px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
 }
