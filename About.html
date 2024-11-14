@@ -48,18 +48,18 @@
       </div>
 
       <div class="stats">
-        <div class="stat-item">
-          <div class="stat-number">250+</div>
-          <p>Events Completed</p>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">15+</div>
-          <p>Expert Planners</p>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">90%</div>
-          <p>Satisfaction Rate</p>
-        </div>
+      <div class="stat-item">
+  <div id="events-completed" class="stat-number">79+</div>
+  <p>Events Completed</p>
+</div>
+<div class="stat-item">
+  <div id="expert-planners" class="stat-number">15+</div>
+  <p>Expert Planners</p>
+</div>
+<div class="stat-item">
+  <div id="satisfaction-rate" class="stat-number">90%</div>
+  <p>Satisfaction Rate</p>
+</div>
       </div>
 
 <h2 id="why-choose-us" class="section-title">Why Choose Lemma/لمَّة</h2>
@@ -255,9 +255,32 @@
     <div class="messaging-icon">
         <a href="#"><img src="photos/conversation.png"></a>
     </div>
-   
-  </body>
-</html>
+    
+  <script>
+  // Function to animate number counting
+  function animateNumber(element, endValue, duration) {
+    let startValue = 0;
+    const stepTime = duration / endValue;  // Calculate time between each step
+    const interval = setInterval(() => {
+      startValue++;
+      element.textContent = startValue + (element.id === 'satisfaction-rate' ? "%" : "+");
+      if (startValue === endValue) {
+        clearInterval(interval); // Stop the interval once the number reaches the target
+      }
+    }, stepTime);
+  }
+
+  // Wait for the DOM to load before starting the animation
+  document.addEventListener("DOMContentLoaded", () => {
+    // Animate each stat number with a duration of 2000ms (2 seconds)
+    animateNumber(document.getElementById("events-completed"), 79, 3000);
+    animateNumber(document.getElementById("expert-planners"), 15, 3000);
+    animateNumber(document.getElementById("satisfaction-rate"), 90, 3000);
+  });
+</script>
+
 
   </body>
 </html>
+
+
