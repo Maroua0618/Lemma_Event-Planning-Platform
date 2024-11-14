@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Function to reset interval
   function resetInterval() {
     clearInterval(slideInterval);
-    slideInterval = setInterval(nextSlide, 4000);
+    slideInterval = setInterval(nextSlide, 2000);
   }
 
   // Start auto-sliding
