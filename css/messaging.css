@@ -1,0 +1,193 @@
+/* Chat Window */
+#chatWindow {
+    display: none;  /* Initially hidden */
+    position: fixed;
+    bottom: 75px;
+    right: 10px;
+    max-width: 450px;
+    height: 450px;
+    background-color: #f3f3f3;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(100%);  /* Hidden below screen initially */
+    transition: transform 0.5s ease-in-out;  /* Smooth opening transition */
+  }
+  
+  #chatWindow.open {
+    transform: translateY(0);  /* Slide up into view */
+  }
+  
+  /* Chat Header */
+  .chat-header {
+    background-color: #69594e;
+    color: white;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    position: relative;
+  }
+  
+  .chat-header .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+  
+  .chat-header .close-btn:hover {
+    color: #f3efec; /* Light beige on hover */
+  }
+  
+  /* Chat Messages Area */
+  #messages {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .message {
+    max-width: 80%;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    word-wrap: break-word;
+    opacity: 0;
+    transform: translateX(50px);
+    animation: messageFadeIn 0.6s forwards;  /* Add fade-in and slide effect */
+  }
+  
+  @keyframes messageFadeIn {
+    0% {
+      opacity: 0;
+      transform: translateX(50px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  .bot-message {
+    background-color: #f1f1f1;
+    color: #333;
+    align-self: flex-start;
+  }
+  
+  .user-message {
+    background-color: #69594e;
+    color: white;
+    align-self: flex-end;
+  }
+  
+  /* Typing Indicator */
+  #typingIndicator {
+    display: none;
+    font-style: italic;
+    color: #aaa;
+    margin-top: 5px;
+    text-align: center;
+    animation: typingDots 1s infinite;
+  }
+  
+  @keyframes typingDots {
+    0% {
+      content: ".";
+    }
+    33% {
+      content: "..";
+    }
+    66% {
+      content: "...";
+    }
+    100% {
+      content: ".";
+    }
+  }
+  
+  /* Input Area */
+  .chat-input-container {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background-color: #fff;
+    border-top: 2px solid #69594e;
+  }
+  
+  #chatInput {
+    flex-grow: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: border 0.3s ease;
+  }
+  
+  #chatInput:focus {
+    border-color: #69594e;
+    outline: none;
+  }
+  
+  #sendBtn {
+    background-color: #69594e;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: background-color 0.3s, transform 0.2s;
+  }
+  
+  #sendBtn:hover {
+    background-color: #a57a62;
+    transform: scale(1.05);  /* Slight scale effect on hover */
+  }
+  
+  /* Messaging Icon */
+  .messaging-icon {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    background-color: #69594e;
+    border: 3px solid #f3efec;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2000;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+  }
+  
+  .messaging-icon:hover {
+    transform: rotate(360deg);  /* Rotate the icon */
+    background-color: #a57a62;  /* Lighter brown on hover */
+  }
+  
+  .messaging-icon img {
+    width: 30px;
+    height: 30px;
+    transition: transform 0.3s ease;
+  }
+  
+  .messaging-icon:hover img {
+    transform: scale(1.2);  /* Slightly enlarge icon on hover */
+  }
+  

@@ -6,6 +6,7 @@ how to make the share your experience bottom in the bottom <!DOCTYPE html>
     <title>Lemma</title>
     <link rel="stylesheet" href="../css/home.css" />
     <link rel="stylesheet" href="../css/footer.css" />
+    <link rel="stylesheet" href="../css/messaging.css" />
     <link rel="stylesheet" href="../css/testimonial.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -329,8 +330,30 @@ how to make the share your experience bottom in the bottom <!DOCTYPE html>
         </div>
       </div>
     </footer>
-    <div class="messaging-icon">
-      <a href="#"><img src="../Images/photos/conversation.png" /></a>
+    
+    <div class="messaging-icon-container">
+      <div class="messaging-icon" onclick="toggleChatWindow()">
+        <img src="../Images/photos/conversation.png" alt="Chat Icon" />
+      </div>
     </div>
+    
+    <!-- Chat Window -->
+    <div id="chatWindow">
+      <div class="chat-header">
+        <span>Chat with us!</span>
+        <button class="close-btn" onclick="closeChatWindow()">×</button>
+      </div>
+      <div id="messages">
+        <!-- Messages will appear here -->
+      </div>
+      <div class="chat-input-container">
+        <input type="text" id="chatInput" placeholder="Type a message..." />
+        <button id="sendBtn">Send</button>
+      </div>
+      <div id="typingIndicator">...</div>
+    </div>
+    
+    <script src="../javascript/messaging.js"></script>
+    
   </body>
 </html>
