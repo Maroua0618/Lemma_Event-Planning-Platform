@@ -2,9 +2,9 @@
 #chatWindow {
     display: none;  /* Initially hidden */
     position: fixed;
-    bottom: 75px;
+    bottom: 0px;
     right: 10px;
-    max-width: 450px;
+    max-width: 300px;
     height: 450px;
     background-color: #f3f3f3;
     border-radius: 15px;
@@ -18,7 +18,7 @@
   }
   
   #chatWindow.open {
-    transform: translateY(0);  /* Slide up into view */
+    transform: translateY(-80px);  /* Slide up into view */
   }
   
   /* Chat Header */

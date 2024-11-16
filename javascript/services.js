@@ -107,6 +107,3 @@ function showPopup() {
   document.getElementById('overlay').style.display = 'block';
 }
 
-function messageProvider(providerName) {
-  alert(`Messaging ${providerName}`);
-}
