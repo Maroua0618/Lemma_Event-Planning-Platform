@@ -149,6 +149,7 @@
 }
 
 /* Feedback Form Styles */
+
 .form-group {
   margin-bottom: 15px;
 }
@@ -162,6 +163,8 @@
   border: 1px solid var(--primary-color);
   font-family: "Quicksand", sans-serif;
   font-size: 16px;
+
+  box-sizing: border-box; /* Ensure padding and border are included in the width */
 }
 
 .form-group input:focus,

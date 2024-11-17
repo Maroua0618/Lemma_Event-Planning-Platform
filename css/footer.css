@@ -154,25 +154,3 @@ footer {
     bottom: 580px;
   }
 }
-
-/*for smaller screens*/
-@media (max-width: 700px) {
-  .footer-beige {
-    background-color: #f3efec;
-    padding: 20px;
-    margin-top: -40px;
-    z-index: 1;
-  }
-  nav img {
-    width: 100px;
-  }
-  .flower-image {
-    bottom: 525px;
-  }
-}
-
-@media (max-width: 600px) {
-  .flower-image {
-    bottom: 580px;
-  }
-}

@@ -1,0 +1,123 @@
+.coverflow-section {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Align items at the top */
+  padding: 50px;
+  background-color: #f7f4f3;
+  gap: 60px; /* Increase space between the images and description */
+  flex-wrap: wrap;
+}
+
+.coverflow-container {
+  display: flex;
+
+  align-items: flex-start;
+  gap: 40px;
+  flex-direction: row;
+}
+
+.coverflow {
+  display: flex;
+  gap: 15px;
+  perspective: 1500px;
+}
+
+.coverflow-item {
+  width: 180px; /* Smaller photo size */
+  height: 250px;
+  background: #fff;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  border: 5px solid #e6e6e6;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--i) * 30deg))
+    translateZ(calc(150px - var(--i) * 75px));
+  transition: transform 0.5s, opacity 0.5s;
+  opacity: calc(1 - var(--i) * 0.2);
+}
+
+.coverflow-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.coverflow-item:hover {
+  transform: translateZ(250px) rotateY(0deg);
+  z-index: 10;
+  opacity: 1;
+}
+
+.description {
+  max-width: 400px;
+  align-self: flex-start;
+  text-align: center; /* Centers the button horizontally */
+}
+
+.description p {
+  font-family: "Quicksand", sans-serif;
+  color: #69594e;
+  margin: 20px 0;
+  font-size: 20px;
+  font-weight: 450;
+  line-height: 1.5; /* Improve readability */
+}
+
+.learn-more-button {
+  display: inline-block;
+  padding: 15px 30px;
+  background: linear-gradient(90deg, #3d342e, #69594e);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  transition: background 0.3s, transform 0.2s;
+  margin-top: 20px;
+}
+
+.learn-more-button:hover {
+  background: linear-gradient(90deg, #69594e, #3d342e);
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .coverflow-section {
+    flex-direction: column; /* Stack items vertically */
+    align-items: center; /* Center items horizontally */
+    gap: 30px;
+    padding: 20px; /* Adjust padding for smaller screens */
+  }
+
+  .coverflow-container {
+    flex-direction: column; /* Stack photos and description vertically */
+    align-items: center; /* Center items in the column */
+    gap: 20px;
+  }
+
+  .coverflow {
+    gap: 10px;
+    justify-content: center; /* Center the photo carousel */
+  }
+
+  .coverflow-item {
+    width: 150px;
+    height: 200px;
+  }
+
+  .description {
+    text-align: center;
+    max-width: 100%; /* Allow description to take full width */
+    padding: 10px; /* Add padding for better spacing */
+  }
+
+  .description p {
+    font-size: 16px;
+  }
+
+  .learn-more-button {
+    font-size: 16px;
+    padding: 10px 20px;
+  }
+}
