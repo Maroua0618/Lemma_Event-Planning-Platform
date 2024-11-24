@@ -69,11 +69,16 @@ body {
 /* Navigation styles */
 nav {
   display: flex;
-  padding: 1% 2%;
+  padding: 5px 0.3%; /* Reduced padding to make it smaller */
   justify-content: space-between;
   align-items: center;
-  position: relative;
-  z-index: 10; /* Ensures the nav bar stays on top */
+  position: fixed; /* Keeps it fixed on the page */
+  top: 0;
+  width: 100%; /* Ensures it spans the full width */
+  height: 50px; /* Sets a specific height for the nav bar */
+  background-color: #f7f4f3;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Adds a subtle shadow for better visibility */
+  z-index: 1000; /* Ensures it stays above other elements */
 }
 
 nav img {

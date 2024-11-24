@@ -61,6 +61,7 @@
   font-size: 20px;
   font-weight: 450;
   line-height: 1.5; /* Improve readability */
+  white-space: normal;
 }
 
 .learn-more-button {
