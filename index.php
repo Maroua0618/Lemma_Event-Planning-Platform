@@ -17,7 +17,12 @@
     />
     
   </head>
-  <?php include 'components/header.php'; ?>
+ <?php 
+ $videoSrc = ""; // Video file for the header
+$imageBackground = "../assets/Images/photos/header.jpg"; // No image background
+$serviceName = "";
+  
+   include 'components/header.php'; ?>
 
   <body>
 

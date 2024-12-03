@@ -4,13 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gourmet Culinary Experiences</title>
-    <link rel="stylesheet" href="../css/services.style.css" />
+    <link rel="stylesheet" href="../assets/css/services.style.css" />
 </head>
 <body>
 <?php
-$videoSrc = "../assets/Images/EventsPhotos/standard.mp4"; // Video file for the header
-$imageBackground = ""; // No image background
-$serviceName = "Event Video Service"; // Title of the service
+$videoSrc = ""; // Video file for the header
+$imageBackground = "../assets/Images/GourmetImages/Images1/img0.jpg"; // No image background
+$serviceName = "Gourmet Culinary Experiences</ti"; // Title of the service
 include '../components/header.php';
 ?>
       

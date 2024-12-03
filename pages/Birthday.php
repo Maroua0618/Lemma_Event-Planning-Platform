@@ -31,7 +31,7 @@ include '../components/header.php';
             floral arrangements to captivating table settings, our designs
             create a magical backdrop for unforgettable moments.
           </p>
-          <a href="birthday.decor.html">Explore Details</a>
+          <a href="birthday.decor.php">Explore Details</a>
         </div>
       </div>
 
@@ -48,7 +48,7 @@ include '../components/header.php';
             videography. Our talented team captures every emotion and detail,
             ensuring timeless memories to cherish.
           </p>
-          <a href="Photography.html">Explore Details</a>
+          <a href="Photography.php">Explore Details</a>
         </div>
       </div>
 
@@ -67,7 +67,7 @@ include '../components/header.php';
             cleanup, our dedicated team manages logistics and guest needs,
             allowing you to enjoy your celebration worry-free.
           </p>
-          <a href="EventStaffing.html">Explore Details</a>
+          <a href="EventStaffing.php">Explore Details</a>
         </div>
       </div>
 
@@ -84,7 +84,7 @@ include '../components/header.php';
             diverse menu tailored to your tastes. We cater to all dietary needs,
             ensuring a memorable culinary experience for every guest.
           </p>
-          <a href="GourmetCulinary.html">Explore Details</a>
+          <a href="GourmetCulinary.php">Explore Details</a>
         </div>
       </div>
 
@@ -101,7 +101,7 @@ include '../components/header.php';
             to sharp suits. Our consultants help you find the perfect look that
             matches your style and event theme.
           </p>
-          <a href="birthday.attire.html">Explore Details</a>
+          <a href="birthday.attire.php">Explore Details</a>
         </div>
       </div>
 
@@ -120,7 +120,7 @@ include '../components/header.php';
             ballroom, serene outdoor space, or intimate setting ,ensuring it
             aligns with your event's style and size for a memorable celebration.
           </p>
-          <a href="venuselection.html">Explore Details</a>
+          <a href="venuselection.php">Explore Details</a>
         </div>
         <!-- Placeholder image, adjust as needed -->
       </div>

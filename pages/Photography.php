@@ -8,9 +8,9 @@
 </head>
 <body>
 <?php
-$videoSrc = "../assets/Images/EventsPhotos/standard.mp4"; // Video file for the header
-$imageBackground = ""; // No image background
-$serviceName = "Event Video Service"; // Title of the service
+$videoSrc = ""; // Video file for the header
+$imageBackground = "../assets/Images/PhotographyImages/img0.jpg"; // No image background
+$serviceName = "Cinematic photography and videography"; // Title of the service
 include '../components/header.php';
 ?>
     <!-- Services Section -->

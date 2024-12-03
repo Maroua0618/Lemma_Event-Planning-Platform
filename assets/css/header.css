@@ -5,8 +5,7 @@
         to top,
         rgba(105, 89, 78, 0.8),
         rgba(105, 89, 78, 0)
-      ),
-      url("../Images/photos/header.jpg");
+      );
     background-position: center;
     background-size: cover;
     position: relative;
