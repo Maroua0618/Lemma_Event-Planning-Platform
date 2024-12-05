@@ -21,13 +21,18 @@ h3,
 
 /* Header section */
 .header {
-  min-height: 500px;
+  height: 500px;
   width: 100%;
+  background-image: linear-gradient(
+    to top,
+    rgba(105, 89, 78, 0.8),
+    rgba(105, 89, 78, 0)
+  );
   background-position: center;
   background-size: cover;
   position: relative;
-  overflow: hidden;
-  background-color: rgba(105, 89, 78, 0.7);
+  z-index: 1;
+  margin-top: 60px;
 }
 
 .hero-content {
@@ -46,18 +51,23 @@ h3,
 /* Navigation styles */
 nav {
   display: flex;
-  padding: 5px; /* Reduced padding to make it smaller */
+  padding: 5px 0.3%; /* Compact padding */
   justify-content: space-between;
   align-items: center;
   position: fixed; /* Keeps it fixed on the page */
   top: 0;
   width: 100%; /* Ensures it spans the full width */
-  height: 50px; /* Sets a specific height for the nav bar */
-  background-color: #f7f4f3;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Adds a subtle shadow for better visibility */
-  z-index: 1000; /* Ensures it stays above other elements */
+  height: 60px; /* Sets a specific height for the nav bar */
+  background-color: rgba(
+    247,
+    244,
+    243,
+    0.85
+  ); /* Slightly less transparent for better visibility */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for definition */
+  z-index: 9999; /* Ensures it stays above other elements */
+  transition: background-color 0.3s ease; /* Smooth transition for any dynamic changes */
 }
-
 nav img {
   width: 150px;
 }
@@ -67,27 +77,21 @@ nav img {
   text-align: right;
 }
 
-.nav-link ul {
-  list-style: none;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-}
-
 .nav-link ul li {
+  list-style: none;
+  display: inline-block;
   padding: 8px 12px;
   position: relative;
 }
-
-.nav-link ul li img {
+nav ul li img {
   width: 35px;
   height: auto;
-  vertical-align: middle;
+  vertical-align: middle; /* Ensures icon aligns with text */
 }
 
 .nav-link ul li a {
   font-family: "Playfair Display", serif;
-  font-weight: 800;
+  font-weight: 700;
   color: #3d342e;
   text-decoration: none;
   font-size: 20px;
@@ -106,9 +110,12 @@ nav img {
 .nav-link ul li a:hover::after {
   width: 100%;
 }
-
-.nav-link ul li:last-child a:hover::after {
-  width: 0;
+.nav-link ul li a img:hover {
+  background: none;
+  transform: none;
+}
+.nav-link ul li img:hover::after {
+  width: 0%;
 }
 
 .svg-overlay {

@@ -12,10 +12,6 @@ body {
   font-family: "Playfair Display", serif;
 }
 
-
-/* Add styles for video container */
-
-
 /* Services Section - Container for service cards */
 .Services {
   max-width: 1200px;
@@ -68,6 +64,7 @@ body {
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   border-radius: 15px;
   transition: transform 0.3s ease;
+  z-index: 0;
 }
 .content:hover {
   transform: translateY(-5px);

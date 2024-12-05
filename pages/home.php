@@ -72,7 +72,7 @@ include '../components/header.php';
               your experience unforgettable. Learn more about our values, our
               story, and the amazing team behind our success.
             </p>
-            <a href="About.html" class="learn-more-button">Learn More</a>
+            <a href="About.php" class="learn-more-button">Learn More</a>
           </div>
         </div>
       </section>
@@ -89,7 +89,7 @@ include '../components/header.php';
             <div class="overlay">
               <h3>Graduation Glitz & Glam</h3>
               <p>"A proud moment deserves an unforgettable celebration."</p>
-              <a href="Graduation.html" class="button-check-services"
+              <a href="Graduation.php" class="button-check-services"
                 >Check services</a
               >
             </div>
@@ -99,7 +99,7 @@ include '../components/header.php';
             <div class="overlay">
               <h3>Ever After Weddings</h3>
               <p>"Your love story deserves the perfect beginning."</p>
-              <a href="Wedding.html" class="button-check-services"
+              <a href="Wedding.php" class="button-check-services"
                 >Check services</a
               >
             </div>
@@ -109,7 +109,7 @@ include '../components/header.php';
             <div class="overlay">
               <h3>Whimsical Birthday Bash</h3>
               <p>"Celebrate life with a party as unique as you are."</p>
-              <a href="Birthday.html" class="button-check-services"
+              <a href="Birthday.php" class="button-check-services"
                 >Check services</a
               >
             </div>
@@ -126,7 +126,7 @@ include '../components/header.php';
                 "Creating memorable experiences for your business and team."
               </p>
               <a
-                href="CorporatePrestigeEvents.html"
+                href="CorporatePrestigeEvents.php"
                 class="button-check-services"
                 >Check services</a
               >
@@ -137,7 +137,7 @@ include '../components/header.php';
             <div class="overlay">
               <h3>Signature Events for Every Occasion</h3>
               <p>"Because every moment deserves to be celebrated."</p>
-              <a href="SignatureEvents.html" class="button-check-services"
+              <a href="SignatureEvents.php" class="button-check-services"
                 >Check services</a
               >
             </div>
@@ -148,7 +148,7 @@ include '../components/header.php';
               <h3>Joyful Baby Arrival Celebration</h3>
               <p>"Welcoming a precious new life with love and laughter!"</p>
               <a
-                href="BabyArrivalCelebration.html"
+                href="BabyArrivalCelebration.php"
                 class="button-check-services"
                 >Check services</a
               >

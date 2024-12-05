@@ -6,6 +6,7 @@
     <title>Graduation</title>
     <link rel="stylesheet" href="../assets/css/header.css" />
   </head>
+
 <section class="header" 
   <?php if (!empty($imageBackground)) : ?>
     style="background-image: url('<?= $imageBackground ?>');"
@@ -27,8 +28,20 @@
     <div class="nav-link">
       <ul>
         <li><a href="../index.php">Home</a></li>
+        <!-- Dropdown menu for Events -->
+        <li class="dropdown">
+          <a href="#" class="dropbtn">Events</a>
+          <div class="dropdown-content">
+            <a href="../pages/Graduation.php">Graduation</a>
+            <a href="../pages/Wedding.php">Weddings</a>
+            <a href="../pages/Birthday.php">Birthday</a>
+            <a href="../pages/CorporatePrestigeEvents.php">Prestige Events</a>
+            <a href="../pages/SignatureEvents.php">General Events</a>
+            <a href="../pages/BabyArrivalCelebration.php">Baby Arrival</a>
+          </div>
+        </li>
         <li><a href="../pages/about.php">About us</a></li>
-        <li><a href="../pages/ilog.php"> Log in</a></li>
+        <li><a href="../pages/ilog.php">Log in</a></li>
         <li>
           <a href="../pages/ServiceProviderProfile.php">
             <img src="../assets/Images/photos/account.png" alt="Account Icon" />
@@ -46,3 +59,5 @@
     </div>
   <?php endif; ?>
 </section>
+
+</html>

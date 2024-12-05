@@ -89,7 +89,7 @@
                     <br>
                 </div>
               <div></div>
-                <button class="button" id="servButton"><a href="addService.html">Add Service</a></button>
+                <button class="button" id="servButton"><a href="addService.php">Add Service</a></button>
                 </div>
             </div>
         </div>
