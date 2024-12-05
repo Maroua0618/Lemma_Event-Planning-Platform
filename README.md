@@ -59,7 +59,7 @@ Lemma/لمَّة is an Algerian online platform that helps users plan and organi
   - Nour ZAMICHE: Events' services (Décor,Photography,Event Staffing,Gourmet Culinary,Stylish Attir)+rating commenting, messaging and purchasing.
   - Belkeis SALHI: Home page (Logo, Header and Footer), most asked questions .
   - Imene TIFOUR: Log in and Sign in , Events Hosts and Service Provider profiles.
-  - Maroua SAYAH: Events' pages ( Wedding, Graduation, Baby Arrival,Corporate and signature events)+about us page+feedback.
+  - Maroua SAYAH: Events' pages ( Wedding, Graduation, Baby Arrival,Corporate and signature events)+about us+ Testimonial Section with Feedback +gallery section
 ##    Site Map
   ![photo_2024-11-02_18-56-33](https://github.com/user-attachments/assets/47158a4a-35c8-4344-a373-4270014dbf79)
 
