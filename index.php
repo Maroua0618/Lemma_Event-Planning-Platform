@@ -19,7 +19,7 @@
   </head>
  <?php 
  $videoSrc = ""; // Video file for the header
-$imageBackground = "../assets/Images/photos/header.jpg"; // No image background
+$imageBackground = "../assets/Images/photos/img00.jpg"; // No image background
 $serviceName = "";
   
    include 'components/header.php'; ?>
