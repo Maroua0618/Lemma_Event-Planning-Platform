@@ -27,32 +27,12 @@
 
   <body>
     <!-- Header with navigation -->
-    <section class="header">
-      <nav>
-        <a href="home.html"
-          ><img src="../assets/Images/photos/lemma logo dark.png" alt="Lemma Logo"
-        /></a>
-        <div class="nav-link">
-          <ul>
-            <li><a href="home.html">Home</a></li>
-            <li><a href="about.html">About us</a></li>
-            <li><a href="llog.html">Log in</a></li>
-            <li>
-              <a href="ServiceProviderProfile.html"
-                ><img src="../assets/Images/photos/account.png" alt="Account Icon"
-              /></a>
-            </li>
-          </ul>
-        </div>
-      </nav>
-
-      <img
-        class="svg-overlay"
-        src="../assets/Images/photos/Untitled-1.svg"
-        alt="SVG Overlay"
-      />
-    </section>
-
+<?php
+$videoSrc = ""; 
+$imageBackground = "../assets/Images/photos/account.png" ; 
+$serviceName = ""; // Title of the service
+include '../components/header.php';
+?>
     <!-- Main content with curved beige background -->
     <section class="main-content">
       <div class="description_HOME">
@@ -320,114 +300,8 @@
       <script src="../javascript/gallery.js"></script>
     </section>
 
-    <!-- Footer with brown and beige parts -->
-    <footer>
-      <div class="footer-brown">
-        <p class="motivation">
-          LET US BE THE ONE WHO REALIZES YOUR DREAM EVENTS CEREMONY.
-        </p>
-      </div>
-      <div class="flower-image">
-        <img
-          src="../assets/Images/photos/flower-for-footer.png"
-          alt="Flower Overlay"
-        />
-      </div>
-      <div class="footer-beige">
-        <div class="footer-beige-header">
-          <h2>One Platform, Endless Possibilities for Your Big Day.</h2>
-          <div class="social-icons">
-            <a href="#"
-              ><img
-                src="../assets/Images/photos/icons8-linkedin-96.png"
-                alt="LinkedIn"
-            /></a>
-            <a href="#"
-              ><img
-                src="../assets/Images/photos/icons8-facebook-96.png"
-                alt="Facebook"
-            /></a>
-            <a href="#"
-              ><img
-                src="../assets/Images/photos/icons8-instagram-96.png"
-                alt="Instagram"
-            /></a>
-          </div>
-        </div>
-        <div class="footer-content">
-          <div class="column">
-            <h4>ABOUT</h4>
-            <ul>
-              <li><a href="about.html">About Us</a></li>
-              <li><a href="about.html#our-story">Our Story</a></li>
-              <li><a href="about.html#why-choose-us">Why Choose Us</a></li>
-              <li><a href="about.html#our-team">Our Team</a></li>
-            </ul>
-          </div>
-          <div class="column">
-            <h4>SERVICES</h4>
-            <ul>
-              <li><a href="">Decoration</a></li>
-              <li><a href="">Catering</a></li>
-              <li><a href="">Event Staffing</a></li>
-              <li><a href="">Fashion Essentials</a></li>
-              <li><a href="">Photo & Video</a></li>
-            </ul>
-          </div>
-          <div class="column">
-            <h4>EVENTS</h4>
-            <ul>
-              <li><a href="Graduation.html">Graduation</a></li>
-              <li><a href="Wedding.html">Weddings</a></li>
-              <li><a href="Birthday.html">Birthday</a></li>
-              <li>
-                <a href="CorporatePrestigeEvents.html">Prestige Events</a>
-              </li>
-              <li><a href="SignatureEvents.html">General Events</a></li>
-              <li><a href="BabyArrivalCelebration.html">Baby Arrival</a></li>
-            </ul>
-          </div>
-
-          <div class="column">
-            <h4>CONTACT</h4>
-            <ul>
-              <li><a href="#">Phone Number</a></li>
-              <li><a href="#">Email Address</a></li>
-              <li><a href="#">Our Location</a></li>
-              <li><a href="#">Social Media</a></li>
-              <li><a href="#">User Policy</a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="copyright">
-          <div class="line-above"></div>
-          <p>&copy; 2024 Lemma . All rights reserved.</p>
-        </div>
-      </div>
-    </footer>
-
-    <div class="messaging-icon-container">
-      <div class="messaging-icon" onclick="toggleChatWindow()">
-        <img src="../assets/Images/photos/conversation.png" alt="Chat Icon" />
-      </div>
-    </div>
-
-    <!-- Chat Window -->
-    <div id="chatWindow">
-      <div class="chat-header">
-        <span>Chat with us!</span>
-        <button class="close-btn" onclick="closeChatWindow()">×</button>
-      </div>
-      <div id="messages">
-        <!-- Messages will appear here -->
-      </div>
-      <div class="chat-input-container">
-        <input type="text" id="chatInput" placeholder="Type a message..." />
-        <button id="sendBtn">Send</button>
-      </div>
-      <div id="typingIndicator">...</div>
-    </div>
-
+    <?php include '../components/footer.php'; ?>
+    <?php include '../components/messaging.php'; ?>
     <script src="../javascript/messaging.js"></script>
   </body>
 </html>

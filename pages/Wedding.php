@@ -126,7 +126,7 @@ include '../components/header.php';
           </p>
           <a href="venuselection.php">Explore Details</a>
         </div>
-        <!-- Placeholder image, adjust as needed -->
+     
       </div>
     </section>
     <!-- Footer with brown and beige parts -->
