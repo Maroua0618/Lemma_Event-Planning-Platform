@@ -53,16 +53,16 @@ include '../components/header.php';
           <!-- Coverflow Slider -->
           <div class="coverflow">
             <div class="coverflow-item" style="--i: 0">
-              <img src="../assets/Images/photos/g1.jpg" alt="Birthday Event" />
+              <img src="../assets/Images/photos/g1.jpg" />
             </div>
             <div class="coverflow-item" style="--i: 1">
-              <img src="../assets/Images/photos/g2.jpg" alt="Wedding Event" />
+              <img src="../assets/Images/photos/g2.jpg" />
             </div>
             <div class="coverflow-item" style="--i: 2">
-              <img src="../assets/Images/photos/g3.jpg" alt="Graduation Event" />
+              <img src="../assets/Images/photos/g3.jpg"  />
             </div>
             <div class="coverflow-item" style="--i: 2">
-              <img src="../assets/Images/photos/g4.jpg" alt="Graduation Event" />
+              <img src="../assets/Images/photos/g4.jpg"  />
             </div>
           </div>
 
