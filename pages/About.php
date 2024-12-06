@@ -9,30 +9,18 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="../assets/css/About.css" />
+
+     <link rel="stylesheet" href="../assets/css/About.css" />
   </head>
-  <section class="header" style="background-image: url(../assets/Images/AboutPics/about.png);">
-    <nav>
-            <a href="../index.php"><img src="../assets/Images/photos/lemma logo dark.png" alt="Lemma Logo"></a>
-            <div class="nav-link">
-                <ul>
-                    <li><a href="../index.php">Home</a></li>
-                    <li><a href="about.php">About us</a></li>
-                    <li><a href="llog.php">Log in</a></li>
-                    <li><a href="ServiceProviderProfile.php"><img src="../assets/Images/photos/account.png" alt="Account Icon"></a></li>
-                </ul>
-            </div>
-        </nav>
 
-      <img class="svg-overlay" src="../assets/Images/photos/Untitled-1.svg" alt="SVG Overlay" />
-
-      <div class="hero-content">
-        <h1>About Us</h1>
-        <p>Creating Unforgettable Moments, One Celebration at a Time</p>
-      </div>
-    </section>
   <body>
-  
+  <?php
+$videoSrc = ""; 
+$imageBackground = "../assets/Images/AboutPics/about.png" ; 
+$serviceName = ""; // Title of the service
+include '../components/header.php';
+
+?>
 
     <!-- Main Content -->
     <div class="container">

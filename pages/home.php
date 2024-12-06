@@ -32,7 +32,9 @@ $videoSrc = "";
 $imageBackground = "../assets/Images/photos/account.png" ; 
 $serviceName = ""; // Title of the service
 include '../components/header.php';
+
 ?>
+
     <!-- Main content with curved beige background -->
     <section class="main-content">
       <div class="description_HOME">

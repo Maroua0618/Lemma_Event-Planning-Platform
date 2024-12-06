@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../assets/css/EventsStyles.css" />
   </head>
   <body>
-    <!-- Header Section -->
+   
 
     <?php
 $videoSrc = "../assets/Images/EventsPhotos/Baby.mp4"; // Video file for the header

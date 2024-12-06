@@ -7,15 +7,21 @@
     <link rel="stylesheet" href="../assets/css/UserProfile.css" />
   
   </head>
-
+<section class="header">
+    <nav>
+            <a href="../index.php"><img src="../assets/Images/photos/lemma logo dark.png" alt="Lemma Logo"></a>
+            <div class="nav-link">
+                <ul>
+                    <li><a href="../index.php">Home</a></li>
+                    <li><a href="about.php">About us</a></li>
+                    <li><a href="llog.php">Log in</a></li>
+                    <li><a href="ServiceProviderProfile.php"><img src="../assets/Images/photos/account.png" alt="Account Icon"></a></li>
+                </ul>
+            </div>
+        </nav>
+        </section>
   <body>
-    <!-- Header with navigation -->
-    <  <?php
-$videoSrc = "../assets/Images/EventsPhotos/standard.mp4"; // Video file for the header
-$imageBackground = ""; // No image background
-$serviceName = "Event Video Service"; // Title of the service
-include '../components/header.php';
-?>
+
 
     <div class="outer-container">
       <div class="container">

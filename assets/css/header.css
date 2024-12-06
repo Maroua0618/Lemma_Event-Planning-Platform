@@ -36,7 +36,7 @@ nav {
   position: fixed; /* Keeps it fixed on the page */
   top: 0;
   width: 100%; /* Ensures it spans the full width */
-  height: 50px; /* Sets a specific height for the nav bar */
+  height: 60px;
   background-color: rgba(
     247,
     244,
