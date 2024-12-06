@@ -15,10 +15,9 @@
 }
 
 body {
-  background-color: #f7f4f3;
-  color: #69594e;
-  line-height: 1.5;
-  font-family: "Playfair Display", serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Main content */
@@ -103,10 +102,13 @@ h2 {
 }
 .overlay h3 {
   font-family: "Playfair Display", serif;
+  margin-bottom: 30px;
 }
 
 .overlay p {
   font-family: "Quicksand", sans-serif;
+  margin-top: 10px;
+  margin-bottom: 5px;
 }
 .button-check-services {
   display: inline-block;
