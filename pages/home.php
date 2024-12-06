@@ -90,7 +90,8 @@ include '../components/header.php';
             />
             <div class="overlay">
               <h3>Graduation Glitz & Glam</h3>
-              <p>"A proud moment deserves an unforgettable celebration."</p>
+              <p>"A proud moment deserves
+                 an unforgettable celebration."</p>
               <a href="Graduation.php" class="button-check-services"
                 >Check services</a
               >
@@ -100,7 +101,8 @@ include '../components/header.php';
             <img src="../assets/Images/photos/weddings.jpg" alt="Wedding Event" />
             <div class="overlay">
               <h3>Ever After Weddings</h3>
-              <p>"Your love story deserves the perfect beginning."</p>
+              <p>"Your love story deserves 
+                the perfect beginning."</p>
               <a href="Wedding.php" class="button-check-services"
                 >Check services</a
               >
@@ -110,7 +112,8 @@ include '../components/header.php';
             <img src="../assets/Images/photos/birthday2s.jpg" alt="Birthday Event" />
             <div class="overlay">
               <h3>Whimsical Birthday Bash</h3>
-              <p>"Celebrate life with a party as unique as you are."</p>
+              <p>"Celebrate life with a party
+                 as unique as you are."</p>
               <a href="Birthday.php" class="button-check-services"
                 >Check services</a
               >
@@ -125,7 +128,8 @@ include '../components/header.php';
             <div class="overlay">
               <h3>Corporate Prestige Events</h3>
               <p>
-                "Creating memorable experiences for your business and team."
+                "Creating memorable experiences 
+                for your business and team."
               </p>
               <a
                 href="CorporatePrestigeEvents.php"
@@ -138,7 +142,8 @@ include '../components/header.php';
             <img src="../assets/Images/photos/party1s.jpg" alt="Party Event" />
             <div class="overlay">
               <h3>Signature Events for Every Occasion</h3>
-              <p>"Because every moment deserves to be celebrated."</p>
+              <p>"Because every moment deserves 
+                to be celebrated."</p>
               <a href="SignatureEvents.php" class="button-check-services"
                 >Check services</a
               >
@@ -148,7 +153,8 @@ include '../components/header.php';
             <img src="../assets/Images/photos/babys.jpg" alt="Baby Celebration" />
             <div class="overlay">
               <h3>Joyful Baby Arrival Celebration</h3>
-              <p>"Welcoming a precious new life with love and laughter!"</p>
+              <p>"Welcoming a precious new 
+                life with love and laughter!"</p>
               <a
                 href="BabyArrivalCelebration.php"
                 class="button-check-services"
