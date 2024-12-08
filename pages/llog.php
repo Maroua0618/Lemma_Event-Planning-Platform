@@ -14,7 +14,7 @@
   <!--general sign-->
   <div class="generalSign" id="generalSign">
     <div class="genrsing sign-up">
-      <form id="signUpForm" action="home.html" method="post" autocomplete="off" novalidate>
+      <form id="signUpForm" action="/index.php" method="post" autocomplete="off" novalidate>
         <h1>Create Account</h1>
         <input type="text" id="signUpName" placeholder="Name"  />
         <input type="email" id="signUpEmail" name="user_email" placeholder="Enter Your Email" />
