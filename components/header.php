@@ -42,7 +42,7 @@
           </div>
         </li>
         <li><a href="../pages/about.php">About us</a></li>
-        <li><a href="../pages/Ilog.php">Log in</a></li>
+        <li><a href="../pages/llog.php">Log in</a></li>
         <li>
           <a href="../pages/ServiceProviderProfile.php">
             <img src="../assets/Images/photos/account.png" alt="Account Icon" />

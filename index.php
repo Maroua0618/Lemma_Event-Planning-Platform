@@ -64,7 +64,7 @@ $serviceName = "";
               your experience unforgettable. Learn more about our values, our
               story, and the amazing team behind our success.
             </p>
-            <a href="About.php" class="learn-more-button">Learn More</a>
+            <a href="../pages/About.php" class="learn-more-button">Learn More</a>
           </div>
         </div>
       </section>
