@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile Settings</title>
     <link rel="stylesheet" href="../assets/css/ServiceProviderProfile.css">
+    <link rel="icon" href="../assets/Images/icon.png" type="image/png">
 </head>
 <section class="header">
     <nav>
