@@ -19,6 +19,22 @@ h3,
   font-family: "Playfair Display", serif;
 }
 
+/* Header section */
+.header {
+  height: 500px;
+  width: 100%;
+  background-image: linear-gradient(
+    to top,
+    rgba(105, 89, 78, 0.8),
+    rgba(105, 89, 78, 0)
+  );
+  background-position: center;
+  background-size: cover;
+  position: relative;
+  z-index: 1;
+  margin-top: 60px;
+}
+
 .hero-content {
   position: relative;
   z-index: 2;
@@ -30,6 +46,112 @@ h3,
 .hero-content h1 {
   font-size: 48px;
   margin-bottom: 20px;
+}
+
+nav {
+  display: flex;
+  padding: 5px 0.3%; /* Compact padding */
+  justify-content: space-between;
+  align-items: center;
+  position: fixed; /* Keeps it fixed on the page */
+  top: 0;
+  width: 100%; /* Ensures it spans the full width */
+  height: 60px;
+  background-color: rgba(
+    247,
+    244,
+    243,
+    0.85
+  ); /* Slightly less transparent for better visibility */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for definition */
+  z-index: 1000; /* Ensures it stays above other elements */
+  transition: background-color 0.3s ease; /* Smooth transition for any dynamic changes */
+}
+nav img {
+  width: 150px;
+}
+
+.nav-link {
+  flex: 1;
+  text-align: right;
+}
+
+.nav-link ul li {
+  list-style: none;
+  display: inline-block;
+  padding: 8px 12px;
+  position: relative;
+}
+
+nav ul li img {
+  width: 35px;
+  height: auto;
+  vertical-align: middle; /* Ensures icon aligns with text */
+}
+
+.nav-link ul li a {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  color: #3d342e;
+  text-decoration: none;
+  font-size: 20px;
+}
+
+.nav-link ul li a::after {
+  content: "";
+  width: 0%;
+  height: 2px;
+  background: #69594e;
+  display: block;
+  margin: auto;
+  transition: 0.5s;
+}
+
+.nav-link ul li a:hover::after {
+  width: 100%;
+}
+.nav-link ul li a img:hover {
+  background: none;
+  transform: none;
+}
+.nav-link ul li img:hover::after {
+  width: 0%;
+}
+
+/* SVG Overlay */
+.svg-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  z-index: 0; /* Make sure the SVG overlay stays behind the nav */
+}
+
+/* Dropdown Menu Styles */
+.dropdown {
+  position: relative;
+  display: inline-block;
+  z-index: 100;
+}
+
+.dropdown-content {
+  margin-top: 15px;
+  display: none;
+  position: absolute;
+  background-color: rgba(247, 244, 243, 0.7);
+  min-width: 170px; /* Reduce the width of the dropdown */
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2); /* Add a shadow for better visibility */
+  z-index: 100;
+}
+
+.dropdown-content a {
+  padding: 8px 10px; /* Reduced padding for smaller items */
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
 }
 
 .container {
