@@ -12,15 +12,46 @@
 
      <link rel="stylesheet" href="../assets/css/About.css" />
   </head>
+  <section class="header" style="background-image: url(../assets/Images/AboutPics/about.png);">
+    <nav>
+            <a href="../index.php"><img src="../assets/Images/photos/lemma logo dark.png" alt="Lemma Logo"></a>
+            <div class="nav-link">
+                <ul>
+                    <li><a href="../index.php">Home</a></li>
+                    <li class="dropdown">
+          <a href="#" class="dropbtn">Events</a>
+          <div class="dropdown-content">
+            <a href="../pages/Graduation.php">Graduation</a>
+            <a href="../pages/Wedding.php">Weddings</a>
+            <a href="../pages/Birthday.php">Birthday</a>
+            <a href="../pages/CorporatePrestigeEvents.php">Prestige Events</a>
+            <a href="../pages/SignatureEvents.php">General Events</a>
+            <a href="../pages/BabyArrivalCelebration.php">Baby Arrival</a>
+          </div>
+        </li>
+        <li><a href="../pages/about.php">About us</a></li>
+        <li><a href="../pages/Ilog.php">Log in</a></li>
+        <li>
+          <a href="../pages/ServiceProviderProfile.php">
+            <img src="../assets/Images/photos/account.png" alt="Account Icon" />
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
 
+      <img class="svg-overlay" src="../assets/Images/photos/Untitled-1.svg" alt="SVG Overlay" />
+
+
+
+      <div class="hero-content">
+        <h1>About Us</h1>
+        <p>Creating Unforgettable Moments, One Celebration at a Time</p>
+      </div>
+    </section>
+  </head>
   <body>
-  <?php
-$videoSrc = ""; 
-$imageBackground = "../assets/Images/AboutPics/about.png" ; 
-$serviceName = ""; // Title of the service
-include '../components/header.php';
 
-?>
 
     <!-- Main Content -->
     <div class="container">
