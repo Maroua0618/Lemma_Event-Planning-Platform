@@ -8,6 +8,7 @@
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Quicksand:wght@400;600&display=swap"
       rel="stylesheet"
     />
+    <link rel="icon" href="../assets/Images/icon.png" type="image/png">
 
 
      <link rel="stylesheet" href="../assets/css/About.css" />
