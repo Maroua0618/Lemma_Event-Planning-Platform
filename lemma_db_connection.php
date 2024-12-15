@@ -1,17 +1,20 @@
 <?php
 // Database credentials
-$servername = "localhost"; // or "127.0.0.1"
-$username = "root"; // Default XAMPP username
-$password = ""; // Default XAMPP password (empty by default)
-$dbname = "lemma"; 
-// Create connection
-$conn = new mysqli($servername, $username, $password, $dbname);
+$servername = "mysql-201358f9-lemma.e.aivencloud.com"; // Remote hostname
+$username = "avnadmin";                               // Username
+$password = "AVNS_hhRn6pTkCvWi6n3LdaD";               // Password
+$dbname = "defaultdb";                                // Database name
+$port = 16652;                                        // Port
 
-// Check connection
+// Initialize MySQLi connection
+$conn = new mysqli($servername, $username, $password, $dbname, $port);
+
+// Check the connection
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
-echo "Connected successfully";
+
+echo "Connection successful!";
 
 // Close the connection
 $conn->close();
