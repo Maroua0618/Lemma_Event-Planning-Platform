@@ -37,12 +37,14 @@ CREATE TABLE `event` (
 -- --------------------------------------------------------
 -- Table structure for table `feedback`
 -- --------------------------------------------------------
-CREATE TABLE `feedback` (
-  `FeedBack_Id` INT NOT NULL AUTO_INCREMENT,
-  `User_Id` INT NOT NULL,
-  `Comment` TEXT NOT NULL,
-  PRIMARY KEY (`FeedBack_Id`),
-  KEY `forign_key_feedback_user` (`User_Id`)
+CREATE TABLE feedback (
+    feedback_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_name VARCHAR(255) NOT NULL,
+    feedback_text TEXT NOT NULL,
+    event_type VARCHAR(100) NOT NULL,
+    image_path VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------

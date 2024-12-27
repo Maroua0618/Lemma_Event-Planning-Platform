@@ -1,7 +1,7 @@
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
   // Get DOM elements
   const slidesContainer = document.querySelector(".slides");
-  let slides = document.querySelectorAll(".slide"); // Use let for re-assignment
+  let slides = document.querySelectorAll(".slide");
   const dotsContainer = document.querySelector(".slider-dots");
   const feedbackModal = document.getElementById("feedbackModal");
   const addFeedbackBtn = document.getElementById("addFeedbackBtn");
@@ -12,18 +12,62 @@ document.addEventListener("DOMContentLoaded", function () {
   let currentSlide = 0;
   let slideInterval;
 
-  // Create dots for each slide
-  slides.forEach((_, index) => {
+  // Fetch testimonials from database
+  async function loadTestimonials() {
+    try {
+      const response = await fetch("includes/get_feedbacks.php");
+      const result = await response.json();
+
+      if (result.success) {
+        slidesContainer.innerHTML = ""; // Clear existing slides
+        dotsContainer.innerHTML = ""; // Clear existing dots
+
+        result.data.forEach((testimonial) => {
+          const slide = createNewSlide(testimonial);
+          slidesContainer.appendChild(slide);
+        });
+
+        slides = document.querySelectorAll(".slide");
+        slides.forEach((_, index) => createDot(index));
+
+        if (slides.length > 0) {
+          goToSlide(0);
+          startSlideshow();
+        }
+      }
+    } catch (error) {
+      console.error("Error loading testimonials:", error);
+    }
+  }
+
+  // Function to create and append a dot
+  function createDot(index) {
     const dot = document.createElement("div");
     dot.classList.add("dot");
     if (index === 0) dot.classList.add("active");
     dot.addEventListener("click", () => goToSlide(index));
     dotsContainer.appendChild(dot);
-  });
+  }
+
+  function createNewSlide(data) {
+    const slide = document.createElement("div");
+    slide.className = "slide";
+    const imageURL = data.image_path || "../assets/Images/photos/account.png";
+    slide.innerHTML = `
+      <div class="client_info">
+        <img src="${imageURL}" alt="${data.user_name}" class="image" />
+        <span class="name">${data.user_name}</span>
+      </div>
+      <p>"${data.feedback_text}"</p>
+      <i class="bx bxs-quote-alt-left quote-icon"></i>
+      <div class="event-type">${data.event_type}</div>
+    `;
+    return slide;
+  }
 
   // Function to update slide position
   function updateSlidePosition() {
-    slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`; // Correct template literal
+    slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
     document.querySelectorAll(".dot").forEach((dot, index) => {
       dot.classList.toggle("active", index === currentSlide);
     });
@@ -45,11 +89,16 @@ document.addEventListener("DOMContentLoaded", function () {
   // Function to reset interval
   function resetInterval() {
     clearInterval(slideInterval);
-    slideInterval = setInterval(nextSlide, 2000);
+    slideInterval = setInterval(nextSlide, 5000);
   }
 
   // Start auto-sliding
-  resetInterval();
+  function startSlideshow() {
+    resetInterval();
+  }
+
+  // Initial load of testimonials
+  await loadTestimonials();
 
   // Modal functionality for adding feedback
   addFeedbackBtn.onclick = () => {
@@ -69,61 +118,45 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   // Handle form submission
-  feedbackForm.onsubmit = (e) => {
+  feedbackForm.onsubmit = async (e) => {
     e.preventDefault();
 
     // Collect form data
     const name = document.getElementById("name").value;
     const eventType = document.getElementById("eventType").value;
     const feedback = document.getElementById("feedback").value;
-    const imageFile = document.getElementById("userImage")
-      ? document.getElementById("userImage").files[0]
-      : null;
+    const imageFile = document.getElementById("image").files[0];
 
-    // Create new slide element
-    const newSlide = document.createElement("div");
-    newSlide.className = "slide";
+    const formData = new FormData();
+    formData.append("name", name);
+    formData.append("eventType", eventType);
+    formData.append("feedback", feedback);
+    if (imageFile) formData.append("image", imageFile);
 
-    // Set image URL or default image
-    const imageUrl = imageFile
-      ? URL.createObjectURL(imageFile)
-      : "photos/default-user.jpg";
+    try {
+      const response = await fetch("includes/submit_feedback.php", {
+        method: "POST",
+        body: formData,
+      });
 
-    // Set slide HTML
-    newSlide.innerHTML = `
-      <div class="client_info">
-        <img src="${imageUrl}" alt="" class="image" />
-        <span class="name">${name}</span>
-      </div>
-      <p>"${feedback}"</p>
-      <i class="bx bxs-quote-alt-left quote-icon"></i>
-      <div class="event-type">${eventType}</div>
-    `;
+      const result = await response.json();
 
-    // Append new slide to the container
-    slidesContainer.appendChild(newSlide);
-
-    // Add new dot for the new slide
-    const newDot = document.createElement("div");
-    newDot.classList.add("dot");
-    newDot.addEventListener("click", () => goToSlide(slides.length)); // Go to the last slide
-    dotsContainer.appendChild(newDot);
-
-    // Update slides NodeList
-    slides = document.querySelectorAll(".slide");
-
-    // Go to the new slide
-    goToSlide(slides.length - 1);
-
-    // Show feedback confirmation message
-    feedbackConfirmation.style.display = "block";
-
-    // Reset the form and close modal after a delay
-    setTimeout(() => {
-      feedbackForm.reset();
-      feedbackForm.style.display = "block";
-      feedbackModal.style.display = "none";
-      feedbackConfirmation.style.display = "none";
-    }, 3000);
+      if (result.success) {
+        await loadTestimonials(); // Reload all testimonials
+        feedbackForm.reset();
+        feedbackConfirmation.textContent = "Thank you for your feedback!";
+        feedbackConfirmation.style.display = "block";
+        setTimeout(() => {
+          feedbackModal.style.display = "none";
+          feedbackConfirmation.style.display = "none";
+        }, 3000);
+      } else {
+        throw new Error(result.error);
+      }
+    } catch (error) {
+      feedbackConfirmation.textContent =
+        "Error submitting feedback. Please try again.";
+      feedbackConfirmation.style.display = "block";
+    }
   };
 });
