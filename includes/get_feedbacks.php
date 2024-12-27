@@ -1,6 +1,6 @@
 <?php
 header('Content-Type: application/json');
-require_once "db_connection.php";
+require_once "../Database/db.php";
 
 try {
     $stmt = $pdo->query("SELECT user_name, feedback_text, event_type, image_path FROM feedback ORDER BY created_at DESC");
