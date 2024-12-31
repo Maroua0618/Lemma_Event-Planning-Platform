@@ -2,78 +2,70 @@
 .header {
   height: 500px;
   width: 100%;
-  background-image: linear-gradient(
-    to top,
-    rgba(105, 89, 78, 0.8),
-    rgba(105, 89, 78, 0)
-  );
+  background-image: linear-gradient(to top, rgba(105, 89, 78, 0.8), rgba(105, 89, 78, 0));
   background-position: center;
   background-size: cover;
   position: relative;
-  z-index: 1;
+  z-index: 2;
   margin-top: 60px;
 }
 
 .Service_Name {
   position: absolute;
-  top: 20%; /* Position relative to the header section */
-  bottom: 50%; /* Distance from the bottom of the header */
-  left: 50%; /* Center horizontally */
-  transform: translateX(-50%); /* Adjust alignment for centering */
-  color: white; /* Text color */
-  font-size: 2rem; /* Adjust text size */
-  font-family: "Playfair Display", serif; /* Example font, replace if needed */
-  border-radius: 8px; /* Rounded corners */
-  text-align: center; /* Center text alignment */
+  top: 20%;
+  bottom: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 2rem;
+  font-family: "Playfair Display", serif;
+  border-radius: 8px;
+  text-align: center;
 }
 
-/* Navigation styles */
+/* Navbar styling */
 nav {
   display: flex;
-  padding: 5px 0.3%; /* Compact padding */
   justify-content: space-between;
   align-items: center;
-  position: fixed; /* Keeps it fixed on the page */
+  background-color: rgba(247, 244, 243, 0.85);
+  padding: 10px 20px;
+  position: fixed;
   top: 0;
-  width: 100%; /* Ensures it spans the full width */
+  width: 100%;
   height: 60px;
-  background-color: rgba(
-    247,
-    244,
-    243,
-    0.85
-  ); /* Slightly less transparent for better visibility */
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for definition */
-  z-index: 1000; /* Ensures it stays above other elements */
-  transition: background-color 0.3s ease; /* Smooth transition for any dynamic changes */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  transition: background-color 0.3s ease;
 }
+
 nav img {
   width: 150px;
 }
 
 .nav-link {
-  flex: 1;
-  text-align: right;
+  flex-grow: 1;
+  display: flex;
+  justify-content: flex-end;
 }
 
-.nav-link ul li {
+nav ul {
+  display: flex;
   list-style: none;
-  display: inline-block;
-  padding: 8px 12px;
-  position: relative;
+  align-items: center;
+  margin: 0;
+  padding: 0;
 }
 
-nav ul li img {
-  width: 35px;
-  height: auto;
-  vertical-align: middle; /* Ensures icon aligns with text */
+nav ul li {
+  margin: 0 15px;
 }
 
-.nav-link ul li a {
-  font-family: "Playfair Display", serif;
-  font-weight: 700;
+nav ul li a {
   color: #3d342e;
   text-decoration: none;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
   font-size: 20px;
 }
 
@@ -90,37 +82,67 @@ nav ul li img {
 .nav-link ul li a:hover::after {
   width: 100%;
 }
-.nav-link ul li a img:hover {
-  background: none;
-  transform: none;
-}
-.nav-link ul li img:hover::after {
-  width: 0%;
+
+/* Hamburger menu */
+.hamburger {
+  display: none;
+  cursor: pointer;
+  z-index: 1001;
 }
 
-/* SVG Overlay */
-.svg-overlay {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: auto;
-  z-index: 0; /* Make sure the SVG overlay stays behind the nav */
+.hamburger i {
+  font-size: 32px;
+  color: #3d342e;
 }
+
+/* Profile Icon */
+.profile-icon {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}
+
+/* Dropdown Menu Styles */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: rgba(247, 244, 243, 0.95);
+  min-width: 170px;
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+  z-index: 1002;
+  top: 100%;
+  left: 0;
+}
+
+.dropdown-content a {
+  padding: 12px 16px;
+  display: block;
+  font-size: 16px;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Video container */
 .video-container {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: -1; /* Place behind other content */
+  z-index: -1;
   overflow: hidden;
 }
 
-/* Style the video element */
 .header-video {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Cover the entire container */
+  object-fit: cover;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -129,7 +151,6 @@ nav ul li img {
   min-height: 100%;
 }
 
-/* Add a slight overlay to ensure text readability */
 .video-container::after {
   content: "";
   position: absolute;
@@ -140,29 +161,62 @@ nav ul li img {
   background: rgba(255, 255, 255, 0.2);
 }
 
-/* Dropdown Menu Styles */
-.dropdown {
-  position: relative;
-  display: inline-block;
-  z-index: 100;
-}
-
-.dropdown-content {
-  margin-top: 15px;
-  display: none;
+/* SVG Overlay */
+.svg-overlay {
   position: absolute;
-  background-color: rgba(247, 244, 243, 0.7);
-  min-width: 170px; /* Reduce the width of the dropdown */
-  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2); /* Add a shadow for better visibility */
-  z-index: 100;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  z-index: 0;
 }
 
-.dropdown-content a {
-  padding: 8px 10px; /* Reduced padding for smaller items */
-  text-decoration: none;
-  display: block;
-}
+/* Media Queries */
+@media (max-width: 768px) {
+  .nav-link {
+    position: fixed;
+    top: 60px;
+    right: -100%;
+    width: 100%;
+    height: calc(100vh - 60px);
+    background-color: rgba(247, 244, 243, 0.95);
+    transition: 0.3s ease-in-out;
+    overflow-y: auto;
+  }
 
-.dropdown:hover .dropdown-content {
-  display: block;
+  .nav-link.active {
+    right: 0;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  nav ul {
+    flex-direction: column;
+    width: 100%;
+    padding: 20px 0;
+  }
+
+  nav ul li {
+    margin: 15px 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  .dropdown-content {
+    position: static;
+    background-color: transparent;
+    box-shadow: none;
+    display: none;
+    width: 100%;
+  }
+
+  .dropdown.active .dropdown-content {
+    display: block;
+  }
+
+  .dropdown-content a {
+    padding: 10px 0;
+    font-size: 16px;
+  }
 }

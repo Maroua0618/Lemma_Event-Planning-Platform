@@ -1,5 +1,4 @@
 /* Footer */
-/* Footer */
 footer {
   position: relative;
   width: 100%;
@@ -13,6 +12,7 @@ footer {
   clip-path: ellipse(80% 100% at 50% 0%);
   position: relative;
   z-index: 3;
+  width:100%
 }
 .motivation {
   font-size: 1.4em;
@@ -55,6 +55,12 @@ footer {
   display: flex;
   justify-content: space-between;
   text-align: left;
+  flex-wrap: wrap; /* Allow columns to wrap */
+}
+
+.footer-content .column {
+  flex: 1 1 22%; /* Take up approximately 22% of the container width */
+  max-width: 22%;
 }
 
 .footer-content .column h4 {
@@ -133,24 +139,27 @@ footer {
   margin: 0 auto 15px auto; /* Center the line with spacing below */
 }
 
-/*for smaller screens*/
-@media (max-width: 700px) {
-  .footer-beige {
-    background-color: #f3efec;
-    padding: 20px;
-    margin-top: -40px;
-    z-index: 1;
-  }
-  nav img {
-    width: 100px;
-  }
-  .flower-image {
-    bottom: 525px;
+/* for smaller screens */
+@media (max-width: 900px) {
+  .footer-content .column {
+    flex: 1 1 45%; /* Take up 45% of the container width, allowing for 2 columns */
+    max-width: 45%;
   }
 }
 
 @media (max-width: 600px) {
   .flower-image {
     bottom: 580px;
+  }
+
+  /* Adjust footer content for smaller screens */
+  .footer-content .column {
+    flex: 1 1 100%; /* Take up 100% of the container width */
+    max-width: 100%;
+  }
+
+  .footer-content {
+    flex-direction: column; /* Stack columns vertically */
+    align-items: center; /* Center align the columns */
   }
 }

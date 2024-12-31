@@ -14,26 +14,67 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
     rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
 </head>
-<?php
-$videoSrc = ""; // Video file for the header
-$imageBackground = "assets/Images/photos/home1.jpg";
-$serviceName = "";
-
-include 'components/header.php'; ?>
 
 <body>
+  <section class="header">
+    <!-- Navbar with Hamburger Menu -->
+    <nav>
+      <a href="index.php">
+        <img src="assets/Images/photos/lemma logo dark.png" alt="Lemma Logo" />
+      </a>
+      <div class="nav-link">
+        <ul id="nav-links">
+          <li><a href="index.php">Home</a></li>
+          <li class="dropdown">
+            <a href="#" class="dropbtn">Events</a>
+            <div class="dropdown-content">
+              <a href="pages/Graduation.php">Graduation</a>
+              <a href="pages/Wedding.php">Weddings</a>
+              <a href="pages/Birthday.php">Birthday</a>
+              <a href="pages/CorporatePrestigeEvents.php">Prestige Events</a>
+              <a href="pages/SignatureEvents.php">General Events</a>
+              <a href="pages/BabyArrivalCelebration.php">Baby Arrival</a>
+            </div>
+          </li>
+          <li><a href="pages/about.php">About us</a></li>
+          <li><a href="pages/llog.php">Log in</a></li>
+          <li>
+            <a href="pages/ServiceProviderProfile.php">
+              <img src="assets/Images/photos/account.png" alt="Account Icon" class="profile-icon" />
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+    </nav>
+    <img class="svg-overlay" src="assets/Images/photos/Untitled-1.svg" alt="SVG Overlay" />
+  </section>
+
+  <!-- Rest of your HTML content -->
+
+  <script>
+    document.getElementById('hamburger').onclick = function() {
+      document.getElementById('nav-links').classList.toggle('active');
+    }
+  </script>
+
 
   <section class="main-content">
     <div class="description_HOME">
       <div class="image-container">
         <img src="assets/images/photos/flower-for-main.png" alt="Small Image" />
       </div>
+      <div class="line-container">
+        <div class="vertical-line"></div>
+      </div>
       <p>
         Welcome to <span class="playfair-display"><strong>Lemma</strong></span>, your one-stop platform for organizing unforgettable events! Whether
-        it's a wedding, graduation, or any special celebration, we have all
-        the services you need in one place.
+        it's a wedding, graduation, or any special celebration, we have all the services you need in one place.
       </p>
     </div>
     <section class="coverflow-section">
@@ -57,12 +98,9 @@ include 'components/header.php'; ?>
         <!-- Description -->
         <div class="description">
           <p>
-            Discover who we are and what drives us! Our mission is to create
-            meaningful connections and provide exceptional services to make
-            your experience unforgettable. Learn more about our values, our
-            story, and the amazing team behind our success.
+            Discover who we are and what drives us! Our mission is to create meaningful connections and provide exceptional services to make your experience unforgettable. Learn more about our values, our story, and the amazing team behind our success.
           </p>
-          <a href="../pages/About.php" class="learn-more-button">Learn More</a>
+          <a href="pages/About.php" class="learn-more-button">Learn More</a>
         </div>
       </div>
     </section>
@@ -72,13 +110,11 @@ include 'components/header.php'; ?>
       <h2>Type of Events</h2>
       <div class="cards-area">
         <div class="card">
-          <img
-            src="assets/Images/photos/graduations.jpg"
-            alt="Graduation Event" />
+          <img src="assets/Images/photos/graduations.jpg" alt="Graduation Event" />
           <div class="overlay">
             <h3>Graduation Glitz & Glam</h3>
             <p>"A proud moment deserves an unforgettable celebration."</p>
-            <a href="../pages/Graduation.php" class="button-check-services">Check services</a>
+            <a href="pages/Graduation.php" class="button-check-services">Check services</a>
           </div>
         </div>
         <div class="card">
@@ -86,7 +122,7 @@ include 'components/header.php'; ?>
           <div class="overlay">
             <h3>Ever After Weddings</h3>
             <p>"Your love story deserves the perfect beginning."</p>
-            <a href="../pages/Wedding.php" class="button-check-services">Check services</a>
+            <a href="pages/Wedding.php" class="button-check-services">Check services</a>
           </div>
         </div>
         <div class="card">
@@ -94,22 +130,15 @@ include 'components/header.php'; ?>
           <div class="overlay">
             <h3>Whimsical Birthday Bash</h3>
             <p>"Celebrate life with a party as unique as you are."</p>
-            <a href="../pages/Birthday.php" class="button-check-services">Check services</a>
+            <a href="pages/Birthday.php" class="button-check-services">Check services</a>
           </div>
         </div>
-
         <div class="card">
-          <img
-            src="assets/Images/photos/formal partys.jpg"
-            alt="Corporate Event" />
+          <img src="assets/Images/photos/formal partys.jpg" alt="Corporate Event" />
           <div class="overlay">
             <h3>Corporate Prestige Events</h3>
-            <p>
-              "Creating memorable experiences for your business and team."
-            </p>
-            <a
-              href="../pages/CorporatePrestigeEvents.php"
-              class="button-check-services">Check services</a>
+            <p>"Creating memorable experiences for your business and team."</p>
+            <a href="pages/CorporatePrestigeEvents.php" class="button-check-services">Check services</a>
           </div>
         </div>
         <div class="card">
@@ -117,7 +146,7 @@ include 'components/header.php'; ?>
           <div class="overlay">
             <h3>Signature Events for Every Occasion</h3>
             <p>"Because every moment deserves to be celebrated."</p>
-            <a href="../pages/SignatureEvents.php" class="button-check-services">Check services</a>
+            <a href="pages/SignatureEvents.php" class="button-check-services">Check services</a>
           </div>
         </div>
         <div class="card">
@@ -125,9 +154,7 @@ include 'components/header.php'; ?>
           <div class="overlay">
             <h3>Joyful Baby Arrival Celebration</h3>
             <p>"Welcoming a precious new life with love and laughter!"</p>
-            <a
-              href="../pages/BabyArrivalCelebration.php"
-              class="button-check-services">Check services</a>
+            <a href="pages/BabyArrivalCelebration.php" class="button-check-services">Check services</a>
           </div>
         </div>
       </div>
@@ -145,10 +172,7 @@ include 'components/header.php'; ?>
           <label for="faq1" class="faq-question">What is Lemma?</label>
           <div class="faq-answer">
             <p>
-              Lemma is an Algerian online platform that connects users with
-              service providers for various events such as weddings, parties,
-              and graduations. We simplify the process by offering a one-stop
-              solution for all your event planning needs.
+              Lemma is an Algerian online platform that connects users with service providers for various events such as weddings, parties, and graduations. We simplify the process by offering a one-stop solution for all your event planning needs.
             </p>
           </div>
         </div>
@@ -158,9 +182,7 @@ include 'components/header.php'; ?>
           <label for="faq2" class="faq-question">How does Lemma work?</label>
           <div class="faq-answer">
             <p>
-              You can browse service providers like photographers, decorators,
-              and pastry chefs, compare their services, prices, and reviews,
-              and book them directly through our platform.
+              You can browse service providers like photographers, decorators, and pastry chefs, compare their services, prices, and reviews, and book them directly through our platform.
             </p>
           </div>
         </div>
@@ -170,9 +192,7 @@ include 'components/header.php'; ?>
           <label for="faq3" class="faq-question">How do I find the right vendors for my event?</label>
           <div class="faq-answer">
             <p>
-              Use our search filters to sort vendors based on services,
-              location, pricing, and user reviews. You can easily compare
-              different providers to find the best fit for your event.
+              Use our search filters to sort vendors based on services, location, pricing, and user reviews. You can easily compare different providers to find the best fit for your event.
             </p>
           </div>
         </div>
@@ -182,9 +202,7 @@ include 'components/header.php'; ?>
           <label for="faq4" class="faq-question">What types of events does Lemma cater to?</label>
           <div class="faq-answer">
             <p>
-              Lemma is designed to help plan all kinds of events, from
-              weddings and corporate events to graduations and birthday
-              parties.
+              Lemma is designed to help plan all kinds of events, from weddings and corporate events to graduations and birthday parties.
             </p>
           </div>
         </div>
@@ -202,17 +220,12 @@ include 'components/header.php'; ?>
             <!-- Initial testimonials -->
             <div class="slide">
               <div class="client_info">
-                <img
-                  src=""
-                  alt=""
-                  class="image" />
+                <img src="" alt="" class="image" />
                 <span class="name">Michael Chen</span>
               </div>
 
               <p>
-                "Our corporate event was executed flawlessly. The team's
-                professionalism and attention to detail made our company
-                anniversary truly memorable. Highly recommend!"
+                "Our corporate event was executed flawlessly. The team's professionalism and attention to detail made our company anniversary truly memorable. Highly recommend!"
               </p>
               <i class="bx bxs-quote-alt-left quote-icon"></i>
               <div class="event-type">Corporate Event</div>
@@ -250,10 +263,7 @@ include 'components/header.php'; ?>
               </select>
             </div>
             <div class="form-group">
-              <textarea
-                id="feedback"
-                required
-                placeholder="Share your experience..."></textarea>
+              <textarea id="feedback" required placeholder="Share your experience..."></textarea>
             </div>
 
             <button type="submit" class="submit-btn">Submit Feedback</button>
@@ -274,6 +284,8 @@ include 'components/header.php'; ?>
   </section>
   <?php include 'components/footer.php'; ?>
   <?php include 'components/messaging.php'; ?>
+
+ 
 </body>
 
 </html>
