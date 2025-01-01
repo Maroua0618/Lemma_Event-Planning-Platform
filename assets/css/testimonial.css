@@ -195,22 +195,27 @@
   transform: scale(1.05);
 }
 
-/* Feedback Button */
+/* Feedback Button 
+ */
+
 .feedback-btn {
-  background-color: var(--primary-color);
-  color: #f3efec;
-  border: none;
   padding: 12px 24px;
-  border-radius: 25px;
-  font-family: "Quicksand", sans-serif;
+  background: linear-gradient(90deg, #3d342e, #69594e);
+  color: #fff;
+  border: none;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-family: "Playfair Display", serif;
   font-size: 16px;
   cursor: pointer;
+
+  transition: background 0.3s, transform 0.2s;
   margin-top: 30px;
-  transition: transform 0.3s, background-color 0.3s;
 }
 
 .feedback-btn:hover {
-  background-color: var(--hover-color);
+  background: linear-gradient(90deg, #69594e, #3d342e);
   transform: scale(1.05);
 }
 
