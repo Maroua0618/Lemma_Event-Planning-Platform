@@ -2,7 +2,11 @@
 .header {
   height: 500px;
   width: 100%;
-  background-image: linear-gradient(to top, rgba(105, 89, 78, 0.8), rgba(105, 89, 78, 0));
+  background-image: linear-gradient(
+    to top,
+    rgba(105, 89, 78, 0.8),
+    rgba(105, 89, 78, 0)
+  );
   background-position: center;
   background-size: cover;
   position: relative;
@@ -87,7 +91,7 @@ nav ul li a {
 .hamburger {
   display: none;
   cursor: pointer;
-  z-index: 1001;
+  z-index: 1000;
 }
 
 .hamburger i {
@@ -113,7 +117,7 @@ nav ul li a {
   background-color: rgba(247, 244, 243, 0.95);
   min-width: 170px;
   box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
-  z-index: 1002;
+  z-index: 1000;
   top: 100%;
   left: 0;
 }

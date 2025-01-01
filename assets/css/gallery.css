@@ -4,18 +4,16 @@
   margin-bottom: 100px;
   justify-content: center;
   align-items: center; /* Align items at the top */
-  padding: 50px;
+
   background-color: #f7f4f3;
   gap: 60px; /* Increase space between the images and description */
   flex-wrap: wrap;
   text-align: center;
-  
-
 }
 
 .coverflow-container {
   display: flex;
-
+  width: 100%;
   align-items: center;
   gap: 40px;
   flex-direction: column;
@@ -26,7 +24,7 @@
   gap: 15px;
   perspective: 1500px;
   align-items: center;
-  margin-left: 100px;
+  margin-left: 50px;
 }
 
 .coverflow-item {
@@ -40,7 +38,6 @@
     translateZ(calc(150px - var(--i) * 75px));
   transition: transform 0.5s, opacity 0.5s;
   opacity: calc(1 - var(--i) * 0.2);
-  
 }
 
 .coverflow-item img {
@@ -57,8 +54,9 @@
 }
 
 .description {
+  padding: 20px;
   max-width: 70%;
-  text-align: center; 
+  text-align: center;
   align-items: center;
   display: block;
   /* Centers the button horizontally */
@@ -68,11 +66,10 @@
   font-family: "Quicksand", sans-serif;
   color: #69594e;
   margin: 20px 0;
-  font-size: 20px;
-  font-weight: 450;
-  line-height: 1.5; /* Improve readability */
-  white-space: normal;
 
+  font-size: 35px;
+
+  white-space: normal;
 }
 
 .learn-more-button {
@@ -125,7 +122,7 @@
   }
 
   .description p {
-    font-size: 16px;
+    font-size: 20px;
   }
 
   .learn-more-button {

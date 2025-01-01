@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lemma</title>
   <link rel="stylesheet" href="assets/css/home.css" />
+
   <link rel="stylesheet" href="/assets/css/testimonial.css" />
   <link rel="stylesheet" href="assets/css/gallery.css" />
   <link
@@ -14,64 +15,25 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
     rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
 </head>
 
 <body>
-  <section class="header">
-    <!-- Navbar with Hamburger Menu -->
-    <nav>
-      <a href="index.php">
-        <img src="assets/Images/photos/lemma logo dark.png" alt="Lemma Logo" />
-      </a>
-      <div class="nav-link">
-        <ul id="nav-links">
-          <li><a href="index.php">Home</a></li>
-          <li class="dropdown">
-            <a href="#" class="dropbtn">Events</a>
-            <div class="dropdown-content">
-              <a href="pages/Graduation.php">Graduation</a>
-              <a href="pages/Wedding.php">Weddings</a>
-              <a href="pages/Birthday.php">Birthday</a>
-              <a href="pages/CorporatePrestigeEvents.php">Prestige Events</a>
-              <a href="pages/SignatureEvents.php">General Events</a>
-              <a href="pages/BabyArrivalCelebration.php">Baby Arrival</a>
-            </div>
-          </li>
-          <li><a href="pages/about.php">About us</a></li>
-          <li><a href="pages/llog.php">Log in</a></li>
-          <li>
-            <a href="pages/ServiceProviderProfile.php">
-              <img src="assets/Images/photos/account.png" alt="Account Icon" class="profile-icon" />
-            </a>
-          </li>
-        </ul>
-      </div>
-      <div class="hamburger" id="hamburger">
-        <i class="fas fa-bars"></i>
-      </div>
-    </nav>
-    <img class="svg-overlay" src="assets/Images/photos/Untitled-1.svg" alt="SVG Overlay" />
-  </section>
 
-  <!-- Rest of your HTML content -->
-
-  <script>
-    document.getElementById('hamburger').onclick = function() {
-      document.getElementById('nav-links').classList.toggle('active');
-    }
-  </script>
-
+  <?php
+  $videoSrc = "";
+  $imageBackground = "/assets/Images/photos/home1.jpg";
+  $serviceName = "";
+  include 'components/header.php';
+  ?>
 
   <section class="main-content">
     <div class="description_HOME">
       <div class="image-container">
         <img src="assets/images/photos/flower-for-main.png" alt="Small Image" />
       </div>
-      <div class="line-container">
-        <div class="vertical-line"></div>
-      </div>
+
       <p>
         Welcome to <span class="playfair-display"><strong>Lemma</strong></span>, your one-stop platform for organizing unforgettable events! Whether
         it's a wedding, graduation, or any special celebration, we have all the services you need in one place.
@@ -285,7 +247,7 @@
   <?php include 'components/footer.php'; ?>
   <?php include 'components/messaging.php'; ?>
 
- 
+
 </body>
 
 </html>
