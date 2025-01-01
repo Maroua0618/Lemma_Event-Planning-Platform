@@ -45,12 +45,15 @@
             </div>
           </li>
           <li><a href="../pages/about.php">About us</a></li>
-          <li><a href="../pages/llog.php">Log in</a></li>
+          <?php if (isset($_SESSION['user_id'])): ?>
           <li>
             <a href="../pages/ServiceProviderProfile.php">
-              <img src="../assets/Images/photos/account.png" alt="Account Icon" class="profile-icon" />
+              <img src="../assets/Images/photos/account.png" alt="Account Icon" />
             </a>
           </li>
+        <?php else: ?>
+          <li><a href="../pages/llog.php">Log in</a></li>
+        <?php endif; ?>
         </ul>
       </div>
     </nav>
