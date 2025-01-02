@@ -1,3 +1,19 @@
+<?php
+include 'db1.php';
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+session_start();
+
+if (!isset($_SESSION['user_id'])) {
+  echo "User not authenticated. Redirecting to login page.";
+  header("Location: authentication/llog.php");
+  exit();
+} else {
+  // Debugging: Log message to confirm session is set
+  error_log("User authenticated. User ID: " . $_SESSION['user_id']);
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
