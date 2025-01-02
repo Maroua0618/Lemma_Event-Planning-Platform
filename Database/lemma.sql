@@ -2,26 +2,7 @@ SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
 
--- Create the 'signin' table with 'email' as the primary key
-CREATE TABLE `signin` (
-  `email` varchar(255) NOT NULL,
-  `password` varchar(255) NOT NULL,
-  PRIMARY KEY (`email`) -- Set email as primary key
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Insert some data into the 'signin' table
-INSERT INTO `signin` (`email`, `password`) VALUES
-('imene@gmail.col', 'imene2004');
-
--- Create the 'signup' table with 'email' as the primary key
-CREATE TABLE `signup` (
-  `fname` varchar(255) NOT NULL,
-  `lname` varchar(255) NOT NULL,
-  `email` varchar(255) NOT NULL,
-  `password` varchar(255) NOT NULL,
-  `UserType` varchar(255) NOT NULL,
-  PRIMARY KEY (`email`) -- Set email as primary key
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 -- Table structure for table `event`
@@ -100,19 +81,7 @@ CREATE TABLE `services` (
   KEY `Event_Id_fk` (`Event_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- --------------------------------------------------------
--- Table structure for table `service_provider`
--- --------------------------------------------------------
-CREATE TABLE `service_provider` (
-  `Service_Provider_Id` INT NOT NULL AUTO_INCREMENT,
-  `Name` VARCHAR(50) NOT NULL,
-  `Surname` VARCHAR(50) NOT NULL,
-  `Mobile_Number` INT NOT NULL,
-  `Address` VARCHAR(50) NOT NULL,
-  `Bank_Account_Number` INT NOT NULL,
-  `Photo` BLOB DEFAULT NULL,
-  PRIMARY KEY (`Service_Provider_Id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 
 -- --------------------------------------------------------
 -- Table structure for table `theme`
@@ -131,15 +100,27 @@ CREATE TABLE `theme` (
 -- Table structure for table `user`
 -- --------------------------------------------------------
 CREATE TABLE `user` (
-  `User_Id` INT NOT NULL AUTO_INCREMENT,
-  `Name` VARCHAR(50) NOT NULL,
-  `Surname` VARCHAR(50) NOT NULL,
-  `Address` VARCHAR(50) NOT NULL,
-  `Photo` VARCHAR(255) DEFAULT NULL,
-  `Mobile_Number` INT DEFAULT NULL,
-  PRIMARY KEY (`User_Id`)
+  `User_Id` int(11) NOT NULL,
+  `Name` varchar(255) NOT NULL,
+  `Surname` varchar(255) NOT NULL,
+  `Address` varchar(255) DEFAULT NULL,
+  `Photo` varchar(255) DEFAULT NULL,
+  `Mobile_Number` varchar(255) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `password` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Indexes for table `user`
+--
+ALTER TABLE `user`
+  ADD PRIMARY KEY (`User_Id`);
+  ADD UNIQUE KEY `email` (`email`);
+COMMIT;
+-- i add this i don't know id it is correct 
+ALTER TABLE `user`
+  MODIFY `User_Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+COMMIT;
 -- --------------------------------------------------------
 -- Constraints for dumped tables
 -- --------------------------------------------------------
