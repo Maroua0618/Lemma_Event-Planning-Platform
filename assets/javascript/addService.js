@@ -1,144 +1,59 @@
-// Updated options mapping for service provider
-const optionsMap = {
-    "Wedding": {
-        "Decoration": [
-            "Provide Romantic Garden Wedding Décor",
-            "Offer Serene Beach Wedding Décor",
-            "Arrange Elegant Home Wedding Décor",
-            "Design Modern Indoor Wedding Décor",
-            "Deliver Luxurious Ballroom Wedding Décor",
-            "Craft Bohemian Wedding Décor"
-        ],
-        "Stylish Attire & Accessories": [
-            "Sell or Rent a Caftan",
-            "Sell or Rent 'Robe Kabyle'",
-            "Sell or Rent a Melhfa",
-            "Sell or Rent a Guendora",
-            "Sell or Rent 'Chedda Tlemcenia'",
-            "Sell or Rent a Blousa",
-            "Sell or Rent an Evening Gown",
-            "Sell or Rent a Wedding Dress"
-        ]
-    },
-    "Graduation": {
-        "Decoration": [
-            "Offer Enchanting Outdoor Graduation Décor",
-            "Provide Elegant Home Graduation Décor",
-            "Deliver Garden Graduation Décor",
-            "Arrange Modern Indoor Graduation Décor",
-            "Set Up Luxurious Ballroom Graduation Décor"
-        ],
-        "Stylish Attire & Accessories": [
-            "Sell Classic Black Graduation Outfits",
-            "Provide Soft Blue Graduation Outfits",
-            "Offer Baby Pink Graduation Outfits",
-            "Design Other Graduation Outfit Themes"
-        ]
-    },
-    "Birthday": {
-        "Decoration": [
-            "Deliver Enchanting Home Birthday Décor",
-            "Set Up Soft Garden Birthday Décor",
-            "Offer Refreshing and Serene Beach Birthday Décor",
-            "Provide Elegant Dark Theme Birthday Décor",
-            "Arrange Luxurious Pink Birthday Décor"
-        ],
-        "Stylish Attire & Accessories": [
-            "Sell Soft White Birthday Outfits",
-            "Offer Classy Black Birthday Outfits",
-            "Provide Refreshing Floral Style Outfits",
-            "Design Other Birthday Outfit Themes"
-        ]
-    },
-    "Baby Arrival": {
-        "Decoration": [
-            "Offer Enchanting Baby Girl Arrival Décor",
-            "Provide Enchanting Baby Boy Arrival Décor",
-            "Set Up Soft Neutral Theme Décor",
-            "Deliver Modern Outdoor Baby Arrival Décor"
-        ],
-        "Stylish Attire & Accessories": [
-            "Sell Soft Girly Baby Arrival Outfits",
-            "Offer Cute Boyish Baby Arrival Outfits",
-            "Provide Calm Neutral Beige Outfits",
-            "Offer Elegant Mom Outfits"
-        ]
-    },
-    "Corporate Prestige Event": {
-        "Decoration": [
-            "Deliver Enchanting Outdoor Corporate Décor",
-            "Provide Elegant Indoor Corporate Décor",
-            "Offer Luxurious Corporate Décor",
-            "Design Modern Conference Room Décor"
-        ],
-        "Stylish Attire & Accessories": [
-            "Provide Semi-Formal Classic Outfits",
-            "Sell Formal Classic Outfits (Suits)",
-            "Offer Especially For Hijabies Outfits",
-            "Provide Formal Men’s Classic Outfits"
-        ]
-    }
-};
+// Fetch services when an event is selected
+document.getElementById("event-type").addEventListener("change", fetchServices);
 
-// Common options for all event types
-const commonOptions = {
-    "Photo & Video": [
-        "Capture Memories of a Dream Day",
-        "Photograph Graduation Ceremonies",
-        "Celebrate Professional Achievements Through Photography",
-        "Create Timeless Birthday Memories",
-        "Capture Precious Baby Arrival Moments"
-    ],
-    "Catering": [
-        "Offer Baklwaoua",
-        "Provide Makrout Ellouz",
-        "Deliver Charek Mseker",
-        "Offer Mkhebez",
-        "Provide Laaraiche",
-        "Sell Thouma",
-        "Provide Mkhebez Dziriet",
-        "Offer Mekrout",
-        "Deliver Charek El Aariane",
-        "Bake Dream Day Cakes",
-        "Offer Sweety Cupcakes"
-    ],
-    "Venue": [
-        "Reserve a Garden Venue",
-        "Book a Luxurious Ballroom",
-        "Offer Reservations for Restaurants or Cafés"
-    ],
-    "Event Staffing": [
-        "Provide No Photography Team",
-        "Offer Event Service Staff",
-        "Arrange Babysitting Services",
-        "Deliver Cooking Teams"
-    ]
-};
+// Fetch themes when a service is selected
+document.getElementById("service-type").addEventListener("change", fetchThemes);
 
-// Update specific options based on event type and service type
-document.getElementById("service-type").addEventListener("change", updateSpecificOptions);
-
-function updateSpecificOptions() {
+function fetchServices() {
     const eventType = document.getElementById("event-type").value;
-    const serviceType = document.getElementById("service-type").value;
-    const specificOptions = document.getElementById("specific-options");
+    console.log("Selected Event ID:", eventType); // Debugging: Log the selected event ID
 
-    // Clear previous options
-    specificOptions.innerHTML = "<option value=''>-- Select Specific Option --</option>";
-
-    if (eventType && serviceType) {
-        const options = optionsMap[eventType]?.[serviceType] || commonOptions[serviceType];
-
-        if (options) {
-            options.forEach(option => {
-                const opt = document.createElement("option");
-                opt.value = option;
-                opt.textContent = option;
-                specificOptions.appendChild(opt);
+    if (eventType) {
+        // Fetch services for the selected event
+        fetch(`../pages/get-services.php?eventType=${eventType}`)
+            .then((response) => {
+                console.log("Response:", response); // Debugging: Log the response
+                return response.json();
+            })
+            .then((data) => {
+                console.log("Data:", data); // Debugging: Log the data
+                const serviceDropdown = document.getElementById("service-type");
+                serviceDropdown.innerHTML = '<option value="">Select Service Type</option>';
+                data.forEach((service) => {
+                    const option = document.createElement("option");
+                    option.value = service.Service_Id;
+                    option.textContent = service.Name;
+                    serviceDropdown.appendChild(option);
+                });
+            })
+            .catch((error) => {
+                console.error("Error fetching services:", error); // Debugging: Log any errors
             });
-        }
     }
 }
+
+function fetchThemes() {
+    const serviceType = document.getElementById("service-type").value;
+
+    if (serviceType) {
+        // Fetch themes for the selected service
+        fetch(`../pages/get-themes.php?serviceType=${serviceType}`)
+            .then((response) => response.json())
+            .then((data) => {
+                const themeDropdown = document.getElementById("theme");
+                themeDropdown.innerHTML = '<option value="">Select Theme</option>';
+                data.forEach((theme) => {
+                    const option = document.createElement("option");
+                    option.value = theme.Theme_Id;
+                    option.textContent = theme.Title;
+                    themeDropdown.appendChild(option);
+                });
+            });
+    }
+}
+
+// Add event listener for file input
+document.getElementById("file-input").addEventListener("change", previewImages);
 
 // File upload preview
 function previewImages() {
@@ -146,31 +61,55 @@ function previewImages() {
     const imagePreview = document.getElementById("image-preview");
     imagePreview.innerHTML = ""; // Clear previews
 
-    Array.from(fileInput.files).forEach(file => {
-        if (file.type.startsWith("image/")) {
-            const reader = new FileReader();
-            reader.onload = () => {
-                const img = document.createElement("img");
-                img.src = reader.result;
-                imagePreview.appendChild(img);
-            };
-            reader.readAsDataURL(file);
-        }
-    });
+    // Check if more than one file is selected
+    if (fileInput.files.length > 1) {
+        alert("You can upload only one image.");
+        fileInput.value = ""; // Clear the file input
+        return;
+    }
+
+    const file = fileInput.files[0]; // Get the first (and only) file
+
+    if (file && file.type.startsWith("image/")) {
+        const reader = new FileReader();
+        reader.onload = () => {
+            const img = document.createElement("img");
+            img.src = reader.result;
+            imagePreview.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+    } else if (file) {
+        alert("The selected file is not an image.");
+        fileInput.value = ""; // Clear the file input
+    }
 }
 
 // Input validation
-document.getElementById("addServiceForm").addEventListener("submit", function(event) {
+document.getElementById("addServiceForm").addEventListener("submit", function (event) {
     // Reset error messages first
     resetErrorMessages();
 
     const eventType = document.getElementById("event-type").value;
     const serviceType = document.getElementById("service-type").value;
-    const specificOptions = document.getElementById("specific-options");
+    const theme = document.getElementById("theme");
     const price = document.getElementById("price").value;
     const fileInput = document.getElementById("file-input");
+    const serviceName = document.getElementById("service-name").value;
+    const description = document.getElementById("description").value;
+
+
 
     let formValid = true;
+    
+    if (!serviceName.trim()) {
+        displayErrorMessage("service-name-error-message", "Please enter a service name.");
+        formValid = false;
+    }
+
+    if (!description.trim()) {
+        displayErrorMessage("description-error-message", "Please enter a description.");
+        formValid = false;
+    }
 
     // Validate event type
     if (!eventType) {
@@ -185,11 +124,11 @@ document.getElementById("addServiceForm").addEventListener("submit", function(ev
     }
 
     // Validate specify option
-    if (!specificOptions.value) {
-        displayErrorMessage("specific-options-error-message", "Please select a specific option.");
+    if (!theme) {
+        displayErrorMessage("theme-error-message", "Please select a theme.");
         formValid = false;
     }
-    
+
 
     // Validate price
     if (!price || isNaN(price) || price <= 0) {
@@ -225,4 +164,6 @@ function resetErrorMessages() {
         element.textContent = ''; // Clear the text content
     });
 }
+
+
 
