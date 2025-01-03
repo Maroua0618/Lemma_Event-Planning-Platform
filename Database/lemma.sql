@@ -46,6 +46,7 @@ CREATE TABLE `messaging` (
 CREATE TABLE `product` (
   `product_id` INT NOT NULL AUTO_INCREMENT,
   `Name` VARCHAR(50) NOT NULL,
+  `photo` varchar(255) NOT NULL,
   `price` FLOAT NOT NULL,
   `discription` VARCHAR(255) NOT NULL,
   `theme_id` INT NOT NULL,
@@ -76,7 +77,7 @@ CREATE TABLE `services` (
   `Name` VARCHAR(50) NOT NULL,
   `Description` VARCHAR(255) NOT NULL,
   `photo` VARCHAR(255) NOT NULL,
-  `Event_Id` INT NOT NULL,
+  `Event_Id` INT DEFAULT NULL
   PRIMARY KEY (`Service_Id`),
   KEY `Event_Id_fk` (`Event_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
