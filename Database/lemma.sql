@@ -58,13 +58,15 @@ CREATE TABLE `messaging` (
 -- --------------------------------------------------------
 CREATE TABLE `product` (
   `product_id` INT NOT NULL AUTO_INCREMENT,
+  `User_Id` int(11) NOT NULL,
   `Name` VARCHAR(50) NOT NULL,
   `photo` varchar(255) NOT NULL,
   `price` FLOAT NOT NULL,
   `discription` VARCHAR(255) NOT NULL,
   `theme_id` INT NOT NULL,
   PRIMARY KEY (`product_id`),
-  KEY `foreign_key_theme_product` (`theme_id`)
+  KEY `foreign_key_theme_product` (`theme_id`),
+  KEY `foreign_key_user_product` (`User_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -274,6 +276,9 @@ ALTER TABLE `messaging`
 -- Foreign Key for `product`
 ALTER TABLE `product`
   ADD CONSTRAINT `foreign_key_theme_product` FOREIGN KEY (`theme_id`) REFERENCES `theme` (`Theme_Id`);
+
+--foreign key for 'product'
+  ADD CONSTRAINT `foreign_key_user_product` FOREIGN KEY (`User_Id`) REFERENCES `user` (`User_Id`);
 
 -- Foreign Keys for `rating`
 ALTER TABLE `rating`
