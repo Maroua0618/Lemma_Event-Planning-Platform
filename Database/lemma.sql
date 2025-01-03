@@ -58,14 +58,15 @@ CREATE TABLE IF NOT EXISTS `feedback` (
 -- --------------------------------------------------------
 -- Table structure for table `messaging`
 -- --------------------------------------------------------
-CREATE TABLE IF NOT EXISTS 'chat_history' (
-    chat_id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT,
-    user_message TEXT,
-    bot_response TEXT,
-    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES user(User_Id)
-); ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE IF NOT EXISTS `chat_history` (
+    `chat_id` INT AUTO_INCREMENT PRIMARY KEY,
+    `user_id` INT,
+    `user_message` TEXT,
+    `bot_response` TEXT,
+    `timestamp` DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (`user_id`) REFERENCES `user`(`User_Id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 
 -- --------------------------------------------------------
 -- Table structure for table `product`

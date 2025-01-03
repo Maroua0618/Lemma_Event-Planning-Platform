@@ -186,3 +186,47 @@ chatForm.addEventListener("submit", handleSubmit);
 document.querySelector("#file-upload").addEventListener("click", () => fileInput.click());
 chatbotToggler.addEventListener("click", () => document.body.classList.toggle("show-chatbot"));
 closeChatbot.addEventListener("click",()=> document.body.classList.remove("show-chatbot"));
+    $(document).ready(function () {
+        // Fetch chat history when the page is loaded
+        $.ajax({
+            url: 'path_to_your_php_file.php',
+            type: 'POST',
+            data: JSON.stringify({ message: '' }),  // Send an empty message to just fetch history
+            contentType: 'application/json',
+            success: function(response) {
+                if (response.success) {
+                    // Display chat history
+                    var chatHistory = response.chat_history;
+                    chatHistory.forEach(function(item) {
+                        $('#chat-window').append('<div class="user-msg">' + item.user_message + '</div>');
+                        $('#chat-window').append('<div class="bot-msg">' + item.bot_response + '</div>');
+                    });
+                }
+            },
+            error: function(error) {
+                console.error('Error fetching chat history:', error);
+            }
+        });
+
+        // Send new message and receive bot response
+        $('#send-btn').click(function () {
+            var message = $('#message-input').val();
+            $.ajax({
+                url: 'path_to_your_php_file.php',
+                type: 'POST',
+                data: JSON.stringify({ message: message }),
+                contentType: 'application/json',
+                success: function(response) {
+                    if (response.success) {
+                        // Append new message and bot response
+                        $('#chat-window').append('<div class="user-msg">' + message + '</div>');
+                        $('#chat-window').append('<div class="bot-msg">' + response.response + '</div>');
+                    }
+                },
+                error: function(error) {
+                    console.error('Error sending message:', error);
+                }
+            });
+        });
+    });
+
