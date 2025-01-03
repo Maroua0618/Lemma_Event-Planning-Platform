@@ -265,9 +265,6 @@ COMMIT;
 -- Constraints for dumped tables
 -- --------------------------------------------------------
 
--- Foreign Key for `feedback`
-ALTER TABLE `feedback`
-  ADD CONSTRAINT `forign_key_feedback_user` FOREIGN KEY (`User_Id`) REFERENCES `user` (`User_Id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- Foreign Key for `messaging`
 ALTER TABLE `messaging`
