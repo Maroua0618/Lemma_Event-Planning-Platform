@@ -9,7 +9,7 @@
     </head>
     <body>
         <button id="chatbot-toggler">
-             <img src="conversation (1).png"/>
+             <img src="../assets/images/photos/conversation.png"/>
             </button>
         <div class="chatbot-popup">
             <div class="chat-header">

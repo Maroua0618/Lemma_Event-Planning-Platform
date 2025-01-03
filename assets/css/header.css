@@ -42,7 +42,11 @@ nav {
   z-index: 1000;
   transition: background-color 0.3s ease;
 }
-
+.profile-icon {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}
 nav img {
   width: 150px;
 }
@@ -100,11 +104,7 @@ nav ul li a {
 }
 
 /* Profile Icon */
-.profile-icon {
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-}
+
 
 /* Dropdown Menu Styles */
 .dropdown {

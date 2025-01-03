@@ -56,13 +56,15 @@ opacity:1;
   transform: scale(0.2);
   transform-origin: bottom right;
   pointer-events: none;
-  width: 420px;
+  width: 350px;
+  max-height: 550px;
   background: #f3efec;
   overflow: hidden;
   border-radius: 15px;
   box-shadow: 0 0 128px 0 rgba(0, 0, 0, 0.1),
               0 32px 64px -48px rgba(0, 0, 0, 0.5);
               transition: all 0.1s ease;
+  z-index: 3;
 }
 
 .chat-header {
@@ -70,6 +72,7 @@ opacity:1;
   align-items: center;
   background: #69594e;
   padding: 15px 22px;
+  max-height: 50px;
   justify-content: space-between;
 }
 
@@ -93,6 +96,7 @@ opacity:1;
   color: #f3efec;
   font-size: 1.31rem;
   font-weight: 600;
+  margin-top: 45px;
 }
 
 .chat-header #close-chatbot {

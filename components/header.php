@@ -48,7 +48,7 @@
           <?php if (isset($_SESSION['user_id'])): ?>
           <li>
             <a href="../authentication/ServiceProviderProfile.php">
-              <img src="../assets/Images/photos/account.png" alt="Account Icon" />
+              <img src="../assets/Images/photos/account.png" alt="Account Icon" class="profile-icon"/>
             </a>
           </li>
         <?php else: ?>
