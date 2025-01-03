@@ -61,11 +61,12 @@ label {
     font-size: 1rem;
 }
 
-input, select {
+input, select, textarea {
     padding: 10px;
     font-size: 1rem;
     border: 1px solid #ccc;
     border-radius: 4px;
+    font-family: sans-serif;
 }
 
 input:focus, select:focus {
