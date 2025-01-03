@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $conn->begin_transaction();
 
             $stmt = $conn->prepare("INSERT INTO product (Name,User_Id, photo, price, discription, theme_id) VALUES (?, ? ,?, ?, ?, ?)");
-            $stmt->bind_param("sisdsi", $name,$userId, $filename, $price, $description, $theme);
+            $stmt->bind_param("sisdsi", $name,$userId, $dbImagePath, $price, $description, $theme);
             
             if ($stmt->execute()) {
                 $conn->commit();
