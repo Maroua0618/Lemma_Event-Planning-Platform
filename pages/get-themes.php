@@ -1,6 +1,6 @@
 <?php
 header("Content-Type: application/json");
-include '../Database/db.php'; // Include your database connection
+include '../db1.php'; // Include your database connection
 
 $serviceType = $_GET['serviceType'];
 
@@ -24,4 +24,3 @@ echo json_encode($themes);
 
 $stmt->close();
 $conn->close();
-?>

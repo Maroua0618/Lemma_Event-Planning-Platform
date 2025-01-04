@@ -1,5 +1,19 @@
 <?php
-require_once "../db1.php";
+
+// Database configuration
+$host = "localhost";
+$dbusername = "root";
+$dbpassword = "";
+$dbname = "lemma";
+
+try {
+    $pdo = new PDO("mysql:host=$host;dbname=$dbname", $dbusername, $dbpassword);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (PDOException $e) {
+    echo json_encode(['success' => false, 'error' => 'Database connection failed']);
+    exit;
+}
+
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
@@ -17,9 +31,9 @@ try {
     }
 
     // Sanitize inputs
-    $name = mysqli_real_escape_string($conn, htmlspecialchars(strip_tags($_POST['name'])));
-    $eventType = mysqli_real_escape_string($conn, htmlspecialchars(strip_tags($_POST['eventType'])));
-    $feedback = mysqli_real_escape_string($conn, htmlspecialchars(strip_tags($_POST['feedback'])));
+    $name = htmlspecialchars(strip_tags($_POST['name']));
+    $eventType = htmlspecialchars(strip_tags($_POST['eventType']));
+    $feedback = htmlspecialchars(strip_tags($_POST['feedback']));
 
     // Handle image upload
     $imagePath = null;
@@ -28,7 +42,7 @@ try {
     }
 
     // Save to database
-    saveFeedback($conn, $name, $feedback, $eventType, $imagePath);
+    saveFeedback($pdo, $name, $feedback, $eventType, $imagePath);
 
     // Return success response
     echo json_encode([
@@ -73,24 +87,19 @@ function handleImageUpload(array $imageFile): ?string
 
     return $uploadPath;
 }
+//Save feedback to the database.
 
-function saveFeedback($conn, string $name, string $feedback, string $eventType, ?string $imagePath): void
+
+function saveFeedback(PDO $pdo, string $name, string $feedback, string $eventType, ?string $imagePath): void
 {
     $sql = "INSERT INTO feedback (user_name, feedback_text, event_type, image_path, created_at) 
-            VALUES (?, ?, ?, ?, NOW())";
+            VALUES (:name, :feedback, :eventType, :imagePath, NOW())";
 
-    $stmt = mysqli_prepare($conn, $sql);
-    if (!$stmt) {
-        throw new Exception(mysqli_error($conn));
-    }
-
-    mysqli_stmt_bind_param($stmt, "ssss", $name, $feedback, $eventType, $imagePath);
-
-    if (!mysqli_stmt_execute($stmt)) {
-        throw new Exception(mysqli_stmt_error($stmt));
-    }
-
-    mysqli_stmt_close($stmt);
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+        ':name' => $name,
+        ':feedback' => $feedback,
+        ':eventType' => $eventType,
+        ':imagePath' => $imagePath
+    ]);
 }
-
-mysqli_close($conn);

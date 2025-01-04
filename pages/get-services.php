@@ -1,6 +1,6 @@
 <?php
 header("Content-Type: application/json");
-include '../Database/db.php'; // Include your database connection
+include '../db1.php'; // Include your database connection
 
 $eventType = $_GET['eventType'];
 
@@ -25,4 +25,3 @@ echo json_encode($services);
 
 $stmt->close();
 $conn->close();
-?>

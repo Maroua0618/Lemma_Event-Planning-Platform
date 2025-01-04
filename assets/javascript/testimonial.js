@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   // Fetch testimonials from database
   async function loadTestimonials() {
     try {
-      const response = await fetch("/includes/get_feedbacks.php");
+      const response = await fetch("/pages/get_feedbacks.php");
       const result = await response.json();
 
       if (result.success) {
@@ -134,7 +134,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (imageFile) formData.append("image", imageFile);
 
     try {
-      const response = await fetch("/includes/submit_feedback.php", {
+      const response = await fetch("/pages/submit_feedback.php", {
         method: "POST",
         body: formData,
       });
