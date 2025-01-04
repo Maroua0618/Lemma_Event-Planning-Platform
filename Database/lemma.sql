@@ -496,49 +496,66 @@ CREATE TABLE IF NOT EXISTS `services` (
   KEY `Event_Id_fk` (`Event_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table `services`
+-- Wedding Services (Event_Id = 2)
 INSERT INTO `services` (`Service_Id`, `Name`, `Description`, `photo`, `Event_Id`) VALUES
-(1, 'Enchanting Décor Creations', 'Transforming spaces into breathtaking settings.', '../assets/Images/EventsPhotos/weddingdeco.jpeg', 1),
-(2, 'Cinematic Photography & Videography', 'Capturing the essence of your special moments.', '../assets/Images/EventsPhotos/Wedding_photographer_at_work.jpg', 1),
-(3, 'Professional Event Staffing Solutions', 'Your trusted team for seamless service.', '../assets/Images/EventsPhotos/how-to-staff-events-professional-event-staffing-planning.jpeg', 1),
-(4, 'Gourmet Culinary Experiences', 'Delicious flavors crafted to delight your palate.', '../assets/Images/EventsPhotos/weddingfood.jpg', 1),
-(5, 'Stylish Attire & Accessories', 'Look and feel your best on your special day.', '../assets/Images/EventsPhotos/wedding_outfit.jpg', 1),
-(6, 'Premier Venue Selection', 'Find the ideal location for your unforgettable event.', '../assets/Images/EventsPhotos/weddingvenue.jpeg', 1),
-(7, 'Enchanting Décor Creations', 'Transforming spaces into breathtaking settings.', '../assets/Images/EventsPhotos/graduation_decor.webp', 2),
-(8, 'Cinematic Photography & Videography', 'Capturing the essence of your special moments.', '../assets/Images/EventsPhotos/graduation_photography.png', 2),
-(9, 'Professional Event Staffing Solutions', 'Your trusted team for seamless service.', '../assets/Images/EventsPhotos/how-to-staff-events-professional-event-staffing-planning.jpeg', 2),
-(10, 'Gourmet Culinary Experiences', 'Delicious flavors crafted to delight your palate.', '../assets/Images/EventsPhotos/graduation_food2.jpg', 2),
-(11, 'Stylish Attire & Accessories', 'Look and feel your best on your special day.', '../assets/Images/EventsPhotos/graduation_outfit.jpg', 2),
-(12, 'Premier Venue Selection', 'Find the ideal location for your unforgettable event.', '../assets/Images/EventsPhotos/graduation_venue.jpeg', 2),
+(1, 'Enchanting Décor Creations', 'Transforming spaces into breathtaking settings.', '../assets/Images/EventsPhotos/weddingdeco.jpeg', 2),
+(2, 'Cinematic Photography & Videography', 'Capturing the essence of your special moments.', '../assets/Images/EventsPhotos/Wedding_photographer_at_work.jpg', 2),
+(3, 'Professional Event Staffing Solutions', 'Your trusted team for seamless service.', '../assets/Images/EventsPhotos/how-to-staff-events-professional-event-staffing-planning.jpeg', 2),
+(4, 'Gourmet Culinary Experiences', 'Delicious flavors crafted to delight your palate.', '../assets/Images/EventsPhotos/weddingfood.jpg', 2),
+(5, 'Stylish Attire & Accessories', 'Look and feel your best on your special day.', '../assets/Images/EventsPhotos/wedding_outfit.jpg', 2),
+(6, 'Premier Venue Selection', 'Find the ideal location for your unforgettable event.', '../assets/Images/EventsPhotos/weddingvenue.jpeg', 2);
+
+-- Graduation Services (Event_Id = 1)
+INSERT INTO `services` (`Service_Id`, `Name`, `Description`, `photo`, `Event_Id`) VALUES
+(7, 'Enchanting Décor Creations', 'Transforming spaces into breathtaking settings.', '../assets/Images/EventsPhotos/graduation_decor.webp', 1),
+(8, 'Cinematic Photography & Videography', 'Capturing the essence of your special moments.', '../assets/Images/EventsPhotos/graduation_photography.png', 1),
+(9, 'Professional Event Staffing Solutions', 'Your trusted team for seamless service.', '../assets/Images/EventsPhotos/how-to-staff-events-professional-event-staffing-planning.jpeg', 1),
+(10, 'Gourmet Culinary Experiences', 'Delicious flavors crafted to delight your palate.', '../assets/Images/EventsPhotos/graduation_food2.jpg', 1),
+(11, 'Stylish Attire & Accessories', 'Look and feel your best on your special day.', '../assets/Images/EventsPhotos/graduation_outfit.jpg', 1),
+(12, 'Premier Venue Selection', 'Find the ideal location for your unforgettable event.', '../assets/Images/EventsPhotos/graduation_venue.jpeg', 1);
+
+-- Birthday Services (Event_Id = 3)
+INSERT INTO `services` (`Service_Id`, `Name`, `Description`, `photo`, `Event_Id`) VALUES
 (13, 'Enchanting Décor Creations', 'Transforming spaces into breathtaking settings.', '../assets/Images/EventsPhotos/birthday_deco.jpg', 3),
 (14, 'Cinematic Photography & Videography', 'Capturing the essence of your special moments.', '../assets/Images/EventsPhotos/birthday_photgraph.webp', 3),
 (15, 'Professional Event Staffing Solutions', 'Your trusted team for seamless service.', '../assets/Images/EventsPhotos/how-to-staff-events-professional-event-staffing-planning.jpeg', 3),
 (16, 'Gourmet Culinary Experiences', 'Delicious flavors crafted to delight your palate.', '../assets/Images/EventsPhotos/birthday_food.jpeg', 3),
 (17, 'Stylish Attire & Accessories', 'Look and feel your best on your special day.', '../assets/Images/EventsPhotos/birthday_dress.avif', 3),
-(18, 'Premier Venue Selection', 'Find the ideal location for your unforgettable event.', '../assets/Images/EventsPhotos/birthday_venue.jpg', 3),
+(18, 'Premier Venue Selection', 'Find the ideal location for your unforgettable event.', '../assets/Images/EventsPhotos/birthday_venue.jpg', 3);
+
+-- Corporate Prestige Events (Event_Id = 4)
+INSERT INTO `services` (`Service_Id`, `Name`, `Description`, `photo`, `Event_Id`) VALUES
 (19, 'Enchanting Décor Creations', 'Transforming spaces into breathtaking settings.', '../assets/Images/EventsPhotos/Prestige_decor.jpg', 4),
 (20, 'Cinematic Photography & Videography', 'Capturing the essence of your special moments.', '../assets/Images/EventsPhotos/prestige_photographer.webp', 4),
 (21, 'Professional Event Staffing Solutions', 'Your trusted team for seamless service.', '../assets/Images/EventsPhotos/how-to-staff-events-professional-event-staffing-planning.jpeg', 4),
 (22, 'Gourmet Culinary Experiences', 'Delicious flavors crafted to delight your palate.', '../assets/Images/EventsPhotos/prestige_food.jpg', 4),
 (23, 'Stylish Attire & Accessories', 'Look and feel your best on your special day.', '../assets/Images/EventsPhotos/prestige_outfit.webp', 4),
-(24, 'Premier Venue Selection', 'Find the ideal location for your unforgettable event.', '../assets/Images/EventsPhotos/prestige_venue.jpg', 4),
+(24, 'Premier Venue Selection', 'Find the ideal location for your unforgettable event.', '../assets/Images/EventsPhotos/prestige_venue.jpg', 4);
+
+-- Signature Events (Event_Id = 5)
+INSERT INTO `services` (`Service_Id`, `Name`, `Description`, `photo`, `Event_Id`) VALUES
 (25, 'Enchanting Décor Creations', 'Transforming spaces into breathtaking settings.', '../assets/Images/EventsPhotos/standard_deco.jpg', 5),
 (26, 'Cinematic Photography & Videography', 'Capturing the essence of your special moments.', '../assets/Images/EventsPhotos/standard_photographer.webp', 5),
 (27, 'Professional Event Staffing Solutions', 'Your trusted team for seamless service.', '../assets/Images/EventsPhotos/how-to-staff-events-professional-event-staffing-planning.jpeg', 5),
 (28, 'Gourmet Culinary Experiences', 'Delicious flavors crafted to delight your palate.', '../assets/Images/EventsPhotos/standard_food.avif', 5),
 (29, 'Stylish Attire & Accessories', 'Look and feel your best on your special day.', '../assets/Images/EventsPhotos/standard_outfit.jpeg', 5),
-(30, 'Premier Venue Selection', 'Find the ideal location for your unforgettable event.', '../assets/Images/EventsPhotos/standard_venue.jpg', 5),
+(30, 'Premier Venue Selection', 'Find the ideal location for your unforgettable event.', '../assets/Images/EventsPhotos/standard_venue.jpg', 5);
+
+-- Baby Arrival Services (Event_Id = 6)
+INSERT INTO `services` (`Service_Id`, `Name`, `Description`, `photo`, `Event_Id`) VALUES
 (31, 'Enchanting Décor Creations', 'Transforming spaces into breathtaking settings.', '../assets/Images/EventsPhotos/baby_deco.png', 6),
 (32, 'Cinematic Photography & Videography', 'Capturing the essence of your special moments.', '../assets/Images/EventsPhotos/baby_photographer.jpg', 6),
 (33, 'Professional Event Staffing Solutions', 'Your trusted team for seamless service.', '../assets/Images/EventsPhotos/how-to-staff-events-professional-event-staffing-planning.jpeg', 6),
 (34, 'Gourmet Culinary Experiences', 'Delicious flavors crafted to delight your palate.', '../assets/Images/EventsPhotos/baby_food.jpg', 6),
 (35, 'Stylish Attire & Accessories', 'Look and feel your best on your special day.', '../assets/Images/EventsPhotos/baby_clothes.webp', 6),
-(36, 'Premier Venue Selection', 'Find the ideal location for your unforgettable event.', '../assets/Images/EventsPhotos/baby_venue.jpeg', 6),
+(36, 'Premier Venue Selection', 'Find the ideal location for your unforgettable event.', '../assets/Images/EventsPhotos/baby_venue.jpeg', 6);
+
+-- Common Services (Event_Id = NULL)
+INSERT INTO `services` (`Service_Id`, `Name`, `Description`, `photo`, `Event_Id`) VALUES
 (37, 'Catering', 'Delicious flavors crafted to delight your palate.', '../assets/Images/EventsPhotos/catering.jpg', NULL),
 (38, 'Photography & Videography', 'Capture memories of your special moments.', '../assets/Images/EventsPhotos/photography.jpg', NULL),
 (39, 'Venue Selection', 'Find the perfect location for your event.', '../assets/Images/EventsPhotos/venue.jpg', NULL),
 (40, 'Event Staffing', 'Professional staff to manage your event.', '../assets/Images/EventsPhotos/staffing.jpg', NULL);
-
 -- --------------------------------------------------------
 -- Table structure for table `theme`
 -- --------------------------------------------------------
