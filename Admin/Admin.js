@@ -119,12 +119,6 @@ window.onclick = function (event) {
     closeModal();
   }
 };
-const sidebarToggle = document.querySelector(".sidebar-toggle");
-const sidebar = document.querySelector(".sidebar");
-
-sidebarToggle.addEventListener("click", () => {
-  sidebar.classList.toggle("active");
-});
 
 // Delete function
 function deleteItem(section, id) {
@@ -132,3 +126,10 @@ function deleteItem(section, id) {
     window.location.href = `delete.php?section=${section}&id=${id}`;
   }
 }
+
+const sidebarToggle = document.querySelector(".sidebar-toggle");
+const sidebar = document.querySelector(".sidebar");
+
+sidebarToggle.addEventListener("click", () => {
+  sidebar.classList.toggle("active");
+});
