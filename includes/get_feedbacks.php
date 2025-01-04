@@ -1,10 +1,19 @@
 <?php
 header('Content-Type: application/json');
-require_once "../Database/db.php";
+require_once "../db1.php";
 
 try {
-    $stmt = $pdo->query("SELECT user_name, feedback_text, event_type, image_path FROM feedback ORDER BY created_at DESC");
-    $testimonials = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $query = "SELECT user_name, feedback_text, event_type, image_path FROM feedback ORDER BY created_at DESC";
+    $result = mysqli_query($conn, $query);
+
+    if (!$result) {
+        throw new Exception(mysqli_error($conn));
+    }
+
+    $testimonials = [];
+    while ($row = mysqli_fetch_assoc($result)) {
+        $testimonials[] = $row;
+    }
 
     echo json_encode([
         'success' => true,
@@ -16,3 +25,4 @@ try {
         'error' => $e->getMessage()
     ]);
 }
+mysqli_close($conn);
