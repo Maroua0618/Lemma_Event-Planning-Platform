@@ -186,3 +186,48 @@ chatForm.addEventListener("submit", handleSubmit);
 document.querySelector("#file-upload").addEventListener("click", () => fileInput.click());
 chatbotToggler.addEventListener("click", () => document.body.classList.toggle("show-chatbot"));
 closeChatbot.addEventListener("click",()=> document.body.classList.remove("show-chatbot"));
+document.addEventListener('DOMContentLoaded', (event) => {
+    fetchChatHistory();
+});
+
+function fetchChatHistory() {
+    fetch('../../api/chat_handler.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: '' })  // Send an empty message to just fetch history
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Network response was not ok ' + response.statusText);
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (data.success) {
+            displayChatHistory(data.chat_history);
+        } else {
+            console.error('Error fetching chat history:', data.error);
+        }
+    })
+    .catch(error => console.error('Fetch error:', error));
+}
+
+function displayChatHistory(chatHistory) {
+    const chatBody = document.querySelector('.chat-body');
+    chatBody.innerHTML = ''; // Clear the chat body
+
+    chatHistory.forEach(chat => {
+        const userMessageDiv = document.createElement('div');
+        userMessageDiv.className = 'message user-message';
+        userMessageDiv.innerText = chat.user_message;
+
+        const botResponseDiv = document.createElement('div');
+        botResponseDiv.className = 'message bot-response';
+        botResponseDiv.innerText = chat.bot_response;
+
+        chatBody.appendChild(userMessageDiv);
+        chatBody.appendChild(botResponseDiv);
+    });
+
+    chatBody.scrollTo({ top: chatBody.scrollHeight, behavior: 'smooth' });
+}
