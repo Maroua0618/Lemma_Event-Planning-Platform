@@ -2,7 +2,7 @@
 session_start();
 
 // Redirect to login if the user is not logged in
-if (!isset($_SESSION['User_Id'])) {
+if (!isset($_SESSION['user_id'])) {
     $_SESSION['redirect_url'] = $_SERVER['REQUEST_URI'];
     header("Location: llog.php");
     exit();
@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = filter_input(INPUT_POST, 'service-name', FILTER_SANITIZE_SPECIAL_CHARS);
     $description = filter_input(INPUT_POST, 'description', FILTER_SANITIZE_SPECIAL_CHARS);
     // Retrieve the user_id from the session
-    $userId = $_SESSION['User_Id'];
+    $userId = $_SESSION['user_id'];
     // Validate inputs
     if (empty($eventType)) $errors[] = "Event type is required";
     if (empty($serviceType)) $errors[] = "Service type is required";
