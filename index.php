@@ -187,6 +187,8 @@ if (!isset($_SESSION['user_id'])) {
       </div>
     </div>
 
+
+
     <!-- Testimonial Section with Feedback Button -->
     <section class="testimonial-container">
       <h2>What Our Clients Say</h2>
@@ -198,12 +200,17 @@ if (!isset($_SESSION['user_id'])) {
             <!-- Initial testimonials -->
             <div class="slide">
               <div class="client_info">
-                <img src="" alt="" class="image" />
+                <img
+                  src=""
+                  alt=""
+                  class="image" />
                 <span class="name">Michael Chen</span>
               </div>
 
               <p>
-                "Our corporate event was executed flawlessly. The team's professionalism and attention to detail made our company anniversary truly memorable. Highly recommend!"
+                "Our corporate event was executed flawlessly. The team's
+                professionalism and attention to detail made our company
+                anniversary truly memorable. Highly recommend!"
               </p>
               <i class="bx bxs-quote-alt-left quote-icon"></i>
               <div class="event-type">Corporate Event</div>
@@ -241,7 +248,10 @@ if (!isset($_SESSION['user_id'])) {
               </select>
             </div>
             <div class="form-group">
-              <textarea id="feedback" required placeholder="Share your experience..."></textarea>
+              <textarea
+                id="feedback"
+                required
+                placeholder="Share your experience..."></textarea>
             </div>
 
             <button type="submit" class="submit-btn">Submit Feedback</button>
@@ -255,7 +265,6 @@ if (!isset($_SESSION['user_id'])) {
       <!-- Feedback Confirmation -->
       <div id="feedbackConfirmation"></div>
     </section>
-
     <!-- Testimonial JavaScript -->
     <script src="assets/javascript/testimonial.js"></script>
     <script src="assets/javascript/gallery.js"></script>

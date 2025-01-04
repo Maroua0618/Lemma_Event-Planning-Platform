@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   // Fetch testimonials from database
   async function loadTestimonials() {
     try {
-      const response = await fetch("includes/get_feedbacks.php");
+      const response = await fetch("/includes/get_feedbacks.php");
       const result = await response.json();
 
       if (result.success) {
@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   function createNewSlide(data) {
     const slide = document.createElement("div");
     slide.className = "slide";
-    const imageURL = data.image_path || "assets/Images/photos/account.png";
+    const imageURL = data.image_path || "/assets/Images/photos/account.png";
     slide.innerHTML = `
       <div class="client_info">
         <img src="${imageURL}" alt="${data.user_name}" class="image" />
@@ -134,7 +134,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (imageFile) formData.append("image", imageFile);
 
     try {
-      const response = await fetch("includes/submit_feedback.php", {
+      const response = await fetch("/includes/submit_feedback.php", {
         method: "POST",
         body: formData,
       });

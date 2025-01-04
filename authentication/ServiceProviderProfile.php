@@ -20,6 +20,18 @@ $stmt->execute();
 $result = $stmt->get_result();
 $userData = $result->fetch_assoc();
 $stmt->close();
+
+// Fetch services added by the user
+$servicesSql = "SELECT * FROM product WHERE User_Id = ?";
+$servicesStmt = $conn->prepare($servicesSql);
+$servicesStmt->bind_param("i", $userId);
+$servicesStmt->execute();
+$servicesResult = $servicesStmt->get_result();
+$services = [];
+while ($row = $servicesResult->fetch_assoc()) {
+    $services[] = $row;
+}
+$servicesStmt->close();
 $conn->close();
 ?>
 
@@ -109,17 +121,35 @@ $conn->close();
 
                 <div class="experience-section">
                     <h2>Your Offerings</h2>
-                    <img src="<?php echo !empty($userData['work_image']) ? htmlspecialchars($userData['work_image']) : '../assets/Images/profile2.jpg'; ?>"
-                        alt="Work Image" class="pic2">
-                        <br>
-                    <p class="proDetails">Offer Information</p>
+                    
+                    <div class="all_services-cards">
+                    <?php if (!empty($services)): ?>
+                        <?php foreach ($services as $service): ?>
+                            <div class="service-card">
+                                <img src="<?php echo htmlspecialchars($service['photo']); ?>" alt="Service Image" class="service-image">
+                                <div class="service-details">
+                                    <h3><?php echo htmlspecialchars($service['Name']); ?></h3>
+                                    <p class="price">Price: $<?php echo htmlspecialchars($service['price']); ?></p>
+                                    <p class="description"><?php echo htmlspecialchars($service['discription']); ?></p>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <p class="no-services">No services added yet.</p>
+                    <?php endif; ?>
+                    </div>
                     <button class="button" id="servButton">
-                        <a href="addService.php">Add Service</a>
+                        <a href="../pages/addService.php">Add Service</a>
                     </button>
                 </div>
             </div>
         </div>
     </section>
+
+    <script src="../assets/javascript/ServiceProviderProfile.js"></script>
+</body>
+
+</html>
 
     <script src="../assets/javascript/ServiceProviderProfile.js"></script>
 </body>

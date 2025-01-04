@@ -1,6 +1,5 @@
 <?php
-require_once "../Database/db.php";
-
+require_once "../db1.php";
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
@@ -18,9 +17,9 @@ try {
     }
 
     // Sanitize inputs
-    $name = htmlspecialchars(strip_tags($_POST['name']));
-    $eventType = htmlspecialchars(strip_tags($_POST['eventType']));
-    $feedback = htmlspecialchars(strip_tags($_POST['feedback']));
+    $name = mysqli_real_escape_string($conn, htmlspecialchars(strip_tags($_POST['name'])));
+    $eventType = mysqli_real_escape_string($conn, htmlspecialchars(strip_tags($_POST['eventType'])));
+    $feedback = mysqli_real_escape_string($conn, htmlspecialchars(strip_tags($_POST['feedback'])));
 
     // Handle image upload
     $imagePath = null;
@@ -29,7 +28,7 @@ try {
     }
 
     // Save to database
-    saveFeedback($pdo, $name, $feedback, $eventType, $imagePath);
+    saveFeedback($conn, $name, $feedback, $eventType, $imagePath);
 
     // Return success response
     echo json_encode([
@@ -74,19 +73,24 @@ function handleImageUpload(array $imageFile): ?string
 
     return $uploadPath;
 }
-//Save feedback to the database.
 
-
-function saveFeedback(PDO $pdo, string $name, string $feedback, string $eventType, ?string $imagePath): void
+function saveFeedback($conn, string $name, string $feedback, string $eventType, ?string $imagePath): void
 {
     $sql = "INSERT INTO feedback (user_name, feedback_text, event_type, image_path, created_at) 
-            VALUES (:name, :feedback, :eventType, :imagePath, NOW())";
+            VALUES (?, ?, ?, ?, NOW())";
 
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([
-        ':name' => $name,
-        ':feedback' => $feedback,
-        ':eventType' => $eventType,
-        ':imagePath' => $imagePath
-    ]);
+    $stmt = mysqli_prepare($conn, $sql);
+    if (!$stmt) {
+        throw new Exception(mysqli_error($conn));
+    }
+
+    mysqli_stmt_bind_param($stmt, "ssss", $name, $feedback, $eventType, $imagePath);
+
+    if (!mysqli_stmt_execute($stmt)) {
+        throw new Exception(mysqli_stmt_error($stmt));
+    }
+
+    mysqli_stmt_close($stmt);
 }
+
+mysqli_close($conn);
