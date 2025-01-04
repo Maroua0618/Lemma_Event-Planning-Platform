@@ -223,9 +223,132 @@ CREATE TABLE IF NOT EXISTS `product` (
   KEY `foreign_key_theme_product` (`theme_id`),
   KEY `foreign_key_user_product` (`User_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Insert products for "Venue Selection" into the product table with specific user
+INSERT INTO `product` (`product_id`, `User_Id`, `Name`, `photo`, `price`, `discription`, `theme_id`)
+VALUES
+    (301, 31, 'Book A Greenhouse - A', '../assets/Images/VenueImages/image1a.jpg', 200.00, 'Book A Greenhouse A', 65),
+    (302, 32, 'Book A Greenhouse - B', '../assets/Images/VenueImages/image1b.jpg', 220.00, 'Book A Greenhouse B', 65),
+    (303, 33, 'Book A Greenhouse - C', '../assets/Images/VenueImages/image1c.jpg', 240.00, 'Book A Greenhouse C', 65),
+    (304, 34, 'Book A Greenhouse - D', '../assets/Images/VenueImages/image1d.jpg', 260.00, 'Book A Greenhouse D', 65),
+    (305, 35, 'Book A Greenhouse - E', '../assets/Images/VenueImages/image1e.jpg', 280.00, 'Book A Greenhouse E', 65),
 
+    (306, 36, 'Rent A Beach Area - A', '../assets/Images/VenueImages/image2a.jpg', 200.00, 'Rent A Beach Area A', 66),
+    (307, 37, 'Rent A Beach Area - B', '../assets/Images/VenueImages/image2b.jpg', 220.00, 'Rent A Beach Area B', 66),
+    (308, 38, 'Rent A Beach Area - C', '../assets/Images/VenueImages/image2c.jpg', 240.00, 'Rent A Beach Area C', 66),
+    (309, 39, 'Rent A Beach Area - D', '../assets/Images/VenueImages/image2d.jpg', 260.00, 'Rent A Beach Area D', 66),
+    (310, 40, 'Rent A Beach Area - E', '../assets/Images/VenueImages/image2e.jpg', 280.00, 'Rent A Beach Area E', 66),
 
+    (311, 41, 'Reserve A Garden Venue - A', '../assets/Images/VenueImages/image3a.jpg', 200.00, 'Reserve A Garden Venue A', 67),
+    (312, 42, 'Reserve A Garden Venue - B', '../assets/Images/VenueImages/image3b.jpg', 220.00, 'Reserve A Garden Venue B', 67),
+    (313, 43, 'Reserve A Garden Venue - C', '../assets/Images/VenueImages/image3c.jpg', 240.00, 'Reserve A Garden Venue C', 67),
+    (314, 44, 'Reserve A Garden Venue - D', '../assets/Images/VenueImages/image3d.jpg', 260.00, 'Reserve A Garden Venue D', 67),
+    (315, 45, 'Reserve A Garden Venue - E', '../assets/Images/VenueImages/image3e.jpg', 280.00, 'Reserve A Garden Venue E', 67),
 
+    (316, 46, 'Book a Ballroom - A', '../assets/Images/VenueImages/image4a.jpg', 200.00, 'Book a Ballroom A', 66),
+    (317, 47, 'Book a Ballroom - B', '../assets/Images/VenueImages/image4b.jpg', 220.00, 'Book a Ballroom B', 66),
+    (318, 48, 'Book a Ballroom - C', '../assets/Images/VenueImages/image4c.jpg', 240.00, 'Book a Ballroom C', 66),
+    (319, 49, 'Book a Ballroom - D', '../assets/Images/VenueImages/image4d.jpg', 260.00, 'Book a Ballroom D', 66),
+    (320, 50, 'Book a Ballroom - E', '../assets/Images/VenueImages/image4e.jpg', 280.00, 'Book a Ballroom E', 66),
+
+    (321, 51, 'Book A Restaurant Or A Cafe - A', '../assets/Images/VenueImages/image5a.jpg', 200.00, 'Book A Restaurant Or A Cafe A', 67),
+    (322, 52, 'Book A Restaurant Or A Cafe - B', '../assets/Images/VenueImages/image5b.jpg', 220.00, 'Book A Restaurant Or A Cafe B', 67),
+    (323, 53, 'Book A Restaurant Or A Cafe - C', '../assets/Images/VenueImages/image5c.jpg', 240.00, 'Book A Restaurant Or A Cafe C', 67),
+    (324, 54, 'Book A Restaurant Or A Cafe - D', '../assets/Images/VenueImages/image5d.jpg', 260.00, 'Book A Restaurant Or A Cafe D', 67),
+    (325, 55, 'Book A Restaurant Or A Cafe - E', '../assets/Images/VenueImages/image5e.jpg', 280.00, 'Book A Restaurant Or A Cafe E', 67);
+-- Insert products for "Gourmet Culinary Experiences" into the product table with specific user
+INSERT INTO `product` (`product_id`, `User_Id`, `Name`, `photo`, `price`, `discription`, `theme_id`)
+VALUES
+    (151, 31, 'Order Baklwaoua - A', '../assets/Images/GourmetImages/image1a.jpg', 50.00, 'Order Baklwaoua A', 54),
+    (152, 32, 'Order Baklwaoua - B', '../assets/Images/GourmetImages/image1b.jpg', 55.00, 'Order Baklwaoua B', 54),
+    (153, 33, 'Order Baklwaoua - C', '../assets/Images/GourmetImages/image1c.jpg', 60.00, 'Order Baklwaoua C', 54),
+    (154, 34, 'Order Baklwaoua - D', '../assets/Images/GourmetImages/image1d.jpg', 65.00, 'Order Baklwaoua D', 54),
+    (155, 35, 'Order Baklwaoua - E', '../assets/Images/GourmetImages/image1e.jpg', 70.00, 'Order Baklwaoua E', 54),
+
+    (156, 36, 'Order Makrout Ellouz - A', '../assets/Images/GourmetImages/image2a.jpg', 50.00, 'Order Makrout Ellouz A', 55),
+    (157, 37, 'Order Makrout Ellouz - B', '../assets/Images/GourmetImages/image2b.jpg', 55.00, 'Order Makrout Ellouz B', 55),
+    (158, 38, 'Order Makrout Ellouz - C', '../assets/Images/GourmetImages/image2c.jpg', 60.00, 'Order Makrout Ellouz C', 55),
+    (159, 39, 'Order Makrout Ellouz - D', '../assets/Images/GourmetImages/image2d.jpg', 65.00, 'Order Makrout Ellouz D', 55),
+    (160, 40, 'Order Makrout Ellouz - E', '../assets/Images/GourmetImages/image2e.jpg', 70.00, 'Order Makrout Ellouz E', 55),
+
+    (161, 41, 'Order Charek Mseker - A', '../assets/Images/GourmetImages/image3a.jpg', 50.00, 'Order Charek Mseker A', 56),
+    (162, 42, 'Order Charek Mseker - B', '../assets/Images/GourmetImages/image3b.jpg', 55.00, 'Order Charek Mseker B', 56),
+    (163, 43, 'Order Charek Mseker - C', '../assets/Images/GourmetImages/image3c.jpg', 60.00, 'Order Charek Mseker C', 56),
+    (164, 44, 'Order Charek Mseker - D', '../assets/Images/GourmetImages/image3d.jpg', 65.00, 'Order Charek Mseker D', 56),
+    (165, 45, 'Order Charek Mseker - E', '../assets/Images/GourmetImages/image3e.jpg', 70.00, 'Order Charek Mseker E', 56),
+
+    (166, 46, 'Order Mkhebez - A', '../assets/Images/GourmetImages/image4a.jpg', 50.00, 'Order Mkhebez A', 57),
+    (167, 47, 'Order Mkhebez - B', '../assets/Images/GourmetImages/image4b.jpg', 55.00, 'Order Mkhebez B', 57),
+    (168, 48, 'Order Mkhebez - C', '../assets/Images/GourmetImages/image4c.jpg', 60.00, 'Order Mkhebez C', 57),
+    (169, 49, 'Order Mkhebez - D', '../assets/Images/GourmetImages/image4d.jpg', 65.00, 'Order Mkhebez D', 57),
+    (170, 50, 'Order Mkhebez - E', '../assets/Images/GourmetImages/image4e.jpg', 70.00, 'Order Mkhebez E', 57),
+
+    (171, 51, 'Order Laaraiche - A', '../assets/Images/GourmetImages/image5a.jpg', 50.00, 'Order Laaraiche A', 58),
+    (172, 52, 'Order Laaraiche - B', '../assets/Images/GourmetImages/image5b.jpg', 55.00, 'Order Laaraiche B', 58),
+    (173, 53, 'Order Laaraiche - C', '../assets/Images/GourmetImages/image5c.jpg', 60.00, 'Order Laaraiche C', 58),
+    (174, 54, 'Order Laaraiche - D', '../assets/Images/GourmetImages/image5d.jpg', 65.00, 'Order Laaraiche D', 58),
+    (175, 55, 'Order Laaraiche - E', '../assets/Images/GourmetImages/image5e.jpg', 70.00, 'Order Laaraiche E', 58),
+
+    (176, 56, 'Order Thouma - A', '../assets/Images/GourmetImages/image6a.jpg', 50.00, 'Order Thouma A', 59),
+    (177, 57, 'Order Thouma - B', '../assets/Images/GourmetImages/image6b.jpg', 55.00, 'Order Thouma B', 59),
+    (178, 58, 'Order Thouma - C', '../assets/Images/GourmetImages/image6c.jpg', 60.00, 'Order Thouma C', 59),
+    (179, 59, 'Order Thouma - D', '../assets/Images/GourmetImages/image6d.jpg', 65.00, 'Order Thouma D', 59),
+    (180, 60, 'Order Thouma - E', '../assets/Images/GourmetImages/image6e.jpg', 70.00, 'Order Thouma E', 59),
+
+    (181, 61, 'Order Mkhebez Dziriet - A', '../assets/Images/GourmetImages/image7a.jpg', 50.00, 'Order Mkhebez Dziriet A', 60),
+    (182, 62, 'Order Mkhebez Dziriet - B', '../assets/Images/GourmetImages/image7b.jpg', 55.00, 'Order Mkhebez Dziriet B', 60),
+    (183, 63, 'Order Mkhebez Dziriet - C', '../assets/Images/GourmetImages/image7c.jpg', 60.00, 'Order Mkhebez Dziriet C', 60),
+    (184, 64, 'Order Mkhebez Dziriet - D', '../assets/Images/GourmetImages/image7d.jpg', 65.00, 'Order Mkhebez Dziriet D', 60),
+    (185, 65, 'Order Mkhebez Dziriet - E', '../assets/Images/GourmetImages/image7e.jpg', 70.00, 'Order Mkhebez Dziriet E', 60),
+
+    (186, 66, 'Order Mekrout - A', '../assets/Images/GourmetImages/image8a.jpg', 50.00, 'Order Mekrout A', 61),
+    (187, 67, 'Order Mekrout - B', '../assets/Images/GourmetImages/image8b.jpg', 55.00, 'Order Mekrout B', 61),
+    (188, 68, 'Order Mekrout - C', '../assets/Images/GourmetImages/image8c.jpg', 60.00, 'Order Mekrout C', 61),
+    (189, 69, 'Order Mekrout - D', '../assets/Images/GourmetImages/image8d.jpg', 65.00, 'Order Mekrout D', 61),
+    (190, 70, 'Order Mekrout - E', '../assets/Images/GourmetImages/image8e.jpg', 70.00, 'Order Mekrout E', 61),
+
+    (191, 71, 'Order Charek El Aariane - A', '../assets/Images/GourmetImages/image9a.jpg', 50.00, 'Order Charek El Aariane A', 62),
+    (192, 72, 'Order Charek El Aariane - B', '../assets/Images/GourmetImages/image9b.jpg', 55.00, 'Order Charek El Aariane B', 62),
+    (193, 73, 'Order Charek El Aariane - C', '../assets/Images/GourmetImages/image9c.jpg', 60.00, 'Order Charek El Aariane C', 62),
+    (194, 74, 'Order Charek El Aariane - D', '../assets/Images/GourmetImages/image9d.jpg', 65.00, 'Order Charek El Aariane D', 62),
+    (195, 75, 'Order Charek El Aariane - E', '../assets/Images/GourmetImages/image9e.jpg', 70.00, 'Order Charek El Aariane E', 62),
+
+    (196, 76, 'Order your dream day cake - A', '../assets/Images/GourmetImages/image10a.jpg', 200.00, 'Order your dream day cake A', 63),
+    (197, 77, 'Order your dream day cake - B', '../assets/Images/GourmetImages/image10b.jpg', 220.00, 'Order your dream day cake B', 63),
+    (198, 78, 'Order your dream day cake - C', '../assets/Images/GourmetImages/image10c.jpg', 240.00, 'Order your dream day cake C', 63),
+    (199, 79, 'Order your dream day cake - D', '../assets/Images/GourmetImages/image10d.jpg', 260.00, 'Order your dream day cake D', 63),
+    (200, 80, 'Order your dream day cake - E', '../assets/Images/GourmetImages/image10e.jpg', 280.00, 'Order your dream day cake E', 63),
+
+    (201, 81, 'Order sweety cupcakes - A', '../assets/Images/GourmetImages/image11a.jpg', 50.00, 'Order sweety cupcakes A', 64),
+    (202, 82, 'Order sweety cupcakes - B', '../assets/Images/GourmetImages/image11b.jpg', 55.00, 'Order sweety cupcakes B', 64),
+    (203, 83, 'Order sweety cupcakes - C', '../assets/Images/GourmetImages/image11c.jpg', 60.00, 'Order sweety cupcakes C', 64),
+    (204, 84, 'Order sweety cupcakes - D', '../assets/Images/GourmetImages/image11d.jpg', 65.00, 'Order sweety cupcakes D', 64),
+    (205, 85, 'Order sweety cupcakes - E', '../assets/Images/GourmetImages/image11e.jpg', 70.00, 'Order sweety cupcakes E', 64);
+-- Insert products for "Event Staffing Services" into the product table with specific user
+INSERT INTO `product` (`product_id`, `User_Id`, `Name`, `photo`, `price`, `discription`, `theme_id`)
+VALUES
+    (206, 31, 'No Photography Team - A', '../assets/Images/AttireImages/Images6/image1a.jpg', 200.00, 'No Photography Team A', 68),
+    (207, 32, 'No Photography Team - B', '../assets/Images/AttireImages/Images6/image1b.jpg', 220.00, 'No Photography Team B', 68),
+    (208, 33, 'No Photography Team - C', '../assets/Images/AttireImages/Images6/image1c.jpg', 240.00, 'No Photography Team C', 68),
+    (209, 34, 'No Photography Team - D', '../assets/Images/AttireImages/Images6/image1d.jpg', 260.00, 'No Photography Team D', 68),
+    (210, 35, 'No Photography Team - E', '../assets/Images/AttireImages/Images6/image1e.jpg', 280.00, 'No Photography Team E', 68),
+
+    (211, 36, 'Event Service Staff - A', '../assets/Images/AttireImages/Images6/image2a.jpg', 200.00, 'Event Service Staff A', 69),
+    (212, 37, 'Event Service Staff - B', '../assets/Images/AttireImages/Images6/image2b.jpg', 220.00, 'Event Service Staff B', 69),
+    (213, 38, 'Event Service Staff - C', '../assets/Images/AttireImages/Images6/image2c.jpg', 240.00, 'Event Service Staff C', 69),
+    (214, 39, 'Event Service Staff - D', '../assets/Images/AttireImages/Images6/image2d.jpg', 260.00, 'Event Service Staff D', 69),
+    (215, 40, 'Event Service Staff - E', '../assets/Images/AttireImages/Images6/image2e.jpg', 280.00, 'Event Service Staff E', 69),
+
+    (216, 41, 'Baby Sitting Service - A', '../assets/Images/AttireImages/Images6/image3a.jpg', 200.00, 'Baby Sitting Service A', 70),
+    (217, 42, 'Baby Sitting Service - B', '../assets/Images/AttireImages/Images6/image3b.jpg', 220.00, 'Baby Sitting Service B', 70),
+    (218, 43, 'Baby Sitting Service - C', '../assets/Images/AttireImages/Images6/image3c.jpg', 240.00, 'Baby Sitting Service C', 70),
+    (219, 44, 'Baby Sitting Service - D', '../assets/Images/AttireImages/Images6/image3d.jpg', 260.00, 'Baby Sitting Service D', 70),
+    (220, 45, 'Baby Sitting Service - E', '../assets/Images/AttireImages/Images6/image3e.jpg', 280.00, 'Baby Sitting Service E', 70),
+
+    (221, 46, 'Cooking Team - A', '../assets/Images/AttireImages/Images6/image4a.jpg', 200.00, 'Cooking Team A', 71),
+    (222, 47, 'Cooking Team - B', '../assets/Images/AttireImages/Images6/image4b.jpg', 220.00, 'Cooking Team B', 71),
+    (223, 48, 'Cooking Team - C', '../assets/Images/AttireImages/Images6/image4c.jpg', 240.00, 'Cooking Team C', 71),
+    (224, 49, 'Cooking Team - D', '../assets/Images/AttireImages/Images6/image4d.jpg', 260.00, 'Cooking Team D', 71),
+    (225, 50, 'Cooking Team - E', '../assets/Images/AttireImages/Images6/image4e.jpg', 280.00, 'Cooking Team E', 71);
 -- Insert products for "Photography & Videography" into the product table with specific user
 INSERT INTO `product` (`product_id`, `User_Id`, `Name`, `photo`, `price`, `discription`, `theme_id`)
 VALUES
