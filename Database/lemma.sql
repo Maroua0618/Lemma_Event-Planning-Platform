@@ -58,14 +58,46 @@ CREATE TABLE IF NOT EXISTS `feedback` (
 -- --------------------------------------------------------
 -- Table structure for table `messaging`
 -- --------------------------------------------------------
-CREATE TABLE IF NOT EXISTS `chat_history` (
-    `chat_id` INT AUTO_INCREMENT PRIMARY KEY,
-    `user_id` INT,
-    `user_message` TEXT,
-    `bot_response` TEXT,
-    `timestamp` DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (`user_id`) REFERENCES `user`(`User_Id`)
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+-- --------------------------------------------------------
+-- Table structure for table `user`
+-- --------------------------------------------------------
+-- --------------------------------------------------------
+-- Table structure for table `messages`
+-- --------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `messages` (
+    `message_id` INT AUTO_INCREMENT PRIMARY KEY,
+    `user_id` INT NOT NULL,
+    `message_type` ENUM('user', 'bot') NOT NULL,
+    `content` TEXT NOT NULL,
+    `timestamp` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    `session_id` VARCHAR(50) NOT NULL,
+    `is_read` BOOLEAN DEFAULT FALSE,
+    `intent` VARCHAR(100),
+    `sentiment` VARCHAR(50),
+    FOREIGN KEY (`user_id`) REFERENCES `user`(`User_Id`) ON DELETE CASCADE,
+    INDEX `idx_session` (`session_id`),
+    INDEX `idx_user_session` (`user_id`, `session_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+-- Table structure for table `chat_history`
+-- --------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `chat_history` (
+    `message_id` INT AUTO_INCREMENT PRIMARY KEY,
+    `user_id` INT NOT NULL,
+    `user_message` TEXT NOT NULL,
+    `bot_response` TEXT NOT NULL,
+    `timestamp` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    `session_id` VARCHAR(50),
+    `context` TEXT,
+    FOREIGN KEY (`user_id`) REFERENCES `user`(`User_Id`) ON DELETE CASCADE,
+    INDEX `idx_user_session` (`user_id`, `session_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 
 
 -- --------------------------------------------------------
