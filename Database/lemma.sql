@@ -481,7 +481,6 @@ CREATE TABLE IF NOT EXISTS `rating` (
   PRIMARY KEY (`Rating_id`),
   KEY `foreign_key_rating_product` (`Product_id`),
   KEY `foreign_key_rating_user` (`User_Id`),
-  UNIQUE INDEX `unique_user_rating` (`Product_id`, `User_Id`, `rating_value`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
