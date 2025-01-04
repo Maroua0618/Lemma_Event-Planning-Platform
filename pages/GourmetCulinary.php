@@ -38,7 +38,6 @@ include '../components/header.php';
                 <div class="overlay">
         
                     <h3>Order Baklwaoua</h3>
-                    <p>"A proud moment deserves an unforgettable celebration."</p>
 
         
                     <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
@@ -56,7 +55,7 @@ include '../components/header.php';
      
                   <div class="overlay">
                   <h3>Order Makrout Ellouz</h3>
-                  <p>"A proud moment deserves an unforgettable celebration."</p>
+                  
 
                   <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
      
@@ -79,7 +78,7 @@ include '../components/header.php';
                  <div class="overlay">
      
                  <h3>Order Charek Mseker</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
      
                  <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
@@ -99,7 +98,7 @@ include '../components/header.php';
                 <div class="overlay">
     
                   <h3>Order Mkhebez</h3>
-                  <p>"A proud moment deserves an unforgettable celebration."</p>
+                  
 
     
                   <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
@@ -115,7 +114,7 @@ include '../components/header.php';
              <img src="../assets/Images/GourmetImages/Images1/img5.jpg" />
                 <div class="overlay">
                  <h3>Order Laaraiche</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
                  <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
                  </div>
@@ -128,7 +127,7 @@ include '../components/header.php';
              <img src="../assets/Images/GourmetImages/Images1/img6.jpg"  />
                  <div class="overlay">
                  <h3>Order Thouma</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
                  <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
                  </div>
@@ -141,7 +140,7 @@ include '../components/header.php';
               <img src="../assets/Images/GourmetImages/Images1/img7.jpg" />
                  <div class="overlay">
                  <h3>Order Mkhebez Dziriet</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
                  <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
                  </div>
@@ -153,7 +152,7 @@ include '../components/header.php';
              <img src="../assets/Images/GourmetImages/Images1/img8.jpg"  />
                 <div class="overlay">
                 <h3>Order Mekrout</h3>
-                <p>"A proud moment deserves an unforgettable celebration."</p>
+                
 
                 <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
                 </div>
@@ -165,7 +164,7 @@ include '../components/header.php';
             <img src="../assets/Images/GourmetImages/Images1/img9.jpg"  />
                <div class="overlay">
                <h3>Order Charek El Aariane</h3>
-               <p>"A proud moment deserves an unforgettable celebration."</p>
+               
 
                <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
                </div>
@@ -176,7 +175,7 @@ include '../components/header.php';
             <img src="../assets/Images/GourmetImages/Images1/img9.jpg"  />
                <div class="overlay">
                <h3>Order Charek El Aariane</h3>
-               <p>"A proud moment deserves an unforgettable celebration."</p>
+               
 
                <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
                </div>
@@ -186,7 +185,7 @@ include '../components/header.php';
             <img src="../assets/Images/GourmetImages/Images1/img10.jpg"  />
                <div class="overlay">
                <h3>Order your dreamday cake</h3>
-               <p>"A proud moment deserves an unforgettable celebration."</p>
+               
 
                <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
                </div>
@@ -196,7 +195,7 @@ include '../components/header.php';
             <img src="../assets/Images/GourmetImages/Images1/img11.jpg"  />
                <div class="overlay">
                <h3>Order sweety cupcakes</h3>
-               <p>"A proud moment deserves an unforgettable celebration."</p>
+               
 
                <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
                </div>

@@ -39,8 +39,7 @@ include '../components/header.php';
                 <div class="overlay">
         
                     <h3>Book A Greenhouse</h3>
-                    <p>"A proud moment deserves an unforgettable celebration."</p>
-
+                    
         
                     <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
         
@@ -58,7 +57,7 @@ include '../components/header.php';
      
                   <div class="overlay">
                   <h3>Rent A Beach Area</h3>
-                  <p>"A proud moment deserves an unforgettable celebration."</p>
+                  
 
                   <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
      
@@ -79,7 +78,7 @@ include '../components/header.php';
                  <div class="overlay">
      
                  <h3>Reserve A Garden Venue</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
      
                  <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
@@ -98,7 +97,7 @@ include '../components/header.php';
              <img src="../assets/Images/VenueImages/img4.jpg"  />
                 <div class="overlay">
                  <h3>Book a Ballroom</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
                  <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
                  </div>
@@ -110,7 +109,7 @@ include '../components/header.php';
              <img src="../assets/Images/VenueImages/img5.jpg"  />
                 <div class="overlay">
                  <h3>Book A Resturant Or A Cafe</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
                  <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
                  </div>

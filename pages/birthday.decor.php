@@ -38,7 +38,6 @@ include '../components/header.php';
                 <div class="overlay">
         
                     <h3>Enchanting Home Birthday Décor</h3>
-                    <p>"A proud moment deserves an unforgettable celebration."</p>
 
         
                     <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
@@ -57,7 +56,7 @@ include '../components/header.php';
      
                   <div class="overlay">
                   <h3>Soft Garden Birthday Décor</h3>
-                  <p>"A proud moment deserves an unforgettable celebration."</p>
+                  
 
                   <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
      
@@ -78,7 +77,7 @@ include '../components/header.php';
                  <div class="overlay">
      
                  <h3>Refreshing and Serene Beach Birthday Decor.</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
      
                  <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
@@ -97,7 +96,7 @@ include '../components/header.php';
              <img src="../assets/Images/DecorImages/Images3/img4.jpg" alt="Clothes" />
                 <div class="overlay">
                  <h3>Elegant Dark Theme Birthday Décor</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
                  <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
                  </div>
@@ -108,7 +107,7 @@ include '../components/header.php';
              <img src="../assets/Images/DecorImages/Images3/img5.jpg" alt="Event Location" />
                  <div class="overlay">
                  <h3>Luxurious Pink Birthday Décor</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
                  <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
                  </div>

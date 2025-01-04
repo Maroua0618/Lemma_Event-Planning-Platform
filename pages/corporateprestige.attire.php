@@ -39,7 +39,6 @@ include '../components/header.php';
                 <div class="overlay">
         
                     <h3>Semi Formal Classic Outfit</h3>
-                    <p>"A proud moment deserves an unforgettable celebration."</p>
 
         
                     <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
@@ -58,7 +57,7 @@ include '../components/header.php';
      
                   <div class="overlay">
                   <h3>Formal Classic Outfit (suit)</h3>
-                  <p>"A proud moment deserves an unforgettable celebration."</p>
+                  
 
                   <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
      
@@ -79,7 +78,7 @@ include '../components/header.php';
                  <div class="overlay">
      
                  <h3>Especially For Hijabies Outfits</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
      
                  <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
@@ -98,7 +97,7 @@ include '../components/header.php';
              <img src="../assets/Images/AttireImages/Images5/img4.jpg"  />
                 <div class="overlay">
                  <h3>Formal Men Classic Outfit</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
                  <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
                  </div>

@@ -39,7 +39,6 @@ include '../components/header.php';
                 <div class="overlay">
         
                     <h3>Soft White Outfit</h3>
-                    <p>"A proud moment deserves an unforgettable celebration."</p>
 
         
                     <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
@@ -58,7 +57,7 @@ include '../components/header.php';
      
                   <div class="overlay">
                   <h3>Classy Black Outfit</h3>
-                  <p>"A proud moment deserves an unforgettable celebration."</p>
+                  
 
                   <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
      
@@ -79,7 +78,7 @@ include '../components/header.php';
                  <div class="overlay">
      
                  <h3>Refreshing Floral Style Outfit</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
      
                  <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
@@ -98,7 +97,7 @@ include '../components/header.php';
              <img src="../assets/Images/AttireImages/Images3/img4.jpg"  />
                 <div class="overlay">
                  <h3>Other Colors Outfits</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
                  <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
                  </div>

@@ -38,7 +38,6 @@ include '../components/header.php';
                 <div class="overlay">
         
                     <h3>classic Black Graduation Outfit</h3>
-                    <p>"A proud moment deserves an unforgettable celebration."</p>
 
         
                     <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
@@ -57,7 +56,6 @@ include '../components/header.php';
      
                   <div class="overlay">
                   <h3>Soft Blue Graduation Outfits</h3>
-                  <p>"A proud moment deserves an unforgettable celebration."</p>
 
                   <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
      
@@ -78,7 +76,7 @@ include '../components/header.php';
                  <div class="overlay">
      
                  <h3>Baby pink Graduation Outfits</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
      
                  <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
@@ -97,7 +95,7 @@ include '../components/header.php';
              <img src="../assets/Images/AttireImages/Images2/img4.jpg"  />
                 <div class="overlay">
                  <h3>Other Graduation Outfits Themes</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
                  <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
                  </div>

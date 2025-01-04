@@ -39,7 +39,6 @@ include '../components/header.php';
                 <div class="overlay">
         
                     <h3>Soft girly Outfit</h3>
-                    <p>"A proud moment deserves an unforgettable celebration."</p>
 
         
                     <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
@@ -58,7 +57,7 @@ include '../components/header.php';
      
                   <div class="overlay">
                   <h3>Cute Boyish Outfit</h3>
-                  <p>"A proud moment deserves an unforgettable celebration."</p>
+                  
 
                   <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
      
@@ -79,7 +78,7 @@ include '../components/header.php';
                  <div class="overlay">
      
                  <h3>Calm Neutral Beige Outfit</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
      
                  <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
@@ -98,7 +97,7 @@ include '../components/header.php';
              <img src="../assets/Images/AttireImages/Images4/img4.jpg"  />
                 <div class="overlay">
                  <h3>Elegant Mom Outfits</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
                  <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
                  </div>

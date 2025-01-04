@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../db1.php';  // Ensure this path is correct
+include '../db1.php';
 
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
@@ -73,7 +73,6 @@ try {
     if (isset($_SESSION['user_id'])) {
         $userId = $_SESSION['user_id'];
 
-        // Store the user message and bot response in the database
         $stmt = $conn->prepare("INSERT INTO chat_history (user_id, user_message, bot_response) VALUES (?, ?, ?)");
         
         if (!$stmt) {
@@ -89,30 +88,10 @@ try {
         $stmt->close();
     }
 
-    // Fetch chat history for the user
-    $stmt = $conn->prepare("SELECT user_message, bot_response FROM chat_history WHERE user_id = ? ORDER BY chat_id ASC");
-    $stmt->bind_param("i", $_SESSION['user_id']);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    
-    $chatHistory = [];
-    while ($row = $result->fetch_assoc()) {
-        $chatHistory[] = [
-            'user_message' => $row['user_message'],
-            'bot_response' => $row['bot_response']
-        ];
-    }
-
-    $stmt->close();
-
-    echo json_encode([
-        'success' => true,
-        'response' => $botResponse,
-        'chat_history' => $chatHistory  // Send back the chat history
-    ]);
+    echo json_encode(['success' => true, 'response' => $botResponse]);
 
 } catch (Exception $e) {
-    error_log("Error message: " . $e->getMessage(), 3, '/path/to/error_log.log');  // Log the error for debugging
+    error_log("Error message: " . $e->getMessage(), 3, '/path/to/error_log.log');
     http_response_code(500);
     echo json_encode(['success' => false, 'error' => $e->getMessage()]);
 }

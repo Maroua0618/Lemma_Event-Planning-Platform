@@ -38,7 +38,6 @@ include '../components/header.php';
                 <div class="overlay">
         
                     <h3>Enchanting Baby Girl Arrival Décor</h3>
-                    <p>"A proud moment deserves an unforgettable celebration."</p>
 
         
                     <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
@@ -57,7 +56,7 @@ include '../components/header.php';
      
                   <div class="overlay">
                   <h3>Enchanting Baby Boy Arrival Décor</h3>
-                  <p>"A proud moment deserves an unforgettable celebration."</p>
+                  
 
                   <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
      
@@ -78,7 +77,7 @@ include '../components/header.php';
                  <div class="overlay">
      
                  <h3>A Soft Neutral Theme Decor</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
      
                  <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
@@ -97,7 +96,7 @@ include '../components/header.php';
              <img src="../assets/Images/DecorImages/Images4/img4.jpg"  />
                 <div class="overlay">
                  <h3>Modern Outdoor Baby Arrival Décor</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
                  <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
                  </div>

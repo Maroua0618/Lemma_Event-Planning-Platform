@@ -39,7 +39,6 @@ function generateProviderTabs(itemIndex) {
                       <button onclick="submitComment(${itemIndex}, ${providerIndex})">Submit Comment</button>
                       <div id="comments-list-${itemIndex}-${providerIndex}"></div>
                   </div>
-                  <button onclick="messageProvider('${service.name}')">Message ${service.name}</button>
               </div>
               <div class="provider-image">
                   <img src="${service.image}" alt="${service.name} service image" />
@@ -88,18 +87,36 @@ function rateService(stars, itemIndex, providerIndex) {
 }
 
 function submitComment(itemIndex, providerIndex) {
-  const commentInput = document.getElementById(`comment-${itemIndex}-${providerIndex}`);
-  const commentText = commentInput.value.trim(); // Trim whitespace
+    const commentInput = document.getElementById(`comment-${itemIndex}-${providerIndex}`);
+    const commentText = commentInput.value.trim(); // Trim whitespace
   
-  if (commentText) {
-      const commentsList = document.getElementById(`comments-list-${itemIndex}-${providerIndex}`);
-      commentsList.innerHTML += `<p>${commentText}</p>`;
-      commentInput.value = ''; // Clear the input field
-      console.log(`Comment submitted for ${services[itemIndex][providerIndex].name}: ${commentText}`);
-  } else {
-      alert("Comment cannot be empty."); // Alert user for empty comment
+    if (commentText) {
+        const commentsList = document.getElementById(`comments-list-${itemIndex}-${providerIndex}`);
+  
+        // Placeholder user data (replace with dynamic data if available)
+        const user = {
+            name: "John Doe", // Replace with actual user name
+            photo: "../assets/Images/user-avatar.jpg" // Replace with actual user photo URL
+        };
+  
+        // Create the comment HTML with user photo and name
+        const commentHTML = `
+        <div class="comment">
+            <div class="user-info">
+                <img src="${user.photo}" alt="${user.name}" class="user-photo">
+                <span class="user-name">${user.name}</span>
+            </div>
+            <p class="comment-text">${commentText}</p>
+        </div>`;
+  
+        // Append the new comment to the comments list
+        commentsList.innerHTML += commentHTML;
+        commentInput.value = ''; // Clear the input field
+        console.log(`Comment submitted for ${services[itemIndex][providerIndex].name}: ${commentText}`);
+    } else {
+        alert("Comment cannot be empty."); // Alert user for empty comment
+    }
   }
-}
 
 function showPopup() {
   document.getElementById('popup').style.display = 'flex';

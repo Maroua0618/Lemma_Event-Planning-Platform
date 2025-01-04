@@ -37,7 +37,6 @@ include '../components/header.php';
                 <div class="overlay">
         
                     <h3>Buy Or Reserve a Caftan</h3>
-                    <p>"A proud moment deserves an unforgettable celebration."</p>
 
         
                     <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
@@ -55,7 +54,7 @@ include '../components/header.php';
      
                   <div class="overlay">
                   <h3>Buy Or Reserve a Caftan</h3>
-                  <p>"A proud moment deserves an unforgettable celebration."</p>
+                  
 
                   <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
      
@@ -78,7 +77,7 @@ include '../components/header.php';
                  <div class="overlay">
      
                  <h3>Buy Or Reserve "Robe Kabyle"</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
      
                  <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
@@ -98,7 +97,7 @@ include '../components/header.php';
                 <div class="overlay">
     
                   <h3>Buy Or Reserve a Melhfa</h3>
-                  <p>"A proud moment deserves an unforgettable celebration."</p>
+                  
 
     
                   <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
@@ -114,7 +113,7 @@ include '../components/header.php';
              <img src="../assets/Images/AttireImages/Images1/img5.jpg" alt="Guendora" />
                 <div class="overlay">
                  <h3>Buy Or Reserve a Guendora</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
                  <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
                  </div>
@@ -127,7 +126,7 @@ include '../components/header.php';
              <img src="../assets/Images/AttireImages/Images1/img6.jpg" alt="Chedda" />
                  <div class="overlay">
                  <h3>Buy Or Reserve a "Chedda Tlemcenia"</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
                  <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
                  </div>
@@ -140,7 +139,7 @@ include '../components/header.php';
               <img src="../assets/Images/AttireImages/Images1/img7.jpg" alt="Blousa" />
                  <div class="overlay">
                  <h3>Buy Or Reserve a Blousa</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
                  <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
                  </div>
@@ -152,7 +151,7 @@ include '../components/header.php';
              <img src="../assets/Images/AttireImages/Images1/img8.jpg" alt="Robe soirée" />
                 <div class="overlay">
                 <h3>Buy Or Reserve a "Robe soirée"</h3>
-                <p>"A proud moment deserves an unforgettable celebration."</p>
+                
 
                 <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
                 </div>
@@ -164,7 +163,7 @@ include '../components/header.php';
             <img src="../assets/Images/AttireImages/Images1/img9.jpg" alt="robe blanche" />
                <div class="overlay">
                <h3>Buy Or Reserve a "Robe blanche"</h3>
-               <p>"A proud moment deserves an unforgettable celebration."</p>
+               
 
                <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
                </div>

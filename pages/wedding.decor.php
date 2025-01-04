@@ -40,7 +40,6 @@
                     <div class="overlay">
 
                         <h3>Enchanting Outdoor Wedding Décor</h3>
-                        <p>"A proud moment deserves an unforgettable celebration."</p>
 
 
                         <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
@@ -58,7 +57,6 @@
 
                     <div class="overlay">
                         <h3>Romantic Garden Wedding Décor</h3>
-                        <p>"A proud moment deserves an unforgettable celebration."</p>
 
                         <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
 
@@ -81,7 +79,6 @@
                     <div class="overlay">
 
                         <h3>Serene Beach Wedding Décor</h3>
-                        <p>"A proud moment deserves an unforgettable celebration."</p>
 
 
                         <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
@@ -101,7 +98,6 @@
                     <div class="overlay">
 
                         <h3>Elegant Home Wedding Décor</h3>
-                        <p>"A proud moment deserves an unforgettable celebration."</p>
 
 
                         <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
@@ -116,7 +112,6 @@
                     <img src="../assets/Images/DecorImages/Images1/img5.jpg" alt="Clothes" />
                     <div class="overlay">
                         <h3>Modern Indoor Wedding Décor</h3>
-                        <p>"A proud moment deserves an unforgettable celebration."</p>
 
                         <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
                     </div>
@@ -129,7 +124,6 @@
                     <img src="../assets/Images/DecorImages/Images1/img6.jpg" alt="Event Location" />
                     <div class="overlay">
                         <h3>Luxurious Ballroom Wedding Décor</h3>
-                        <p>"A proud moment deserves an unforgettable celebration."</p>
 
                         <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
                     </div>
@@ -142,7 +136,6 @@
                     <img src="../assets/Images/DecorImages/Images1/img7.jpg" alt="Event Location" />
                     <div class="overlay">
                         <h3>Bohemian Wedding Décor</h3>
-                        <p>"A proud moment deserves an unforgettable celebration."</p>
 
                         <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
                     </div>

@@ -39,7 +39,6 @@ include '../components/header.php';
                 <div class="overlay">
         
                     <h3>Enchanting Outdoor Corporate Décor</h3>
-                    <p>"A proud moment deserves an unforgettable celebration."</p>
 
         
                     <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
@@ -58,7 +57,7 @@ include '../components/header.php';
      
                   <div class="overlay">
                   <h3>Elegant Indoor Corporate Décor</h3>
-                  <p>"A proud moment deserves an unforgettable celebration."</p>
+                  
 
                   <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
      
@@ -79,7 +78,7 @@ include '../components/header.php';
                  <div class="overlay">
      
                  <h3>Luxurious Corporate Décor</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
      
                  <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
@@ -98,7 +97,7 @@ include '../components/header.php';
              <img src="../assets/Images/DecorImages/Images5/img4.jpg" alt="Clothes" />
                 <div class="overlay">
                  <h3>Modern conference room Décor</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
                  <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
                  </div>

@@ -38,7 +38,6 @@ include '../components/header.php';
                 <div class="overlay">
         
                     <h3>Celebrate the memories of your dream day.</h3>
-                    <p>"A proud moment deserves an unforgettable celebration."</p>
 
         
                     <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
@@ -57,7 +56,7 @@ include '../components/header.php';
      
                   <div class="overlay">
                   <h3>Capture Your Pride At Your Graduation Ceremony.</h3>
-                  <p>"A proud moment deserves an unforgettable celebration."</p>
+                  
 
                   <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
      
@@ -78,7 +77,7 @@ include '../components/header.php';
                  <div class="overlay">
      
                  <h3>Honor your moments of professional achievement.</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
      
                  <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
@@ -97,7 +96,7 @@ include '../components/header.php';
              <img src="../assets/Images/PhotographyImages/img4.jpg"  />
                 <div class="overlay">
                  <h3>Let Your Birthday Memories Live Forever</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
                  <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
                  </div>
@@ -109,7 +108,7 @@ include '../components/header.php';
              <img src="../assets/Images/PhotographyImages/img5.jpg"  />
                 <div class="overlay">
                  <h3>Take The Loveliest Picture Of Your Baby</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
                  <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
                  </div>
@@ -140,8 +139,14 @@ include '../components/header.php';
           <ul class="provider-tab-list" id="provider-tab-list">
           </ul>
           <div class="provider-tab-content" id="provider-tab-content">
-          </div>
-          <div class="message-section">
+          <div class="comment">
+    <div class="user-info">
+        <img src="../assets/Images/user-avatar.jpg" alt="John Doe" class="user-photo">
+        <span class="user-name">John Doe</span>
+    </div>
+    <p class="comment-text">This is a sample comment.</p>
+</div></div>
+          
             <button class="purchase-button" onclick="window.open('https://www.adahabya.com', '_blank')">
                 Purchase
             </button>

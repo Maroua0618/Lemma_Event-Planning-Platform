@@ -37,7 +37,6 @@ include '../components/header.php';
                 <div class="overlay">
         
                     <h3>No Photography Team</h3>
-                    <p>"A proud moment deserves an unforgettable celebration."</p>
 
         
                     <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
@@ -56,7 +55,7 @@ include '../components/header.php';
      
                   <div class="overlay">
                   <h3>Event Service Staff</h3>
-                  <p>"A proud moment deserves an unforgettable celebration."</p>
+                  
 
                   <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
      
@@ -77,7 +76,7 @@ include '../components/header.php';
                  <div class="overlay">
      
                  <h3>Baby Sitting Service</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
      
                  <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
@@ -96,7 +95,7 @@ include '../components/header.php';
              <img src="../assets/Images/AttireImages/Images6/img4.jpg" alt="Cooking team" />
                 <div class="overlay">
                  <h3>Cooking Team</h3>
-                 <p>"A proud moment deserves an unforgettable celebration."</p>
+                 
 
                  <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
                  </div>
