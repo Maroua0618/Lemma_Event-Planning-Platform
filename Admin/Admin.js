@@ -125,3 +125,10 @@ const sidebar = document.querySelector(".sidebar");
 sidebarToggle.addEventListener("click", () => {
   sidebar.classList.toggle("active");
 });
+
+// Delete function
+function deleteItem(section, id) {
+  if (confirm("Are you sure you want to delete this item?")) {
+    window.location.href = `delete.php?section=${section}&id=${id}`;
+  }
+}

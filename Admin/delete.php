@@ -13,7 +13,7 @@ switch ($section) {
         $table = 'user';
         $idColumn = 'User_Id';  // Correct column for users
         break;
-    case 'events':
+    case 'event':
         $table = 'event';
         $idColumn = 'Event_ID';  // Correct column for events
         break;
@@ -26,7 +26,7 @@ switch ($section) {
         $idColumn = 'feedback_id';  // Correct column for feedback
         break;
     case 'services':  // New: Services section
-        $table = 'service';
+        $table = 'services';
         $idColumn = 'Service_Id';  // Correct column for services
         break;
     case 'theme':  // New: Themes section
