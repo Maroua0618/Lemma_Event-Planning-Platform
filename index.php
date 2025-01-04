@@ -201,19 +201,15 @@ if (!isset($_SESSION['user_id'])) {
             <div class="slide">
               <div class="client_info">
                 <img
-                  src=""
-                  alt=""
                   class="image" />
-                <span class="name">Michael Chen</span>
+                <span class="name"></span>
               </div>
 
               <p>
-                "Our corporate event was executed flawlessly. The team's
-                professionalism and attention to detail made our company
-                anniversary truly memorable. Highly recommend!"
+
               </p>
               <i class="bx bxs-quote-alt-left quote-icon"></i>
-              <div class="event-type">Corporate Event</div>
+              <div class="event-type"></div>
             </div>
 
             <!-- Additional testimonials -->
