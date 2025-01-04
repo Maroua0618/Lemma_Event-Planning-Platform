@@ -196,13 +196,16 @@ include '../components/header.php';
                 Purchase
             </button>
             <script>
-                let services = Array.from({ length: 10 }, (_, itemIndex) => [
-                    { name: `Service Provider ${itemIndex + 1}A`, price: `$${200 + itemIndex * 20}`, image: `../assets/Images/AttireImages/Images1/image${itemIndex + 1}a.jpg`, rating: 0 },
-                    { name: `Service Provider ${itemIndex + 1}B`, price: `$${300 + itemIndex * 20}`, image: `../assets/Images/AttireImages/Images1/image${itemIndex + 1}b.jpg`, rating: 0 },
-                    { name: `Service Provider ${itemIndex + 1}C`, price: `$${250 + itemIndex * 20}`, image: `../assets/Images/AttireImages/Images1/image${itemIndex + 1}c.jpg`, rating: 0 },
-                    { name: `Service Provider ${itemIndex + 1}D`, price: `$${250 + itemIndex * 20}`, image: `../assets/Images/AttireImages/Images1/image${itemIndex + 1}d.jpg`, rating: 0 },
-                    { name: `Service Provider ${itemIndex + 1}E`, price: `$${250 + itemIndex * 20}`, image: `../assets/Images/AttireImages/Images1/image${itemIndex + 1}e.jpg`, rating: 0 }
-               
+                function generateProductId(serviceIndex, providerIndex) {
+                    return 14 + (serviceIndex * 5) + providerIndex;
+                }
+
+                let services = Array.from({ length: 11 }, (_, serviceIndex) => [
+                    { name: `Service Provider ${serviceIndex + 1}A`, price: `$${50 + serviceIndex * 5}`, image: `../assets/Images/GourmetImages/Images1/image${serviceIndex + 1}a.jpg`, rating: 0, productId: generateProductId(serviceIndex, 0) },
+                    { name: `Service Provider ${serviceIndex + 1}B`, price: `$${55 + serviceIndex * 5}`, image: `../assets/Images/GourmetImages/Images1/image${serviceIndex + 1}b.jpg`, rating: 0, productId: generateProductId(serviceIndex, 1) },
+                    { name: `Service Provider ${serviceIndex + 1}C`, price: `$${60 + serviceIndex * 5}`, image: `../assets/Images/GourmetImages/Images1/image${serviceIndex + 1}c.jpg`, rating: 0, productId: generateProductId(serviceIndex, 2) },
+                    { name: `Service Provider ${serviceIndex + 1}D`, price: `$${65 + serviceIndex * 5}`, image: `../assets/Images/GourmetImages/Images1/image${serviceIndex + 1}d.jpg`, rating: 0, productId: generateProductId(serviceIndex, 3) },
+                    { name: `Service Provider ${serviceIndex + 1}E`, price: `$${70 + serviceIndex * 5}`, image: `../assets/Images/GourmetImages/Images1/image${serviceIndex + 1}e.jpg`, rating: 0, productId: generateProductId(serviceIndex, 4) }
                 ]);
             </script>
         </div>
