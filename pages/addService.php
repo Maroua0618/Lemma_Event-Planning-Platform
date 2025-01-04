@@ -6,9 +6,6 @@ if (!isset($_SESSION['user_id'])) {
     header("Location: ../authentication/llog.php");
     exit();
 }
-echo "<pre>Session in index.php: ";
-print_r($_SESSION);
-echo "</pre>";
 include '../Database/db.php'; // Include the database connection
 
 $success = false;
