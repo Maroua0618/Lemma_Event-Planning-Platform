@@ -115,8 +115,7 @@ body {
   overflow-wrap: break-word;
 }
 
-.profile-content,
-.experience-section {
+.profile-content{
   flex: 1 1 39%;
   padding: 20px;
   display: flex;
@@ -127,8 +126,7 @@ body {
   align-items: center;
 }
 
-.profile-content h2,
-.experience-section h2 {
+.profile-content h2{
   font-size: 1.4em;
   margin-bottom: 10px;
   text-align: center;
@@ -385,14 +383,81 @@ input:focus {
   outline: none;
 }
 
-button {
-  padding: 10px;
-  background-color: #4caf50;
-  color: white;
-  border: none;
-  cursor: pointer;
+
+.experience-section {
+  margin-top: 30px;
+  padding: 20px;
+  
+}
+.all_services-cards{
+  max-height: 300px ;
+  overflow: auto;
+  margin-bottom: 20px;
+}
+.experience-section h2 {
+  text-align: center;
+  font-size: 1.5em;
+  margin-bottom: 20px;
+  color: #5b4a3e;
 }
 
-button:hover {
-  background-color: #45a049;
+.service-card {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 10px;
+  background-color: #f7f4f3;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
+
+.service-card img.service-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-right: 20px;
+}
+
+.service-details {
+  flex: 1;
+}
+
+.service-details h3 {
+  font-size: 1.2em;
+  margin: 0 0 10px;
+  color: #555;
+}
+
+.service-details p {
+  margin: 5px 0;
+  color: #777;
+}
+
+.service-details .theme,
+.service-details .price,
+.service-details .description {
+  font-size: 0.9em;
+}
+
+.no-services {
+  text-align: center;
+  color: #999;
+  font-size: 1em;
+}
+
+
+/* Custom scrollbar styles */
+.all_services-cards::-webkit-scrollbar {
+  width: 5px;
+}
+
+.all_services-cards::-webkit-scrollbar-thumb {
+  background: #9e8675;
+  border-radius: 10px;
+}
+
+.all_services-cards::-webkit-scrollbar-thumb:hover {
+  background: #7c6a58;
+}
+
