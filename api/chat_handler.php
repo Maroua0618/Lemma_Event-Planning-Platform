@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../db.php';  // Ensure this path is correct
+include '../db1.php';  // Ensure this path is correct
 
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
@@ -30,15 +30,9 @@ try {
         ]
     ];
 
-    if (!empty($data['file']) && !empty($data['file']['data'])) {
-        // Validate and process file if present
+    if (isset($data['file']) && !empty($data['file']['data'])) {
         $fileData = $data['file']['data'];
         $fileMimeType = $data['file']['mime_type'];
-
-        // Validate MIME type (example check for image)
-        if (!in_array($fileMimeType, ['image/jpeg', 'image/png', 'image/gif'])) {
-            throw new Exception('Invalid file type');
-        }
 
         $requestBody['contents'][0]['parts'][] = [
             'inline_data' => [
@@ -96,7 +90,7 @@ try {
     }
 
     // Fetch chat history for the user
-    $stmt = $conn->prepare("SELECT user_message, bot_response FROM chat_history WHERE user_id = ? ORDER BY id ASC");
+    $stmt = $conn->prepare("SELECT user_message, bot_response FROM chat_history WHERE user_id = ? ORDER BY chat_id ASC");
     $stmt->bind_param("i", $_SESSION['user_id']);
     $stmt->execute();
     $result = $stmt->get_result();

@@ -189,7 +189,7 @@ closeChatbot.addEventListener("click",()=> document.body.classList.remove("show-
     $(document).ready(function () {
         // Fetch chat history when the page is loaded
         $.ajax({
-            url: 'path_to_your_php_file.php',
+            url: './../api/chat_handler.php',
             type: 'POST',
             data: JSON.stringify({ message: '' }),  // Send an empty message to just fetch history
             contentType: 'application/json',
@@ -212,7 +212,7 @@ closeChatbot.addEventListener("click",()=> document.body.classList.remove("show-
         $('#send-btn').click(function () {
             var message = $('#message-input').val();
             $.ajax({
-                url: 'path_to_your_php_file.php',
+                url: './../api/chat_handler.php',
                 type: 'POST',
                 data: JSON.stringify({ message: message }),
                 contentType: 'application/json',
@@ -229,4 +229,48 @@ closeChatbot.addEventListener("click",()=> document.body.classList.remove("show-
             });
         });
     });
-
+    document.addEventListener('DOMContentLoaded', (event) => {
+        fetchChatHistory();
+    });
+    
+    function fetchChatHistory() {
+        fetch('../../api/chat_handler.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: '' })  // Send an empty message to just fetch history
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok ' + response.statusText);
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                displayChatHistory(data.chat_history);
+            } else {
+                console.error('Error fetching chat history:', data.error);
+            }
+        })
+        .catch(error => console.error('Fetch error:', error));
+    }
+    
+    function displayChatHistory(chatHistory) {
+        const chatBody = document.querySelector('.chat-body');
+        chatBody.innerHTML = ''; // Clear the chat body
+    
+        chatHistory.forEach(chat => {
+            const userMessageDiv = document.createElement('div');
+            userMessageDiv.className = 'message user-message';
+            userMessageDiv.innerText = chat.user_message;
+    
+            const botResponseDiv = document.createElement('div');
+            botResponseDiv.className = 'message bot-response';
+            botResponseDiv.innerText = chat.bot_response;
+    
+            chatBody.appendChild(userMessageDiv);
+            chatBody.appendChild(botResponseDiv);
+        });
+    
+        chatBody.scrollTo({ top: chatBody.scrollHeight, behavior: 'smooth' });
+    }
