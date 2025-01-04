@@ -141,7 +141,7 @@ include '../components/header.php';
           <div class="provider-tab-content" id="provider-tab-content">
           <div class="comment">
     <div class="user-info">
-        <img src="../assets/Images/user-avatar.jpg" alt="John Doe" class="user-photo">
+        <img src="../assets/Images/photos/account.png" alt="John Doe" class="user-photo">
         <span class="user-name">John Doe</span>
     </div>
     <p class="comment-text">This is a sample comment.</p>

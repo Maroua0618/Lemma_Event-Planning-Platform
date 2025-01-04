@@ -298,63 +298,75 @@ h2 {
 }
 
 /* Comment Section Styles */
-.comment-section {
-  margin-top: 20px;
+/* Blurred background effect */
+body.blur {
+  overflow: hidden; /* Prevent scrolling */
+}
+
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
   width: 100%;
+  height: 100%;
+  background: rgba(92, 69, 49, 0.8); /* Semi-transparent background */
+  backdrop-filter: blur(10px); /* Apply blur effect */
+  z-index: 1000; /* Ensure it is behind the popup but above other content */
+  display: none; /* Hidden by default */
+}
+
+/* Other existing styles... */
+
+/* Modern styling for comment section */
+.comment-section {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  margin-top: 24px;
 }
 
 .comment-section textarea {
   width: 100%;
-  height: 80px;
-  padding: 10px;
-  border-radius: 10px;
-  border: 2px solid #837062;
-  font-family: "Quicksand", sans-serif;
-  font-size: 14px;
-  resize: none; /* Prevent resizing */
+  min-height: 100px;
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  resize: vertical;
+  font-family: inherit;
+  margin-bottom: 16px;
+  transition: border-color 0.3s ease;
 }
 
-.comment-section button {
-  margin-top: 10px;
-  padding: 10px 20px;
-  font-family: "Quicksand", sans-serif;
-  background-color: #837062;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.3s;
-}
-
-.comment-section button:hover {
-  background-color: #af9582;
+.comment-section textarea:focus {
+  border-color: #837062;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(131, 112, 98, 0.2);
 }
 
 .comments-list {
-  margin-top: 20px;
-  max-height: 200px; /* Limit the height of the comment section */
-  overflow-y: auto; /* Add a scrollbar when content overflows */
-  border-top: 1px solid #ddd;
-  padding-top: 10px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 16px;
 }
 
 .comment {
-  background-color: #f7f4f3;
-  padding: 10px;
-  border-radius: 5px;
-  margin-bottom: 10px;
-  font-family: "Quicksand", sans-serif;
-  font-size: 14px;
-  color: #69594e;
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  background: #f8f8f8;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  transition: transform 0.2s ease;
+}
+
+.comment:hover {
+  transform: translateX(4px);
 }
 
 .user-info {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  margin-bottom: 8px;
 }
 
 .user-photo {
@@ -362,17 +374,36 @@ h2 {
   height: 40px;
   border-radius: 50%;
   object-fit: cover;
+  border: 2px solid #837062;
 }
 
 .user-name {
-  font-weight: bold;
-  color: #3d342e;
+  font-weight: 600;
+  color: #333;
 }
 
 .comment-text {
-  margin: 0;
-  padding: 0;
-  flex: 1;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Scrollbar styling */
+.comments-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.comments-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.comments-list::-webkit-scrollbar-thumb {
+  background: #837062;
+  border-radius: 3px;
+}
+
+.comments-list::-webkit-scrollbar-thumb:hover {
+  background: #6b5a4f;
 }
 
 /* Responsive Design Adjustments */
@@ -395,19 +426,26 @@ h2 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: rgba(92, 69, 49, 0.8); /* Semi-transparent background */
+  background-color: rgba(92, 69, 49, 0.8);  
   padding: 20px;
   border-radius: 20px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
   opacity: 0;
-  min-width: 95%; /* Increased max width for larger popups */
-  max-height: 100%;
+  max-width: 90%;
+  width: 1100px; /* Smaller fixed width */
+  max-height: 90vh;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
   position: fixed;
   top: 50%;
   left: 50%;
   transition: opacity 0.3s ease;
   transform: translate(-50%, -50%);
   z-index: 1001;
+  scrollbar-width: thin;
+  
+  scrollbar-color: #af9582 transparent;
 }
 
 .provider-item {
