@@ -29,41 +29,171 @@ function openPopup(itemIndex) {
     document.body.classList.remove('blur'); // Remove blur effect from background
   }
   
-  function generateProviderTabs(itemIndex) {
+ // Updated services.js with database integration
+async function rateService(stars, itemIndex, providerIndex) {
+    try {
+        const productId = services[itemIndex][providerIndex].productId; // You'll need to add this to your services array
+        
+        const response = await fetch('handle_rating.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                action: 'add_feedback',
+                product_id: productId,
+                comment: stars.toString() // Store rating as a comment
+            })
+        });
+
+        const data = await response.json();
+        
+        if (data.success) {
+            // Update visual feedback
+            let starElements = document.querySelectorAll(`#rating-item-${itemIndex}-${providerIndex} .star`);
+            starElements.forEach((star, i) => {
+                star.classList.toggle('selected', i < stars);
+            });
+            
+            // Update the service's rating in the local array
+            services[itemIndex][providerIndex].rating = stars;
+            
+            // Reload all feedback for this product
+            await loadProductFeedback(productId, itemIndex, providerIndex);
+        } else {
+            throw new Error(data.error || 'Failed to submit rating');
+        }
+    } catch (error) {
+        alert('Error submitting rating: ' + error.message);
+    }
+}
+
+async function submitComment(itemIndex, providerIndex) {
+    const commentInput = document.getElementById(`comment-${itemIndex}-${providerIndex}`);
+    const commentText = commentInput.value.trim();
+    
+    if (!commentText) {
+        alert("Comment cannot be empty.");
+        return;
+    }
+    
+    try {
+        const productId = services[itemIndex][providerIndex].productId;
+        
+        const response = await fetch('handle_rating.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                action: 'add_feedback',
+                product_id: productId,
+                comment: commentText
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            // Clear input
+            commentInput.value = '';
+            
+            // Reload all feedback
+            await loadProductFeedback(productId, itemIndex, providerIndex);
+        } else {
+            throw new Error(data.error || 'Failed to submit comment');
+        }
+    } catch (error) {
+        alert('Error submitting comment: ' + error.message);
+    }
+}
+
+async function loadProductFeedback(productId, itemIndex, providerIndex) {
+    try {
+        const response = await fetch('../../pages/handle_rating.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                action: 'get_feedback',
+                product_id: productId
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            // Update comments list
+            const commentsList = document.getElementById(`comments-list-${itemIndex}-${providerIndex}`);
+            commentsList.innerHTML = data.comments.map(comment => `
+                <div class="comment">
+                    <div class="user-info">
+                        <img src="${comment.Photo || '../assets/Images/photos/account.png'}" alt="${comment.Name}" class="user-photo">
+                        <span class="user-name">${comment.Name}</span>
+                    </div>
+                    <p class="comment-text">${comment.comment}</p>
+                </div>
+            `).join('');
+            
+            // Update rating display if available
+            if (data.rating_stats) {
+                const ratingDisplay = document.getElementById(`rating-display-${itemIndex}-${providerIndex}`);
+                if (ratingDisplay) {
+                    ratingDisplay.textContent = `Average Rating: ${data.rating_stats.average_rating} (${data.rating_stats.total_ratings} ratings)`;
+                }
+            }
+        }
+    } catch (error) {
+        console.error('Error loading feedback:', error);
+    }
+}
+
+// Modify your generateProviderTabs function to include the productId
+function generateProviderTabs(itemIndex) {
     let providerTabList = document.getElementById('provider-tab-list');
     let providerTabContent = document.getElementById('provider-tab-content');
-    providerTabList.innerHTML = ''; // Clear existing tabs
-    providerTabContent.innerHTML = ''; // Clear existing content
-  
+    providerTabList.innerHTML = '';
+    providerTabContent.innerHTML = '';
+
     services[itemIndex].forEach((service, providerIndex) => {
-        providerTabList.innerHTML += `<li><button onclick="showProvider(${itemIndex}, ${providerIndex})">${service.name}</button></li>`;
-  
+        providerTabList.innerHTML += `
+            <li><button onclick="showProvider(${itemIndex}, ${providerIndex})">${service.name}</button></li>`;
+
         providerTabContent.innerHTML += `
-        <div class="provider-item" id="provider-item-${providerIndex}" style="display: none;">
-            <div class="provider-content">
-                <div class="provider-info">
-                    <h2>${service.name}</h2>
-                    <p>Price: ${service.price}</p>
-                    <div class="rating-section">
-                        <h3>Rate the Service</h3>
-                        <div class="stars" id="rating-item-${itemIndex}-${providerIndex}">
-                            ${[1, 2, 3, 4, 5].map(star => `<span class="star" data-index="${providerIndex}" onclick="rateService(${star}, ${itemIndex}, ${providerIndex})">★</span>`).join('')}
+            <div class="provider-item" id="provider-item-${providerIndex}" style="display: none;">
+                <div class="provider-content">
+                    <div class="provider-info">
+                        <h2>${service.name}</h2>
+                        <p>Price: ${service.price}</p>
+                        <div class="rating-section">
+                            <h3>Rate the Service</h3>
+                            <div class="stars" id="rating-item-${itemIndex}-${providerIndex}">
+                                ${[1,2,3,4,5].map(star => 
+                                    `<span class="star" onclick="rateService(${star}, ${itemIndex}, ${providerIndex})">★</span>`
+                                ).join('')}
+                            </div>
+                            <div id="rating-display-${itemIndex}-${providerIndex}"></div>
+                        </div>
+                        <div class="comment-section">
+                            <h3>Comments</h3>
+                            <textarea id="comment-${itemIndex}-${providerIndex}" placeholder="Leave a comment..."></textarea>
+                            <button onclick="submitComment(${itemIndex}, ${providerIndex})">Submit Comment</button>
+                            <div class="comments-list" id="comments-list-${itemIndex}-${providerIndex}"></div>
                         </div>
                     </div>
-                    <div class="comment-section">
-                        <h3>Comments</h3>
-                        <textarea id="comment-${itemIndex}-${providerIndex}" placeholder="Leave a comment..."></textarea>
-                        <button onclick="submitComment(${itemIndex}, ${providerIndex})">Submit Comment</button>
-                        <div class="comments-list" id="comments-list-${itemIndex}-${providerIndex}"></div>
+                    <div class="provider-image">
+                        <img src="${service.image}" alt="${service.name} service image" />
                     </div>
                 </div>
-                <div class="provider-image">
-                    <img src="${service.image}" alt="${service.name} service image" />
-                </div>
-            </div>
-        </div>`;
+            </div>`;
+            
+        // Load existing feedback when tab is generated
+        if (service.productId) {
+            loadProductFeedback(service.productId, itemIndex, providerIndex);
+        }
     });
-  }
+}
   
   function showProvider(itemIndex, providerIndex) {
     let providerItems = document.querySelectorAll('.provider-item');
@@ -83,48 +213,7 @@ function openPopup(itemIndex) {
     });
   }
   
-  function rateService(stars, itemIndex, providerIndex) {
-    services[itemIndex][providerIndex].rating = stars; // Update the rating for the service
-    let starElements = document.querySelectorAll(`#rating-item-${itemIndex}-${providerIndex} .star`);
-  
-    starElements.forEach((star, i) => {
-        star.classList.toggle('selected', i < stars);
-    });
-  
-    console.log(`Rated ${stars} stars for service provider ${services[itemIndex][providerIndex].name}`);
-  }
-  
-  function submitComment(itemIndex, providerIndex) {
-      const commentInput = document.getElementById(`comment-${itemIndex}-${providerIndex}`);
-      const commentText = commentInput.value.trim(); // Trim whitespace
-    
-      if (commentText) {
-          const commentsList = document.getElementById(`comments-list-${itemIndex}-${providerIndex}`);
-    
-          // Placeholder user data (replace with dynamic data if available)
-          const user = {
-              name: "John Doe", // Replace with actual user name
-              photo: "../assets/Images/user-avatar.jpg" // Replace with actual user photo URL
-          };
-    
-          // Create the comment HTML with user photo and name
-          const commentHTML = `
-          <div class="comment">
-              <div class="user-info">
-                  <img src="${user.photo}" alt="${user.name}" class="user-photo">
-                  <span class="user-name">${user.name}</span>
-              </div>
-              <p class="comment-text">${commentText}</p>
-          </div>`;
-    
-          // Append the new comment to the comments list
-          commentsList.innerHTML += commentHTML;
-          commentInput.value = ''; // Clear the input field
-          console.log(`Comment submitted for ${services[itemIndex][providerIndex].name}: ${commentText}`);
-      } else {
-          alert("Comment cannot be empty."); // Alert user for empty comment
-      }
-  }
+
   
   function showPopup() {
     document.getElementById('popup').style.display = 'flex';

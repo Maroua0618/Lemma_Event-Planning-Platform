@@ -309,7 +309,7 @@ body.blur {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(92, 69, 49, 0.8); /* Semi-transparent background */
+  background: rgba(232, 223, 214, 0.5); /* Semi-transparent background */
   backdrop-filter: blur(10px); /* Apply blur effect */
   z-index: 1000; /* Ensure it is behind the popup but above other content */
   display: none; /* Hidden by default */
@@ -368,10 +368,17 @@ body.blur {
   gap: 12px;
   margin-bottom: 8px;
 }
+.comment img{
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #837062;
+}
 
 .user-photo {
-  width: 40px;
-  height: 40px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid #837062;
@@ -447,7 +454,11 @@ body.blur {
   
   scrollbar-color: #af9582 transparent;
 }
-
+.rating-display {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #666;
+}
 .provider-item {
   margin-top: 20px;
   padding: 15px;
