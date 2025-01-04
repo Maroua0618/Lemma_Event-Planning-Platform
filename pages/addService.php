@@ -3,11 +3,12 @@ session_start();
 
 // Redirect to login if the user is not logged in
 if (!isset($_SESSION['user_id'])) {
-    $_SESSION['redirect_url'] = $_SERVER['REQUEST_URI'];
-    header("Location: llog.php");
+    header("Location: ../authentication/llog.php");
     exit();
 }
-
+echo "<pre>Session in index.php: ";
+print_r($_SESSION);
+echo "</pre>";
 include '../Database/db.php'; // Include the database connection
 
 $success = false;
