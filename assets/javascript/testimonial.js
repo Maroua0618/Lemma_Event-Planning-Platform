@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   function createNewSlide(data) {
     const slide = document.createElement("div");
     slide.className = "slide";
-    const imageURL = data.image_path || "/assets/Images/photos/account.png";
+    const imageURL = data.image_path || "../assets/Images/photos/account.png";
     slide.innerHTML = `
       <div class="client_info">
         <img src="${imageURL}" alt="${data.user_name}" class="image" />
