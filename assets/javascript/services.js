@@ -35,19 +35,6 @@ function openPopup(itemIndex) {
 
 
 
-function validateDates() {
-    const startDate = new Date(document.getElementById('start-date').value);
-    const endDate = new Date(document.getElementById('end-date').value);
-    const dateErrorMessage = document.getElementById('date-error-message');
-
-    if (endDate < startDate) {
-        dateErrorMessage.style.display = 'block';
-    } else {
-        dateErrorMessage.style.display = 'none';
-        calculatePrice();
-    }
-}
-
 function calculatePrice() {
     const startDate = new Date(document.getElementById('start-date').value);
     const endDate = new Date(document.getElementById('end-date').value);
@@ -87,6 +74,49 @@ async function checkAvailability(startDate, endDate) {
 function initAutocomplete() {
     const input = document.getElementById('service-location');
     const autocomplete = new google.maps.places.Autocomplete(input);
+}
+
+function generateProviderTabs(itemIndex) {
+    let providerTabList = document.getElementById('provider-tab-list');
+    let providerTabContent = document.getElementById('provider-tab-content');
+    providerTabList.innerHTML = '';
+    providerTabContent.innerHTML = '';
+
+    services[itemIndex].forEach((service, providerIndex) => {
+        providerTabList.innerHTML += `
+            <li><button onclick="showProvider(${itemIndex}, ${providerIndex})">${service.name}</button></li>`;
+
+        providerTabContent.innerHTML += `
+            <div class="provider-item" id="provider-item-${providerIndex}" style="display: none;">
+                <div class="provider-content">
+                    <div class="provider-info">
+                        <h2>${service.name}</h2>
+                        <p class="price" data-base-price="${service.price}">Price: $${service.price}</p>
+                    </div>
+                    <div class="provider-image">
+                        <img src="${service.image}" alt="${service.name} service image" />
+                    </div>
+                </div>
+            </div>`;
+    });
+}
+
+function showProvider(itemIndex, providerIndex) {
+    let providerItems = document.querySelectorAll('.provider-item');
+    providerItems.forEach((item, i) => {
+        item.style.display = (i === providerIndex) ? 'block' : 'none';
+    });
+
+    const selectedService = services[itemIndex][providerIndex];
+    document.getElementById("popup-title").textContent = selectedService.name;
+
+    const tabButtons = document.querySelectorAll('.provider-tab-list button');
+    tabButtons.forEach((button, i) => {
+        button.classList.remove('active');
+        if (i === providerIndex) {
+            button.classList.add('active');
+        }
+    });
 }
  // Updated services.js with database integration
 async function rateService(stars, itemIndex, providerIndex) {
