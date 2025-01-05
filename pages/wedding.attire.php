@@ -28,7 +28,7 @@ include '../components/header.php';
 
            
         
-                <div class="card" onclick="openPopup(0)" data-title="caftan" 
+                <div class="card" onclick="openPopup(8)" data-title="caftan" 
                 
                 data-img="../assets/Images/AttireImages/Images1/img1.jpg">
         
@@ -46,7 +46,7 @@ include '../components/header.php';
              </div>
 
      
-             <div class="card" onclick="openPopup(1)" data-title="karako" 
+             <div class="card" onclick="openPopup(9)" data-title="karako" 
           
                 data-img="../assets/Images/AttireImages/Images1/img2.jpg">
      
@@ -87,7 +87,7 @@ include '../components/header.php';
              </div>
 
     
-             <div class="card" onclick="openPopup(3)" data-title="Melhfa"
+             <div class="card" onclick="openPopup(10)" data-title="Melhfa"
     
     
              data-img="../assets/Images/AttireImages/Images1/4.jpg">
@@ -108,7 +108,7 @@ include '../components/header.php';
 
    
 
-             <div class="card" onclick="openPopup(4)" data-title="Guendora" 
+             <div class="card" onclick="openPopup(11)" data-title="Guendora" 
               data-img="../assets/Images/AttireImages/Images1/img5.jpg">
              <img src="../assets/Images/AttireImages/Images1/img5.jpg" alt="Guendora" />
                 <div class="overlay">
@@ -121,7 +121,7 @@ include '../components/header.php';
 
      
 
-             <div class="card" onclick="openPopup(5)" data-title="Chedda" 
+             <div class="card" onclick="openPopup(12)" data-title="Chedda" 
              data-img="../assets/Images/AttireImages/Images1/img6.jpg">
              <img src="../assets/Images/AttireImages/Images1/img6.jpg" alt="Chedda" />
                  <div class="overlay">
@@ -134,7 +134,7 @@ include '../components/header.php';
 
 
 
-             <div class="card" onclick="openPopup(6)" data-title="Blousa" 
+             <div class="card" onclick="openPopup(13)" data-title="Blousa" 
               data-img="../assets/Images/AttireImages/Images1/img7.jpg">
               <img src="../assets/Images/AttireImages/Images1/img7.jpg" alt="Blousa" />
                  <div class="overlay">
@@ -146,7 +146,7 @@ include '../components/header.php';
              </div>
 
 
-             <div class="card" onclick="openPopup(7)" data-title="Robe soirée" 
+             <div class="card" onclick="openPopup(14)" data-title="Robe soirée" 
              data-img="../assets/Images/AttireImages/Images1/img8.jpg">
              <img src="../assets/Images/AttireImages/Images1/img8.jpg" alt="Robe soirée" />
                 <div class="overlay">
@@ -158,7 +158,7 @@ include '../components/header.php';
             </div>
 
 
-            <div class="card" onclick="openPopup(8)" data-title="Robe blanche" 
+            <div class="card" onclick="openPopup(15)" data-title="Robe blanche" 
             data-img="../assets/Images/AttireImages/Images1/img9.jpg">
             <img src="../assets/Images/AttireImages/Images1/img9.jpg" alt="robe blanche" />
                <div class="overlay">
@@ -196,18 +196,32 @@ include '../components/header.php';
                 Purchase
             </button>
             <script>
-                function generateProductId(serviceIndex, providerIndex) {
-                    return 14 + (serviceIndex * 5) + providerIndex;
-                }
+// Define the service ID (e.g., 17 for Birthday Attire)
+const serviceId = 5;
 
-                let services = Array.from({ length: 11 }, (_, serviceIndex) => [
-                    { name: `Service Provider ${serviceIndex + 1}A`, price: `$${50 + serviceIndex * 5}`, image: `../assets/Images/AttireImages/Images1/image${serviceIndex + 1}a.jpg`, rating: 0, productId: generateProductId(serviceIndex, 0) },
-                    { name: `Service Provider ${serviceIndex + 1}B`, price: `$${55 + serviceIndex * 5}`, image: `../assets/Images/AttireImages/Images1/image${serviceIndex + 1}b.jpg`, rating: 0, productId: generateProductId(serviceIndex, 1) },
-                    { name: `Service Provider ${serviceIndex + 1}C`, price: `$${60 + serviceIndex * 5}`, image: `../assets/Images/AttireImages/Images1/image${serviceIndex + 1}c.jpg`, rating: 0, productId: generateProductId(serviceIndex, 2) },
-                    { name: `Service Provider ${serviceIndex + 1}D`, price: `$${65 + serviceIndex * 5}`, image: `../assets/Images/AttireImages/Images1/image${serviceIndex + 1}d.jpg`, rating: 0, productId: generateProductId(serviceIndex, 3) },
-                    { name: `Service Provider ${serviceIndex + 1}E`, price: `$${70 + serviceIndex * 5}`, image: `../assets/Images/AttireImages/Images1/image${serviceIndex + 1}e.jpg`, rating: 0, productId: generateProductId(serviceIndex, 4) }
-                ]);
-            </script>
+// Fetch products for the specified service ID
+fetch(`../pages/fetch_products.php?service_id=${serviceId}`)
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        return response.json();
+    })
+    .then(data => {
+        // Populate the services array
+        window.services = data.map((product, index) => ({
+            name: product.Name,
+            price: `$${product.price}`,
+            image: product.photo,
+            rating: 0,
+            productId: product.product_id
+        }));
+        console.log("Services array:", window.services); // Debugging
+    })
+    .catch(error => {
+        console.error('Error fetching products:', error);
+    });
+</script>
         </div>
         
         
