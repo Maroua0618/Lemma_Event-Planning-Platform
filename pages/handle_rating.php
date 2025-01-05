@@ -26,82 +26,103 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     
     if (isset($data['action'])) {
         switch ($data['action']) {
-            case 'add_feedback':
-                try {
-                    // Validate input
-                    if (!isset($data['product_id']) || !isset($data['comment'])) {
-                        throw new Exception('Missing required fields');
-                    }
+            // In your handle_rating.php, within the 'add_feedback' case:
+case 'add_feedback':
+    try {
+        // Validate input
+        if (!isset($data['product_id'])) {
+            throw new Exception('Missing required fields');
+        }
 
-                    $stmt = $pdo->prepare("INSERT INTO rating (Product_id, User_Id, comment) VALUES (:product_id, :user_id, :comment)");
-                    
-                    $stmt->execute([
-                        ':product_id' => $data['product_id'],
-                        ':user_id' => $_SESSION['user_id'],
-                        ':comment' => $data['comment']
-                    ]);
-                    
-                    // Get user details for display
-                    $userStmt = $pdo->prepare("SELECT Name, Photo FROM user WHERE User_Id = ?");
-                    $userStmt->execute([$_SESSION['user_id']]);
-                    $user = $userStmt->fetch(PDO::FETCH_ASSOC);
-                    
-                    echo json_encode([
-                        'success' => true,
-                        'user' => [
-                            'name' => $user['Name'],
-                            'photo' => $user['Photo'] ?? '../assets/Images/photos/account.png'
-                        ]
-                    ]);
-                } catch(Exception $e) {
-                    echo json_encode(['error' => $e->getMessage()]);
-                }
-                break;
-                
-            case 'get_feedback':
-                try {
-                    if (!isset($data['product_id'])) {
-                        throw new Exception('Product ID is required');
-                    }
+        // Check if this is a star rating or a comment
+        $isRating = is_numeric($data['comment']) && $data['comment'] >= 1 && $data['comment'] <= 5;
+        
+        if ($isRating) {
+            // Check if user has already rated this product
+            $checkStmt = $pdo->prepare("SELECT Rating_id FROM rating 
+                WHERE Product_id = ? AND User_Id = ? AND rating_value IS NOT NULL");
+            $checkStmt->execute([$data['product_id'], $_SESSION['user_id']]);
+            
+            if ($checkStmt->rowCount() > 0) {
+                throw new Exception('You have already rated this product');
+            }
 
-                    // Get all feedback for the product
-                    $stmt = $pdo->prepare("
-                        SELECT r.*, u.Name, u.Photo 
-                        FROM rating r 
-                        LEFT JOIN user u ON r.User_Id = u.User_Id 
-                        WHERE r.Product_id = ? 
-                        ORDER BY r.Rating_id DESC
-                    ");
-                    
-                    $stmt->execute([$data['product_id']]);
-                    $feedback = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                    
-                    // Separate ratings from text comments
-                    $ratings = array_filter($feedback, function($item) {
-                        return is_numeric($item['comment']);
-                    });
-                    
-                    $comments = array_filter($feedback, function($item) {
-                        return !is_numeric($item['comment']);
-                    });
-                    
-                    // Calculate average rating
-                    $ratingValues = array_column($ratings, 'comment');
-                    $avgRating = !empty($ratingValues) ? 
-                        round(array_sum($ratingValues) / count($ratingValues), 1) : 0;
-                    
-                    echo json_encode([
-                        'success' => true,
-                        'comments' => array_values($comments),
-                        'rating_stats' => [
-                            'average_rating' => $avgRating,
-                            'total_ratings' => count($ratings)
-                        ]
-                    ]);
-                } catch(Exception $e) {
-                    echo json_encode(['error' => $e->getMessage()]);
-                }
-                break;
+            // Insert the rating
+            $stmt = $pdo->prepare("INSERT INTO rating (Product_id, User_Id, comment, rating_value) 
+                                 VALUES (:product_id, :user_id, NULL, :rating_value)");
+            
+            $stmt->execute([
+                ':product_id' => $data['product_id'],
+                ':user_id' => $_SESSION['user_id'],
+                ':rating_value' => $data['comment']
+            ]);
+        } else {
+            // This is a regular comment
+            $stmt = $pdo->prepare("INSERT INTO rating (Product_id, User_Id, comment) 
+                                 VALUES (:product_id, :user_id, :comment)");
+            
+            $stmt->execute([
+                ':product_id' => $data['product_id'],
+                ':user_id' => $_SESSION['user_id'],
+                ':comment' => $data['comment']
+            ]);
+        }
+        
+        // Rest of your existing code for getting user details remains the same
+        $userStmt = $pdo->prepare("SELECT Name, Photo FROM user WHERE User_Id = ?");
+        $userStmt->execute([$_SESSION['user_id']]);
+        $user = $userStmt->fetch(PDO::FETCH_ASSOC);
+        
+        echo json_encode([
+            'success' => true,
+            'user' => [
+                'name' => $user['Name'],
+                'photo' => $user['Photo'] ?? '../assets/Images/photos/account.png'
+            ]
+        ]);
+    } catch(Exception $e) {
+        echo json_encode(['error' => $e->getMessage()]);
+    }
+    break;
+    case 'get_feedback':
+        try {
+            if (!isset($data['product_id'])) {
+                throw new Exception('Product ID is required');
+            }
+    
+            // Get comments (where rating_value is NULL)
+            $stmt = $pdo->prepare("
+                SELECT r.*, u.Name, u.Photo 
+                FROM rating r 
+                LEFT JOIN user u ON r.User_Id = u.User_Id 
+                WHERE r.Product_id = ? AND r.rating_value IS NULL
+                ORDER BY r.Rating_id DESC
+            ");
+            
+            $stmt->execute([$data['product_id']]);
+            $comments = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            
+            // Get rating statistics
+            $ratingStmt = $pdo->prepare("
+                SELECT AVG(rating_value) as average_rating, COUNT(*) as total_ratings
+                FROM rating 
+                WHERE Product_id = ? AND rating_value IS NOT NULL
+            ");
+            $ratingStmt->execute([$data['product_id']]);
+            $ratingStats = $ratingStmt->fetch(PDO::FETCH_ASSOC);
+            
+            echo json_encode([
+                'success' => true,
+                'comments' => $comments,
+                'rating_stats' => [
+                    'average_rating' => round($ratingStats['average_rating'], 1),
+                    'total_ratings' => $ratingStats['total_ratings']
+                ]
+            ]);
+        } catch(Exception $e) {
+            echo json_encode(['error' => $e->getMessage()]);
+        }
+        break;
                 
             default:
                 echo json_encode(['error' => 'Invalid action']);
