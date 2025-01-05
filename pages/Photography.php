@@ -158,9 +158,9 @@ include '../components/header.php';
                 let services = Array.from({ length: 5 }, (_, serviceIndex) => [
                     { name: `Service Provider ${serviceIndex + 1}A`, price: `$${200 + serviceIndex * 20}`, image: `../assets/Images/PhotographyImages/image${serviceIndex + 1}a.jpg`, rating: 0, productId: generateProductId(serviceIndex, 0) },
                     { name: `Service Provider ${serviceIndex + 1}B`, price: `$${220 + serviceIndex * 20}`, image: `../assets/Images/PhotographyImages/image${serviceIndex + 1}b.jpg`, rating: 0, productId: generateProductId(serviceIndex, 1) },
-                    { name: `Service Provider ${serviceIndex + 1}C`, price: `$240 + serviceIndex * 20`, image: `../assets/Images/PhotographyImages/image${serviceIndex + 1}c.jpg`, rating: 0, productId: generateProductId(serviceIndex, 2) },
-                    { name: `Service Provider ${serviceIndex + 1}D`, price: `$260 + serviceIndex * 20`, image: `../assets/Images/PhotographyImages/image${serviceIndex + 1}d.jpg`, rating: 0, productId: generateProductId(serviceIndex, 3) },
-                    { name: `Service Provider ${serviceIndex + 1}E`, price: `$280 + serviceIndex * 20`, image: `../assets/Images/PhotographyImages/image${serviceIndex + 1}e.jpg`, rating: 0, productId: generateProductId(serviceIndex, 4) }
+                    { name: `Service Provider ${serviceIndex + 1}C`, price: `$${240 + serviceIndex * 20}`, image: `../assets/Images/PhotographyImages/image${serviceIndex + 1}c.jpg`, rating: 0, productId: generateProductId(serviceIndex, 2) },
+                    { name: `Service Provider ${serviceIndex + 1}D`, price: `$${260 + serviceIndex * 20}`, image: `../assets/Images/PhotographyImages/image${serviceIndex + 1}d.jpg`, rating: 0, productId: generateProductId(serviceIndex, 3) },
+                    { name: `Service Provider ${serviceIndex + 1}E`, price: `$${280 + serviceIndex * 20}`, image: `../assets/Images/PhotographyImages/image${serviceIndex + 1}e.jpg`, rating: 0, productId: generateProductId(serviceIndex, 4) }
                 ]);
             </script>
         </div>
