@@ -1,8 +1,9 @@
 // Function to open the modal and populate the form for editing services, theme, or events
-function editItem(section, id) {
+function editItem(section, id = null) {
   document.getElementById("editSection").value = section;
-  document.getElementById("editId").value = id;
+  document.getElementById("editId").value = id || "";
   document.getElementById("dynamicFields").innerHTML = "";
+  document.getElementById("editForm").action = id ? "edit.php" : "add.php";
 
   if (section === "event") {
     const fields = [

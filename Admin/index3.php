@@ -53,6 +53,11 @@ $search = isset($_GET['search']) ? $_GET['search'] : '';
             </header>
 
             <div class="content-section">
+                <?php if (in_array($currentSection, ['event', 'services', 'theme'])): ?>
+                    <button onclick="editItem('<?php echo $currentSection; ?>')" style="margin-bottom: 20px;">
+                        Add New <?php echo ucfirst($currentSection); ?>
+                    </button>
+                <?php endif; ?>
                 <?php
                 switch ($currentSection) {
                     case 'users':
@@ -138,7 +143,7 @@ $search = isset($_GET['search']) ? $_GET['search'] : '';
     <div id="editModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal()">&times;</span>
-            <h2>Edit Item</h2>
+
             <form id="editForm" method="POST" action="edit.php">
                 <div class="form-group">
                     <input type="hidden" id="editSection" name="section">
