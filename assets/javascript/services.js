@@ -34,7 +34,7 @@ async function rateService(stars, itemIndex, providerIndex) {
     try {
         const productId = services[itemIndex][providerIndex].productId; // You'll need to add this to your services array
         
-        const response = await fetch('handle_rating.php', {
+        const response = await fetch('../../pages/handle_rating.php', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -80,7 +80,7 @@ async function submitComment(itemIndex, providerIndex) {
     try {
         const productId = services[itemIndex][providerIndex].productId;
         
-        const response = await fetch('handle_rating.php', {
+        const response = await fetch('../../pages/handle_rating.php', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

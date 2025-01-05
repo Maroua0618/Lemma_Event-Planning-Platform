@@ -1,10 +1,14 @@
+document.addEventListener('DOMContentLoaded', async () => {
+    fetchChatHistory();
+});
+
 const chatBody = document.querySelector(".chat-body");
 const messageInput = document.querySelector(".message-input");
 const sendMessageButton = document.querySelector("#send-message");
 const fileInput = document.querySelector("#file-input");
 const chatForm = document.querySelector(".chat-form");
-const chatbotToggler=document.querySelector("#chatbot-toggler");
-const closeChatbot=document.querySelector("#close-chatbot");
+const chatbotToggler = document.querySelector("#chatbot-toggler");
+const closeChatbot = document.querySelector("#close-chatbot");
 
 const userData = {
     message: null,
@@ -14,14 +18,16 @@ const userData = {
         name: null
     }
 };
-const chatHistory=[]
-const initialInputHeight=messageInput.scrollHeight;
-messageInput.addEventListener("input",()=>{
-    messageInput.style.height=`${initialInputHeight}px`;
-    messageInput.style.height=`${messageInput.scrollHeight}px`;
-    document.querySelector(".chat-form").style.borderRadius=messageInput.scrollHeight>initialInputHeight?"15px":"32px";
+const chatHistory = [];
+const initialInputHeight = messageInput.scrollHeight;
+let isFetchingHistory = false;
 
-})
+messageInput.addEventListener("input", () => {
+    messageInput.style.height = `${initialInputHeight}px`;
+    messageInput.style.height = `${messageInput.scrollHeight}px`;
+    document.querySelector(".chat-form").style.borderRadius = messageInput.scrollHeight > initialInputHeight ? "15px" : "32px";
+});
+
 const API_KEY = `AIzaSyD_trEZ-AjrZlTj27D9Og5e7mjKhvuB6dE`;
 const API_URL = `https://generativelanguage.googleapis.com/v1/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
 
@@ -35,24 +41,14 @@ const createMessageElement = (content, ...classes) => {
 
 const generateBotResponse = async (incomingMessageDiv) => {
     const messageElement = incomingMessageDiv.querySelector(".message-text");
-    chatHistory.push( [{
-        role:"user",
-        parts: [{ text: userData.message || ""}, ...(userData.file.data?[{inline_data:userData.file}]:[])]
-    }]);
-    // Prepare request body
+    chatHistory.push({
+        role: "user",
+        parts: [{ text: userData.message || "" }, ...(userData.file.data ? [{ inline_data: userData.file }] : [])]
+    });
+
     let requestBody = {
         contents: chatHistory
     };
-
-    // Add file data if it exists
-    if (userData.file.data) {
-        requestBody.contents[0].parts.push({
-            inline_data: {
-                data: userData.file.data,
-                mime_type: userData.file.mime_type
-            }
-        });
-    }
 
     try {
         const response = await fetch(API_URL, {
@@ -64,16 +60,19 @@ const generateBotResponse = async (incomingMessageDiv) => {
         if (!response.ok) {
             throw new Error(`API Error: ${response.status}`);
         }
-        
 
         const data = await response.json();
-        const apiResponseText= data.candidates[0].content.parts[0].text
+        const apiResponseText = data.candidates[0].content.parts[0].text
             .replace(/\*\*( .*? )\*\*/g, "$1").trim();
-            messageElement.innerText=apiResponseText;
-            chatHistory.push({
-                role:"model",
-                parts: [{text: apiResponseText}]
-            })
+        messageElement.innerText = apiResponseText;
+        
+        // Store chat in database
+        await storeChatInDatabase(userData.message, apiResponseText);
+        
+        chatHistory.push({
+            role: "model",
+            parts: [{ text: apiResponseText }]
+        });
     } catch (error) {
         console.error("API Error:", error);
         messageElement.innerText = "Sorry, I couldn't process that request. Please try again.";
@@ -83,6 +82,34 @@ const generateBotResponse = async (incomingMessageDiv) => {
         chatBody.scrollTo({ top: chatBody.scrollHeight, behavior: "smooth" });
     }
 };
+
+// Function to store chat in database
+async function storeChatInDatabase(userMessage, botResponse) {
+    try {
+        const response = await fetch('../../api/chat_handler.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                message: userMessage,
+                response: botResponse,
+                session_id: sessionStorage.getItem('session_id') || ''
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error('Failed to store chat');
+        }
+
+        const data = await response.json();
+        if (!data.success) {
+            throw new Error(data.error || 'Failed to store chat');
+        }
+    } catch (error) {
+        console.error('Error storing chat:', error);
+    }
+}
 
 // Handle form submission
 const handleSubmit = async (e) => {
@@ -185,49 +212,70 @@ chatForm.addEventListener("submit", handleSubmit);
 
 document.querySelector("#file-upload").addEventListener("click", () => fileInput.click());
 chatbotToggler.addEventListener("click", () => document.body.classList.toggle("show-chatbot"));
-closeChatbot.addEventListener("click",()=> document.body.classList.remove("show-chatbot"));
-document.addEventListener('DOMContentLoaded', (event) => {
-    fetchChatHistory();
-});
+closeChatbot.addEventListener("click", () => document.body.classList.remove("show-chatbot"));
 
-function fetchChatHistory() {
-    fetch('../../api/chat_handler.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: '' })  // Send an empty message to just fetch history
-    })
-    .then(response => {
+// Function to fetch and display chat history
+async function fetchChatHistory() {
+    // Prevent multiple simultaneous requests
+    if (isFetchingHistory) return;
+
+    isFetchingHistory = true;
+
+    try {
+        const response = await fetch('../../api/chat_handler.php', {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            // Prevent caching
+            cache: 'no-store'
+        });
+
         if (!response.ok) {
-            throw new Error('Network response was not ok ' + response.statusText);
+            throw new Error(`HTTP error! status: ${response.status}`);
         }
-        return response.json();
-    })
-    .then(data => {
+
+        const data = await response.json();
+        
         if (data.success) {
             displayChatHistory(data.chat_history);
+
+            // Update chatHistory array with existing messages
+            chatHistory.length = 0; // Clear existing
+            data.chat_history.forEach(chat => {
+                if (chat.user_message) {
+                    chatHistory.push({
+                        role: "user",
+                        parts: [{ text: chat.user_message }]
+                    });
+                }
+                if (chat.bot_response) {
+                    chatHistory.push({
+                        role: "model",
+                        parts: [{ text: chat.bot_response }]
+                    });
+                }
+            });
         } else {
             console.error('Error fetching chat history:', data.error);
         }
-    })
-    .catch(error => console.error('Fetch error:', error));
+    } catch (error) {
+        console.error('Error fetching chat history:', error);
+    } finally {
+        isFetchingHistory = false;
+    }
 }
 
+// Function to display the chat history in the chat window
 function displayChatHistory(chatHistory) {
-    const chatBody = document.querySelector('.chat-body');
-    chatBody.innerHTML = ''; // Clear the chat body
+    chatBody.innerHTML = ''; // Clear existing messages
 
+    // Loop through chat history and append each message
     chatHistory.forEach(chat => {
-        const userMessageDiv = document.createElement('div');
-        userMessageDiv.className = 'message user-message';
-        userMessageDiv.innerText = chat.user_message;
-
-        const botResponseDiv = document.createElement('div');
-        botResponseDiv.className = 'message bot-response';
-        botResponseDiv.innerText = chat.bot_response;
-
-        chatBody.appendChild(userMessageDiv);
-        chatBody.appendChild(botResponseDiv);
+        const messageElement = createMessageElement(chat.parts[0].text, chat.role === 'user' ? 'user-message' : 'bot-message');
+        chatBody.appendChild(messageElement);
     });
 
-    chatBody.scrollTo({ top: chatBody.scrollHeight, behavior: 'smooth' });
+    // Scroll to the bottom of the chat body
+    chatBody.scrollTo({ top: chatBody.scrollHeight, behavior: "smooth" });
 }

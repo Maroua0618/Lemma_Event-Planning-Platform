@@ -53,7 +53,7 @@ include '../components/header.php';
                 <img src="../assets/Images/AttireImages/Images1/img2.jpg" alt="KARAKO" />
      
                   <div class="overlay">
-                  <h3>Buy Or Reserve a Caftan</h3>
+                  <h3>Buy Or Reserve a karako</h3>
                   
 
                   <a href="javascript:void(0);"class="button-explore-details" >Explore Details</a>
@@ -201,11 +201,11 @@ include '../components/header.php';
                 }
 
                 let services = Array.from({ length: 11 }, (_, serviceIndex) => [
-                    { name: `Service Provider ${serviceIndex + 1}A`, price: `$${50 + serviceIndex * 5}`, image: `../assets/Images/GourmetImages/Images1/image${serviceIndex + 1}a.jpg`, rating: 0, productId: generateProductId(serviceIndex, 0) },
-                    { name: `Service Provider ${serviceIndex + 1}B`, price: `$${55 + serviceIndex * 5}`, image: `../assets/Images/GourmetImages/Images1/image${serviceIndex + 1}b.jpg`, rating: 0, productId: generateProductId(serviceIndex, 1) },
-                    { name: `Service Provider ${serviceIndex + 1}C`, price: `$${60 + serviceIndex * 5}`, image: `../assets/Images/GourmetImages/Images1/image${serviceIndex + 1}c.jpg`, rating: 0, productId: generateProductId(serviceIndex, 2) },
-                    { name: `Service Provider ${serviceIndex + 1}D`, price: `$${65 + serviceIndex * 5}`, image: `../assets/Images/GourmetImages/Images1/image${serviceIndex + 1}d.jpg`, rating: 0, productId: generateProductId(serviceIndex, 3) },
-                    { name: `Service Provider ${serviceIndex + 1}E`, price: `$${70 + serviceIndex * 5}`, image: `../assets/Images/GourmetImages/Images1/image${serviceIndex + 1}e.jpg`, rating: 0, productId: generateProductId(serviceIndex, 4) }
+                    { name: `Service Provider ${serviceIndex + 1}A`, price: `$${50 + serviceIndex * 5}`, image: `../assets/Images/AttireImages/Images1/image${serviceIndex + 1}a.jpg`, rating: 0, productId: generateProductId(serviceIndex, 0) },
+                    { name: `Service Provider ${serviceIndex + 1}B`, price: `$${55 + serviceIndex * 5}`, image: `../assets/Images/AttireImages/Images1/image${serviceIndex + 1}b.jpg`, rating: 0, productId: generateProductId(serviceIndex, 1) },
+                    { name: `Service Provider ${serviceIndex + 1}C`, price: `$${60 + serviceIndex * 5}`, image: `../assets/Images/AttireImages/Images1/image${serviceIndex + 1}c.jpg`, rating: 0, productId: generateProductId(serviceIndex, 2) },
+                    { name: `Service Provider ${serviceIndex + 1}D`, price: `$${65 + serviceIndex * 5}`, image: `../assets/Images/AttireImages/Images1/image${serviceIndex + 1}d.jpg`, rating: 0, productId: generateProductId(serviceIndex, 3) },
+                    { name: `Service Provider ${serviceIndex + 1}E`, price: `$${70 + serviceIndex * 5}`, image: `../assets/Images/AttireImages/Images1/image${serviceIndex + 1}e.jpg`, rating: 0, productId: generateProductId(serviceIndex, 4) }
                 ]);
             </script>
         </div>
