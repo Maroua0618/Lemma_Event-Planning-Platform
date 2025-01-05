@@ -354,17 +354,7 @@ INSERT INTO `services` (`Service_Id`, `Name`, `Description`, `photo`, `Event_Id`
 (39, 'Venue Selection', 'Find the perfect location for your event.', '../assets/Images/EventsPhotos/venue.jpg', NULL),
 (40, 'Event Staffing', 'Professional staff to manage your event.', '../assets/Images/EventsPhotos/staffing.jpg', NULL);
 
--- Insert themes into theme table
-INSERT INTO `theme` (`Theme_Id`, `Title`, `picture`, `description`, `Service_Id`) VALUES
--- Wedding Themes (Service_Id = 1 for Wedding Decor)
-(1, 'Enchanting Outdoor Wedding Décor', '../assets/Images/DecorImages/Images1/img1.jpg', 'Beautiful outdoor wedding decorations', 1),
-(2, 'Romantic Garden Wedding Décor', '../assets/Images/DecorImages/Images1/img2.jpg', 'Garden-themed wedding settings', 1),
-(3, 'Serene Beach Wedding Décor', '../assets/Images/DecorImages/Images1/img3.jpg', 'Beachside wedding decorations', 1),
-(4, 'Elegant Home Wedding Décor', '../assets/Images/DecorImages/Images1/img4.jpg', 'Home wedding arrangements', 1),
-(5, 'Modern Indoor Wedding Décor', '../assets/Images/DecorImages/Images1/img5.jpg', 'Contemporary indoor settings', 1),
-(6, 'Luxurious Ballroom Wedding Décor', '../assets/Images/DecorImages/Images1/img6.jpg', 'Elegant ballroom decorations', 1),
-(7, 'Bohemian Wedding Décor', '../assets/Images/DecorImages/Images1/img7.jpg', 'Bohemian style decorations', 1),
-
+--insert the themes 
 -- Wedding Attire Themes 
 (8, 'Traditional Caftan', '../assets/Images/AttireImages/Images1/img1.jpg', 'Traditional wedding caftans', 5),
 (9, 'karako', '../assets/Images/AttireImages/Images1/img2.jpg', 'Traditional Kabyle wedding dresses', 5),
@@ -417,9 +407,8 @@ INSERT INTO `theme` (`Theme_Id`, `Title`, `picture`, `description`, `Service_Id`
 -- Event Staffing Themes 
 (40, 'No Photography Team', '../assets/Images/AttireImages/Images6/img1.jpg', 'Professional photography team services', 40),
 (41, 'Event Service Staff', '../assets/Images/AttireImages/Images6/img2.jpg', 'Professional event service staff', 40),
-(42, 'Security Team', '../assets/Images/AttireImages/Images6/img3.jpg', 'Professional security services', 40),
-(43, 'Decorators Team', '../assets/Images/AttireImages/Images6/img4.jpg', 'Expert decoration team', 40),
-(44, 'Full Services Team', '../assets/Images/AttireImages/Images6/img5.jpg', 'Complete event staffing solution', 40),
+(42, 'Baby Sitting Service', '../assets/Images/AttireImages/Images6/img3.jpg', 'Professional Baby Sitting Service', 40),
+(43, 'Cooking Team', '../assets/Images/AttireImages/Images6/img4.jpg', 'Expert cooking  team', 40),
 
 -- Venue Selection Themes 
 (45, 'Book A Greenhouse', '../assets/Images/VenueImages/img1.jpg', 'Beautiful greenhouse venues', 39),
@@ -460,6 +449,7 @@ INSERT INTO `theme` (`Theme_Id`, `Title`, `picture`, `description`, `Service_Id`
 (72, 'Order Charek El Aariane', '../assets/Images/GourmetImages/Images1/img9.jpg', 'Classic Charek El Aariane sweets', 37),
 (73, 'Order your dreamday cake', '../assets/Images/GourmetImages/Images1/img10.jpg', 'Custom dreamday cakes', 37),
 (74, 'Order sweety cupcakes', '../assets/Images/GourmetImages/Images1/img11.jpg', 'Delicious sweety cupcakes', 37);
+
 -- Insert products for "Venue Selection" into the product table with specific user
 INSERT INTO `product` (`product_id`, `User_Id`, `Name`, `photo`, `price`, `discription`, `theme_id`)
 VALUES
