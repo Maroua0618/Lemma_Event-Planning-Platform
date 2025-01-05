@@ -28,7 +28,66 @@ function openPopup(itemIndex) {
     overlay.style.display = 'none'; // Hide overlay
     document.body.classList.remove('blur'); // Remove blur effect from background
   }
-  
+  document.addEventListener('DOMContentLoaded', () => {
+    fetchChatHistory();
+    initAutocomplete();
+});
+
+
+
+function validateDates() {
+    const startDate = new Date(document.getElementById('start-date').value);
+    const endDate = new Date(document.getElementById('end-date').value);
+    const dateErrorMessage = document.getElementById('date-error-message');
+
+    if (endDate < startDate) {
+        dateErrorMessage.style.display = 'block';
+    } else {
+        dateErrorMessage.style.display = 'none';
+        calculatePrice();
+    }
+}
+
+function calculatePrice() {
+    const startDate = new Date(document.getElementById('start-date').value);
+    const endDate = new Date(document.getElementById('end-date').value);
+    if (isNaN(startDate) || isNaN(endDate)) return;
+
+    const days = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1;
+    const priceElements = document.querySelectorAll('.provider-item .price');
+    priceElements.forEach(priceEl => {
+        const basePrice = parseFloat(priceEl.dataset.basePrice);
+        priceEl.textContent = `$${basePrice * days}`;
+    });
+
+    checkAvailability(startDate, endDate);
+}
+
+async function checkAvailability(startDate, endDate) {
+    const response = await fetch('../../pages/check_availability.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            start_date: startDate.toISOString().split('T')[0],
+            end_date: endDate.toISOString().split('T')[0],
+        })
+    });
+
+    const data = await response.json();
+    const availabilityMessage = document.getElementById('availability-message');
+    if (data.available) {
+        availabilityMessage.style.display = 'none';
+    } else {
+        availabilityMessage.style.display = 'block';
+    }
+}
+
+function initAutocomplete() {
+    const input = document.getElementById('service-location');
+    const autocomplete = new google.maps.places.Autocomplete(input);
+}
  // Updated services.js with database integration
 async function rateService(stars, itemIndex, providerIndex) {
     try {

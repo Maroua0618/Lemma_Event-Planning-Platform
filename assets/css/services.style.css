@@ -412,9 +412,113 @@ body.blur {
 .comments-list::-webkit-scrollbar-thumb:hover {
   background: #6b5a4f;
 }
+.date-location {
+  margin-top: 20px;
+  overflow: hidden;
+  transition: max-height 0.5s ease-out;
+}
 
+.date-location label {
+  display: block;
+  margin-bottom: 10px;
+  font-family: "Quicksand", sans-serif;
+  font-size: 16px;
+  color: #69594e;
+}
+
+.date-location input[type="date"],
+.date-location input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: "Quicksand", sans-serif;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.date-location input[type="date"]:focus,
+.date-location input[type="text"]:focus {
+  border-color: #837062;
+  outline: none;
+  box-shadow: 0 0 5px rgba(131, 112, 98, 0.5);
+}
+
+#date-error-message,
+#availability-message {
+  font-family: "Quicksand", sans-serif;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.purchase-button {
+  padding: 10px 20px;
+  background-color: #837062; /* Match your theme */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s;
+  font-family: "Quicksand", sans-serif;
+}
+
+.purchase-button:hover {
+  background-color: #af9582; /* Darker shade on hover */
+}
+
+.pay-button {
+  padding: 10px 20px;
+  background-color: #837062; /* Match your theme */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s;
+  font-family: "Quicksand", sans-serif;
+}
+
+.pay-button:hover {
+  background-color: #af9582; /* Darker shade on hover */
+}
 /* Responsive Design Adjustments */
+.date-location {
+  margin-top: 20px;
+}
 
+.date-location label {
+  display: block;
+  margin-bottom: 10px;
+  font-family: "Quicksand", sans-serif;
+  font-size: 16px;
+  color: #69594e;
+}
+
+.date-location input[type="date"],
+.date-location input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: "Quicksand", sans-serif;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.date-location input[type="date"]:focus,
+.date-location input[type="text"]:focus {
+  border-color: #837062;
+  outline: none;
+  box-shadow: 0 0 5px rgba(131, 112, 98, 0.5);
+}
+
+#date-error-message,
+#availability-message {
+  font-family: "Quicksand", sans-serif;
+  font-size: 14px;
+  margin-top: 5px;
+}
 .popup-content {
   background-color: #e6ded8;
   padding: 20px;

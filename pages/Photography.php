@@ -6,6 +6,8 @@
     <title>Photography & Videography</title>
     <link rel="stylesheet" href="../assets/css/services.style.css" />
     <link rel="icon" href="../assets/Images/icon.png" type="image/png">
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=places"></script>
+
 </head>
 <body>
 <?php
@@ -135,6 +137,13 @@ include '../components/header.php';
             </p> 
 
           <span class="close" onclick="closePopup()">&times;</span>
+          <div class="date-location">
+                <label for="service-dates">Select Dates:</label>
+                <input type="date" id="start-date" onchange="calculatePrice()">
+                <input type="date" id="end-date" onchange="calculatePrice()">
+                <label for="service-location">Enter Location:</label>
+                <input id="service-location" type="text" placeholder="Enter location">
+            </div>
           <p id="popup-desc"></p>
           <ul class="provider-tab-list" id="provider-tab-list">
           </ul>
