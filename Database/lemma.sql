@@ -699,3 +699,5 @@ INSERT INTO `product` (`product_id`, `User_Id`, `Name`, `photo`, `price`, `discr
     (150, 30, 'Take The Loveliest Picture Of Your Baby - E', '../assets/Images/PhotographyImages/image5e.jpg', 280.00, 'Take The Loveliest Picture Of Your Baby E', 5);
 
 COMMIT;
+-- Update theme IDs for existing products
+
