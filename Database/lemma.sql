@@ -367,19 +367,22 @@ INSERT INTO `theme` (`Theme_Id`, `Title`, `picture`, `description`, `Service_Id`
 
 -- Wedding Attire Themes 
 (8, 'Traditional Caftan', '../assets/Images/AttireImages/Images1/img1.jpg', 'Traditional wedding caftans', 5),
-(9, 'Robe Kabyle', '../assets/Images/AttireImages/Images1/img2.jpg', 'Traditional Kabyle wedding dresses', 5),
-(10, 'Melhfa Collection', '../assets/Images/AttireImages/Images1/img3.jpg', 'Traditional Melhfa attire', 5),
-(11, 'Guendora Collection', '../assets/Images/AttireImages/Images1/img4.jpg', 'Traditional Guendora wear', 5),
-(12, 'Chedda Tlemcenia', '../assets/Images/AttireImages/Images1/img5.jpg', 'Traditional Tlemcenia dresses', 5),
-(13, 'Blousa Collection', '../assets/Images/AttireImages/Images1/img6.jpg', 'Traditional Blousa attire', 5),
-(14, 'Evening Gowns', '../assets/Images/AttireImages/Images1/img7.jpg', 'Modern evening wear', 5),
-(15, 'Wedding Dresses', '../assets/Images/AttireImages/Images1/img8.jpg', 'Contemporary wedding dresses', 5),
+(9, 'karako', '../assets/Images/AttireImages/Images1/img2.jpg', 'Traditional Kabyle wedding dresses', 5),
+(10, 'Melhfa Collection', '../assets/Images/AttireImages/Images1/img4.jpg', 'Traditional Melhfa attire', 5),
+(11, 'Guendora Collection', '../assets/Images/AttireImages/Images1/img5.jpg', 'Traditional Guendora wear', 5),
+(12, 'Chedda Tlemcenia', '../assets/Images/AttireImages/Images1/img6.jpg', 'Traditional Tlemcenia dresses', 5),
+(13, 'Blousa Collection', '../assets/Images/AttireImages/Images1/img7.jpg', 'Traditional Blousa attire', 5),
+(14, 'Evening Gowns', '../assets/Images/AttireImages/Images1/img8.jpg', 'Modern evening wear', 5),
+(15, 'Wedding Dresses', '../assets/Images/AttireImages/Images1/img9.jpg', 'Contemporary wedding dresses', 5),
+(76, 'Robe Kabyle', '../assets/Images/AttireImages/Images1/img3.jpg', 'traditional Robe Kabyle', 5),
+
 
 -- Birthday Themes 
 (16, 'Home Birthday Décor', '../assets/Images/DecorImages/Images3/img1.jpg', 'Home birthday decorations', 13),
 (17, 'Garden Birthday Décor', '../assets/Images/DecorImages/Images3/img2.jpg', 'Garden party settings', 13),
 (18, 'Dark Theme Birthday Décor', '../assets/Images/DecorImages/Images3/img4.jpg', 'Elegant dark themed décor', 13),
 (19, 'Pink Birthday Décor', '../assets/Images/DecorImages/Images3/img5.jpg', 'Pink themed celebrations', 13),
+(75, 'Refreshing and Serene Beach Birthday Decor', '../assets/Images/DecorImages/Images3/img3.jpg', 'Refreshing and Serene Beach Birthday Decor', 13),
 
 -- Birthday Attire Themes 
 (20, 'Soft White Outfit', '../assets/Images/AttireImages/Images3/img1.jpg', 'Elegant white birthday attire', 17),
