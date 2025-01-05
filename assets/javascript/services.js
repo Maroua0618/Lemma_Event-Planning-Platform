@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // Function to open a popup
 function openPopup(itemIndex) {
     generateProviderTabs(itemIndex);
@@ -118,12 +119,46 @@ function showProvider(itemIndex, providerIndex) {
         }
     });
 }
+=======
+function openPopup(themeId) {
+    console.log("Opening popup for themeId:", themeId); // Debug: Log the theme ID
+
+    // Fetch products for the specified theme ID
+    fetch(`fetch_products.php?theme_id=${themeId}`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            // Populate the services array with products
+            window.services = data.map((product, index) => ({
+                name: product.Name,
+                price: `$${product.price}`,
+                image: product.photo,
+                rating: 0,
+                productId: product.product_id
+            }));
+            console.log("Services array:", window.services); // Debugging
+
+            // Generate provider tabs and show the popup
+            generateProviderTabs();
+            showProvider(0); // Default to the first provider
+            showPopup();
+        })
+        .catch(error => {
+            console.error('Error fetching products:', error);
+        });
+}
+  
+>>>>>>> 77a05c97fd674ae326be645bf8d38753e9b9869a
  // Updated services.js with database integration
 async function rateService(stars, itemIndex, providerIndex) {
     try {
         const productId = services[itemIndex][providerIndex].productId; // You'll need to add this to your services array
         
-        const response = await fetch('../../pages/handle_rating.php', {
+        const response = await fetch('handle_rating.php', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -169,7 +204,7 @@ async function submitComment(itemIndex, providerIndex) {
     try {
         const productId = services[itemIndex][providerIndex].productId;
         
-        const response = await fetch('../../pages/handle_rating.php', {
+        const response = await fetch('handle_rating.php', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -239,15 +274,23 @@ async function loadProductFeedback(productId, itemIndex, providerIndex) {
 }
 
 // Modify your generateProviderTabs function to include the productId
-function generateProviderTabs(itemIndex) {
+function generateProviderTabs() {
+    console.log("Services array:", window.services); // Debug: Log the entire services array
+
+    if (!window.services || !Array.isArray(window.services)) {
+        console.error("Services array is not defined or is not an array.");
+        return;
+    }
+
     let providerTabList = document.getElementById('provider-tab-list');
     let providerTabContent = document.getElementById('provider-tab-content');
     providerTabList.innerHTML = '';
     providerTabContent.innerHTML = '';
 
-    services[itemIndex].forEach((service, providerIndex) => {
+    // Use window.services directly (it's already an array)
+    window.services.forEach((service, providerIndex) => {
         providerTabList.innerHTML += `
-            <li><button onclick="showProvider(${itemIndex}, ${providerIndex})">${service.name}</button></li>`;
+            <li><button onclick="showProvider(${providerIndex})">${service.name}</button></li>`;
 
         providerTabContent.innerHTML += `
             <div class="provider-item" id="provider-item-${providerIndex}" style="display: none;">
@@ -257,18 +300,18 @@ function generateProviderTabs(itemIndex) {
                         <p>Price: ${service.price}</p>
                         <div class="rating-section">
                             <h3>Rate the Service</h3>
-                            <div class="stars" id="rating-item-${itemIndex}-${providerIndex}">
+                            <div class="stars" id="rating-item-${providerIndex}">
                                 ${[1,2,3,4,5].map(star => 
-                                    `<span class="star" onclick="rateService(${star}, ${itemIndex}, ${providerIndex})">★</span>`
+                                    `<span class="star" onclick="rateService(${star}, ${providerIndex})">★</span>`
                                 ).join('')}
                             </div>
-                            <div id="rating-display-${itemIndex}-${providerIndex}"></div>
+                            <div id="rating-display-${providerIndex}"></div>
                         </div>
                         <div class="comment-section">
                             <h3>Comments</h3>
-                            <textarea id="comment-${itemIndex}-${providerIndex}" placeholder="Leave a comment..."></textarea>
-                            <button onclick="submitComment(${itemIndex}, ${providerIndex})">Submit Comment</button>
-                            <div class="comments-list" id="comments-list-${itemIndex}-${providerIndex}"></div>
+                            <textarea id="comment-${providerIndex}" placeholder="Leave a comment..."></textarea>
+                            <button onclick="submitComment(${providerIndex})">Submit Comment</button>
+                            <div class="comments-list" id="comments-list-${providerIndex}"></div>
                         </div>
                     </div>
                     <div class="provider-image">
@@ -276,23 +319,33 @@ function generateProviderTabs(itemIndex) {
                     </div>
                 </div>
             </div>`;
-            
-        // Load existing feedback when tab is generated
-        if (service.productId) {
-            loadProductFeedback(service.productId, itemIndex, providerIndex);
-        }
     });
 }
   
-  function showProvider(itemIndex, providerIndex) {
+function showProvider(providerIndex) {
+    console.log("Showing provider:", providerIndex); // Debug: Log the provider index
+
+    if (!window.services || !Array.isArray(window.services)) {
+        console.error("Services array is not defined or is not an array.");
+        return;
+    }
+
+    const selectedService = window.services[providerIndex]; // Access the provider directly
+    if (!selectedService) {
+        console.error("No service found at index:", providerIndex);
+        return;
+    }
+
+    // Update the popup title
+    document.getElementById("popup-title").textContent = selectedService.name;
+
+    // Show the provider content
     let providerItems = document.querySelectorAll('.provider-item');
     providerItems.forEach((item, i) => {
         item.style.display = (i === providerIndex) ? 'block' : 'none';
     });
-  
-    const selectedService = services[itemIndex][providerIndex];
-    document.getElementById("popup-title").textContent = selectedService.name;
-  
+
+    // Highlight the active tab
     const tabButtons = document.querySelectorAll('.provider-tab-list button');
     tabButtons.forEach((button, i) => {
         button.classList.remove('active');
@@ -300,8 +353,7 @@ function generateProviderTabs(itemIndex) {
             button.classList.add('active');
         }
     });
-  }
-  
+}
 
   
   function showPopup() {
