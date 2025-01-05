@@ -54,18 +54,7 @@ CREATE TABLE IF NOT EXISTS `feedback` (
 
 -- --------------------------------------------------------
 -- Table structure for table `chat_history`
--- --------------------------------------------------------
-CREATE TABLE IF NOT EXISTS `chat_history` (
-    `message_id` INT AUTO_INCREMENT PRIMARY KEY,
-    `user_id` INT NOT NULL,
-    `user_message` TEXT NOT NULL,
-    `bot_response` TEXT NOT NULL,
-    `timestamp` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    `session_id` VARCHAR(50),
-    `context` TEXT,
-    FOREIGN KEY (`user_id`) REFERENCES `user`(`User_Id`) ON DELETE CASCADE,
-    INDEX `idx_user_session` (`user_id`, `session_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 
 -- --------------------------------------------------------
 -- Table structure for table `product`
@@ -82,7 +71,18 @@ CREATE TABLE IF NOT EXISTS `product` (
   KEY `foreign_key_theme_product` (`theme_id`),
   KEY `foreign_key_user_product` (`User_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
+CREATE TABLE IF NOT EXISTS `bookings` (
+    `booking_id` INT PRIMARY KEY AUTO_INCREMENT,
+    `product_id` INT NOT NULL,
+    `user_id` INT NOT NULL,
+    `start_date` DATE NOT NULL,
+    `end_date` DATE NOT NULL,
+    `location` TEXT NOT NULL,
+    `total_price` DECIMAL(10,2) NOT NULL,
+    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (product_id) REFERENCES product(id),
+    FOREIGN KEY (user_id) REFERENCES user(id)
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 -- --------------------------------------------------------
 -- Table structure for table `rating`
 -- --------------------------------------------------------
@@ -122,8 +122,10 @@ CREATE TABLE IF NOT EXISTS `theme` (
   `description` VARCHAR(255) NOT NULL,
   `Service_Id` INT NOT NULL,
   PRIMARY KEY (`Theme_Id`),
-  KEY `rel_theme_service` (`Service_Id`)
+  KEY `rel_theme_service` (`Service_Id`)``
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
 
 -- --------------------------------------------------------
 -- Constraints for dumped tables
@@ -290,7 +292,6 @@ INSERT INTO `services` (`Service_Id`, `Name`, `Description`, `photo`, `Event_Id`
 (11, 'Stylish Attire & Accessories', 'Look and feel your best on your special day.', '../assets/Images/EventsPhotos/graduation_outfit.jpg', 1),
 (12, 'Premier Venue Selection', 'Find the ideal location for your unforgettable event.', '../assets/Images/EventsPhotos/graduation_venue.jpeg', 1);
 
-<<<<<<< HEAD
 -- --------------------------------------------------------
 -- Table structure for table `user`
 -- --------------------------------------------------------
@@ -309,25 +310,6 @@ CREATE TABLE IF NOT EXISTS `chat_history` (
     `timestamp` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (`user_id`) REFERENCES `user`(`User_Id`) ON DELETE CASCADE,
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-=======
--- Birthday Services (Event_Id = 3)
-INSERT INTO `services` (`Service_Id`, `Name`, `Description`, `photo`, `Event_Id`) VALUES
-(13, 'Enchanting Décor Creations', 'Transforming spaces into breathtaking settings.', '../assets/Images/EventsPhotos/birthday_deco.jpg', 3),
-(14, 'Cinematic Photography & Videography', 'Capturing the essence of your special moments.', '../assets/Images/EventsPhotos/birthday_photgraph.webp', 3),
-(15, 'Professional Event Staffing Solutions', 'Your trusted team for seamless service.', '../assets/Images/EventsPhotos/how-to-staff-events-professional-event-staffing-planning.jpeg', 3),
-(16, 'Gourmet Culinary Experiences', 'Delicious flavors crafted to delight your palate.', '../assets/Images/EventsPhotos/birthday_food.jpeg', 3),
-(17, 'Stylish Attire & Accessories', 'Look and feel your best on your special day.', '../assets/Images/EventsPhotos/birthday_dress.avif', 3),
-(18, 'Premier Venue Selection', 'Find the ideal location for your unforgettable event.', '../assets/Images/EventsPhotos/birthday_venue.jpg', 3);
-
--- Corporate Prestige Events (Event_Id = 4)
-INSERT INTO `services` (`Service_Id`, `Name`, `Description`, `photo`, `Event_Id`) VALUES
-(19, 'Enchanting Décor Creations', 'Transforming spaces into breathtaking settings.', '../assets/Images/EventsPhotos/Prestige_decor.jpg', 4),
-(20, 'Cinematic Photography & Videography', 'Capturing the essence of your special moments.', '../assets/Images/EventsPhotos/prestige_photographer.webp', 4),
-(21, 'Professional Event Staffing Solutions', 'Your trusted team for seamless service.', '../assets/Images/EventsPhotos/how-to-staff-events-professional-event-staffing-planning.jpeg', 4),
-(22, 'Gourmet Culinary Experiences', 'Delicious flavors crafted to delight your palate.', '../assets/Images/EventsPhotos/prestige_food.jpg', 4),
-(23, 'Stylish Attire & Accessories', 'Look and feel your best on your special day.', '../assets/Images/EventsPhotos/prestige_outfit.webp', 4),
-(24, 'Premier Venue Selection', 'Find the ideal location for your unforgettable event.', '../assets/Images/EventsPhotos/prestige_venue.jpg', 4);
->>>>>>> 2653d644c5cb673cd0fdbc975c75bf0fdd26ded3
 
 -- Signature Events (Event_Id = 5)
 INSERT INTO `services` (`Service_Id`, `Name`, `Description`, `photo`, `Event_Id`) VALUES
@@ -701,3 +683,68 @@ INSERT INTO `product` (`product_id`, `User_Id`, `Name`, `photo`, `price`, `discr
 COMMIT;
 -- Update theme IDs for existing products
 
+UPDATE `product` SET `theme_id` = 64 WHERE `product_id` = 151;
+UPDATE `product` SET `theme_id` = 64 WHERE `product_id` = 152;
+UPDATE `product` SET `theme_id` = 64 WHERE `product_id` = 153;
+UPDATE `product` SET `theme_id` = 64 WHERE `product_id` = 154;
+UPDATE `product` SET `theme_id` = 64 WHERE `product_id` = 155;
+
+UPDATE `product` SET `theme_id` = 65 WHERE `product_id` = 156;
+UPDATE `product` SET `theme_id` = 65 WHERE `product_id` = 157;
+UPDATE `product` SET `theme_id` = 65 WHERE `product_id` = 158;
+UPDATE `product` SET `theme_id` = 65 WHERE `product_id` = 159;
+UPDATE `product` SET `theme_id` = 65 WHERE `product_id` = 160;
+
+UPDATE `product` SET `theme_id` = 66 WHERE `product_id` = 161;
+UPDATE `product` SET `theme_id` = 66 WHERE `product_id` = 162;
+UPDATE `product` SET `theme_id` = 66 WHERE `product_id` = 163;
+UPDATE `product` SET `theme_id` = 66 WHERE `product_id` = 164;
+UPDATE `product` SET `theme_id` = 66 WHERE `product_id` = 165;
+
+UPDATE `product` SET `theme_id` =67 WHERE `product_id` = 166;
+UPDATE `product` SET `theme_id` =67 WHERE `product_id` = 167;
+UPDATE `product` SET `theme_id` =67 WHERE `product_id` = 168;
+UPDATE `product` SET `theme_id` =67 WHERE `product_id` = 169;
+UPDATE `product` SET `theme_id` =67 WHERE `product_id` = 170;
+
+UPDATE `product` SET `theme_id` =68 WHERE `product_id` = 171;
+UPDATE `product` SET `theme_id` =68 WHERE `product_id` = 172;
+UPDATE `product` SET `theme_id` =68 WHERE `product_id` = 173;
+UPDATE `product` SET `theme_id` =68 WHERE `product_id` = 174;
+UPDATE `product` SET `theme_id` =68 WHERE `product_id` = 175;
+
+UPDATE `product` SET `theme_id` =69 WHERE `product_id` = 176;
+UPDATE `product` SET `theme_id` =69 WHERE `product_id` = 177;
+UPDATE `product` SET `theme_id` =69 WHERE `product_id` = 178;
+UPDATE `product` SET `theme_id` =69 WHERE `product_id` = 179;
+UPDATE `product` SET `theme_id` =69 WHERE `product_id` = 180;
+
+UPDATE `product` SET `theme_id` =70 WHERE `product_id` = 181;
+UPDATE `product` SET `theme_id` =70 WHERE `product_id` = 182;
+UPDATE `product` SET `theme_id` =70 WHERE `product_id` = 183;
+UPDATE `product` SET `theme_id` =70 WHERE `product_id` = 184;
+UPDATE `product` SET `theme_id` =70 WHERE `product_id` = 185;
+
+UPDATE `product` SET `theme_id` =71 WHERE `product_id` = 186;
+UPDATE `product` SET `theme_id` =71 WHERE `product_id` = 187;
+UPDATE `product` SET `theme_id` =71 WHERE `product_id` = 188;
+UPDATE `product` SET `theme_id` =71 WHERE `product_id` = 189;
+UPDATE `product` SET `theme_id` =71 WHERE `product_id` = 190;
+
+UPDATE `product` SET `theme_id` =72 WHERE `product_id` = 191;
+UPDATE `product` SET `theme_id` =72 WHERE `product_id` = 192;
+UPDATE `product` SET `theme_id` =72 WHERE `product_id` = 193;
+UPDATE `product` SET `theme_id` =72 WHERE `product_id` = 194;
+UPDATE `product` SET `theme_id` =72 WHERE `product_id` = 195;
+
+UPDATE `product` SET `theme_id` =73 WHERE `product_id` = 196;
+UPDATE `product` SET `theme_id` =73 WHERE `product_id` = 197;
+UPDATE `product` SET `theme_id` =73 WHERE `product_id` = 198;
+UPDATE `product` SET `theme_id` =73 WHERE `product_id` = 199;
+UPDATE `product` SET `theme_id` =73 WHERE `product_id` = 200;
+
+UPDATE `product` SET `theme_id` =74 WHERE `product_id` = 201;
+UPDATE `product` SET `theme_id` =74 WHERE `product_id` = 202;
+UPDATE `product` SET `theme_id` =74 WHERE `product_id` = 203;
+UPDATE `product` SET `theme_id` =74 WHERE `product_id` = 204;
+UPDATE `product` SET `theme_id` =74 WHERE `product_id` = 205;
