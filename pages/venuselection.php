@@ -29,7 +29,7 @@ include '../components/header.php';
 
            
         
-                <div class="card" onclick="openPopup(0)"  
+                <div class="card" onclick="openPopup(45)"  
         
         
                 data-img="../assets/Images/VenueImages/img1.jpg">
@@ -48,7 +48,7 @@ include '../components/header.php';
              </div>
 
      
-             <div class="card" onclick="openPopup(1)" 
+             <div class="card" onclick="openPopup(46)" 
      
      
                 data-img="../assets/Images/VenueImages/img2.jpg">
@@ -67,7 +67,7 @@ include '../components/header.php';
 
      
      
-             <div class="card" onclick="openPopup(2)" 
+             <div class="card" onclick="openPopup(47)" 
      
      
      
@@ -92,7 +92,7 @@ include '../components/header.php';
 
    
 
-             <div class="card" onclick="openPopup(3)" 
+             <div class="card" onclick="openPopup(48)" 
               data-img="../assets/Images/VenueImages/img4.jpg">
              <img src="../assets/Images/VenueImages/img4.jpg"  />
                 <div class="overlay">
@@ -104,7 +104,7 @@ include '../components/header.php';
              </div>
 
 
-             <div class="card" onclick="openPopup(4)" 
+             <div class="card" onclick="openPopup(49)" 
               data-img="../assets/Images/VenueImages/img5.jpg">
              <img src="../assets/Images/VenueImages/img5.jpg"  />
                 <div class="overlay">
@@ -146,18 +146,32 @@ include '../components/header.php';
                 Purchase
             </button>
             <script>
-                function generateProductId(serviceIndex, providerIndex) {
-                    return 301 + (serviceIndex * 5) + providerIndex;
-                }
+// Define the service ID (e.g., 17 for Birthday Attire)
+const serviceId = 39;
 
-                let services = Array.from({ length: 5 }, (_, serviceIndex) => [
-                    { name: `Service Provider ${serviceIndex + 1}A`, price: `$${200 + serviceIndex * 20}`, image: `../assets/Images/VenueImages/image${serviceIndex + 1}a.jpg`, rating: 0, productId: generateProductId(serviceIndex, 0) },
-                    { name: `Service Provider ${serviceIndex + 1}B`, price: `$${220 + serviceIndex * 20}`, image: `../assets/Images/VenueImages/image${serviceIndex + 1}b.jpg`, rating: 0, productId: generateProductId(serviceIndex, 1) },
-                    { name: `Service Provider ${serviceIndex + 1}C`, price: `$240 + serviceIndex * 20`, image: `../assets/Images/VenueImages/image${serviceIndex + 1}c.jpg`, rating: 0, productId: generateProductId(serviceIndex, 2) },
-                    { name: `Service Provider ${serviceIndex + 1}D`, price: `$260 + serviceIndex * 20`, image: `../assets/Images/VenueImages/image${serviceIndex + 1}d.jpg`, rating: 0, productId: generateProductId(serviceIndex, 3) },
-                    { name: `Service Provider ${serviceIndex + 1}E`, price: `$280 + serviceIndex * 20`, image: `../assets/Images/VenueImages/image${serviceIndex + 1}e.jpg`, rating: 0, productId: generateProductId(serviceIndex, 4) }
-                ]);
-            </script>
+// Fetch products for the specified service ID
+fetch(`../pages/fetch_products.php?service_id=${serviceId}`)
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        return response.json();
+    })
+    .then(data => {
+        // Populate the services array
+        window.services = data.map((product, index) => ({
+            name: product.Name,
+            price: `$${product.price}`,
+            image: product.photo,
+            rating: 0,
+            productId: product.product_id
+        }));
+        console.log("Services array:", window.services); // Debugging
+    })
+    .catch(error => {
+        console.error('Error fetching products:', error);
+    });
+</script>
         </div>
         
         

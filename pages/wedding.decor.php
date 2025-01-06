@@ -31,7 +31,7 @@
 
 
 
-                <div class="card" onclick="openPopup(0)" data-title="Enchanting Décor Creations"
+                <div class="card" onclick="openPopup(1)" data-title="Enchanting Décor Creations"
 
                     data-img="../assets/Images/DecorImages/Images1/img1.jpg">
 
@@ -49,7 +49,7 @@
                 </div>
 
 
-                <div class="card" onclick="openPopup(1)" data-title="Cinematic Photography & Videography"
+                <div class="card" onclick="openPopup(2)" data-title="Cinematic Photography & Videography"
 
                     data-img="../assets/Images/DecorImages/Images1/img2.jpg">
 
@@ -66,7 +66,7 @@
 
 
 
-                <div class="card" onclick="openPopup(2)"
+                <div class="card" onclick="openPopup(3)"
 
                     data-title="Serene Beach Wedding Décor"
 
@@ -88,7 +88,7 @@
                 </div>
 
 
-                <div class="card" onclick="openPopup(3)" data-title="Elegant Home Wedding Décor"
+                <div class="card" onclick="openPopup(4)" data-title="Elegant Home Wedding Décor"
 
 
                     data-img="../assets/Images/DecorImages/Images1/4.jpg">
@@ -108,7 +108,7 @@
 
 
 
-                <div class="card" onclick="openPopup(4)" data-title="Modern Indoor Wedding Décor" data-desc="Elevate your indoor wedding with contemporary décor that reflects your style. From chic centerpieces to elegant backdrops, our designs are tailored to create a sophisticated and memorable atmosphere, blending tradition with modern flair." data-img="../assets/Images/DecorImages/Images1/img8.jpg">
+                <div class="card" onclick="openPopup(5)" data-title="Modern Indoor Wedding Décor" data-desc="Elevate your indoor wedding with contemporary décor that reflects your style. From chic centerpieces to elegant backdrops, our designs are tailored to create a sophisticated and memorable atmosphere, blending tradition with modern flair." data-img="../assets/Images/DecorImages/Images1/img8.jpg">
                     <img src="../assets/Images/DecorImages/Images1/img5.jpg" alt="Clothes" />
                     <div class="overlay">
                         <h3>Modern Indoor Wedding Décor</h3>
@@ -119,7 +119,7 @@
 
 
 
-                <div class="card" onclick="openPopup(5)" data-title="Luxurious Ballroom Wedding Décor"
+                <div class="card" onclick="openPopup(6)" data-title="Luxurious Ballroom Wedding Décor"
                     data-img="../assets/Images/DecorImages/Images1/img6.jpg">
                     <img src="../assets/Images/DecorImages/Images1/img6.jpg" alt="Event Location" />
                     <div class="overlay">
@@ -131,7 +131,7 @@
 
 
 
-                <div class="card" onclick="openPopup(6)" data-title="Bohemian Wedding Décor"
+                <div class="card" onclick="openPopup(7)" data-title="Bohemian Wedding Décor"
                     data-img="../assets/Images/DecorImages/Images1/img7.jpg">
                     <img src="../assets/Images/DecorImages/Images1/img7.jpg" alt="Event Location" />
                     <div class="overlay">
@@ -169,28 +169,32 @@
                     Purchase
                 </button>
                 <script>
-                    let services = Array.from({
-                        length: 7
-                    }, (_, itemIndex) => [{
-                            name: `Service Provider ${itemIndex + 1}A`,
-                            price: `$${200 + itemIndex * 20}`,
-                            image: `../assets/Images/DecorImages/Images1/image${itemIndex + 1}a.jpg`,
-                            rating: 0
-                        },
-                        {
-                            name: `Service Provider ${itemIndex + 1}B`,
-                            price: `$${300 + itemIndex * 20}`,
-                            image: `../assets/Images/DecorImages/Images1/image${itemIndex + 1}b.jpg`,
-                            rating: 0
-                        },
-                        {
-                            name: `Service Provider ${itemIndex + 1}C`,
-                            price: `$${250 + itemIndex * 20}`,
-                            image: `../assets/Images/DecorImages/Images1/image${itemIndex + 1}c.jpg`,
-                            rating: 0
-                        }
-                    ]);
-                </script>
+// Define the service ID (e.g., 17 for Birthday Attire)
+const serviceId = 1;
+
+// Fetch products for the specified service ID
+fetch(`../pages/fetch_products.php?service_id=${serviceId}`)
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        return response.json();
+    })
+    .then(data => {
+        // Populate the services array
+        window.services = data.map((product, index) => ({
+            name: product.Name,
+            price: `$${product.price}`,
+            image: product.photo,
+            rating: 0,
+            productId: product.product_id
+        }));
+        console.log("Services array:", window.services); // Debugging
+    })
+    .catch(error => {
+        console.error('Error fetching products:', error);
+    });
+</script>
             </div>
 
 

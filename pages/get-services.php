@@ -1,6 +1,6 @@
 <?php
 header("Content-Type: application/json");
-include '../db1.php'; // Include your database connection
+include '../DataBase/db_connection.php'; // Include your database connection
 
 $eventType = $_GET['eventType'];
 
