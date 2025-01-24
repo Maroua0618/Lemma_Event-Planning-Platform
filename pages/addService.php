@@ -6,7 +6,7 @@ if (!isset($_SESSION['user_id'])) {
     header("Location: ../authentication/llog.php");
     exit();
 }
-include '../DataBase/db.php'; // Include the database connection
+include '../DataBase/db_connection.php'; // Include the database connection
 
 $success = false;
 $errors = [];
