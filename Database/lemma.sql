@@ -435,35 +435,35 @@ INSERT INTO `services` (`Service_Id`, `Name`, `Description`, `photo`, `Event_Id`
 -- Insert products for "Venue Selection" into the product table with specific user
 INSERT INTO `product` (`product_id`, `User_Id`, `Name`, `photo`, `price`, `discription`, `theme_id`)
 VALUES
-    (301, 31, 'Book A Greenhouse - A', '../assets/Images/VenueImages/image1a.jpg', 200.00, 'Book A Greenhouse A', 65),
-    (302, 32, 'Book A Greenhouse - B', '../assets/Images/VenueImages/image1b.jpg', 220.00, 'Book A Greenhouse B', 65),
-    (303, 33, 'Book A Greenhouse - C', '../assets/Images/VenueImages/image1c.jpg', 240.00, 'Book A Greenhouse C', 65),
-    (304, 34, 'Book A Greenhouse - D', '../assets/Images/VenueImages/image1d.jpg', 260.00, 'Book A Greenhouse D', 65),
-    (305, 35, 'Book A Greenhouse - E', '../assets/Images/VenueImages/image1e.jpg', 280.00, 'Book A Greenhouse E', 65),
+    (301, 31, 'Book A Greenhouse - A', '../assets/Images/VenueImages/image1a.jpg', 200.00, 'Book A Greenhouse A', 45),
+    (302, 32, 'Book A Greenhouse - B', '../assets/Images/VenueImages/image1b.jpg', 220.00, 'Book A Greenhouse B', 45),
+    (303, 33, 'Book A Greenhouse - C', '../assets/Images/VenueImages/image1c.jpg', 240.00, 'Book A Greenhouse C', 45),
+    (304, 34, 'Book A Greenhouse - D', '../assets/Images/VenueImages/image1d.jpg', 260.00, 'Book A Greenhouse D', 45),
+    (305, 35, 'Book A Greenhouse - E', '../assets/Images/VenueImages/image1e.jpg', 280.00, 'Book A Greenhouse E', 45),
 
-    (306, 36, 'Rent A Beach Area - A', '../assets/Images/VenueImages/image2a.jpg', 200.00, 'Rent A Beach Area A', 66),
-    (307, 37, 'Rent A Beach Area - B', '../assets/Images/VenueImages/image2b.jpg', 220.00, 'Rent A Beach Area B', 66),
-    (308, 38, 'Rent A Beach Area - C', '../assets/Images/VenueImages/image2c.jpg', 240.00, 'Rent A Beach Area C', 66),
-    (309, 39, 'Rent A Beach Area - D', '../assets/Images/VenueImages/image2d.jpg', 260.00, 'Rent A Beach Area D', 66),
-    (310, 40, 'Rent A Beach Area - E', '../assets/Images/VenueImages/image2e.jpg', 280.00, 'Rent A Beach Area E', 66),
+    (306, 36, 'Rent A Beach Area - A', '../assets/Images/VenueImages/image2a.jpg', 200.00, 'Rent A Beach Area A', 46),
+    (307, 37, 'Rent A Beach Area - B', '../assets/Images/VenueImages/image2b.jpg', 220.00, 'Rent A Beach Area B', 46),
+    (308, 38, 'Rent A Beach Area - C', '../assets/Images/VenueImages/image2c.jpg', 240.00, 'Rent A Beach Area C', 46),
+    (309, 39, 'Rent A Beach Area - D', '../assets/Images/VenueImages/image2d.jpg', 260.00, 'Rent A Beach Area D', 46),
+    (310, 40, 'Rent A Beach Area - E', '../assets/Images/VenueImages/image2e.jpg', 280.00, 'Rent A Beach Area E', 46),
 
-    (311, 41, 'Reserve A Garden Venue - A', '../assets/Images/VenueImages/image3a.jpg', 200.00, 'Reserve A Garden Venue A', 67),
-    (312, 42, 'Reserve A Garden Venue - B', '../assets/Images/VenueImages/image3b.jpg', 220.00, 'Reserve A Garden Venue B', 67),
-    (313, 43, 'Reserve A Garden Venue - C', '../assets/Images/VenueImages/image3c.jpg', 240.00, 'Reserve A Garden Venue C', 67),
-    (314, 44, 'Reserve A Garden Venue - D', '../assets/Images/VenueImages/image3d.jpg', 260.00, 'Reserve A Garden Venue D', 67),
-    (315, 45, 'Reserve A Garden Venue - E', '../assets/Images/VenueImages/image3e.jpg', 280.00, 'Reserve A Garden Venue E', 67),
+    (311, 41, 'Reserve A Garden Venue - A', '../assets/Images/VenueImages/image3a.jpg', 200.00, 'Reserve A Garden Venue A', 47),
+    (312, 42, 'Reserve A Garden Venue - B', '../assets/Images/VenueImages/image3b.jpg', 220.00, 'Reserve A Garden Venue B', 47),
+    (313, 43, 'Reserve A Garden Venue - C', '../assets/Images/VenueImages/image3c.jpg', 240.00, 'Reserve A Garden Venue C', 47),
+    (314, 44, 'Reserve A Garden Venue - D', '../assets/Images/VenueImages/image3d.jpg', 260.00, 'Reserve A Garden Venue D', 47),
+    (315, 45, 'Reserve A Garden Venue - E', '../assets/Images/VenueImages/image3e.jpg', 280.00, 'Reserve A Garden Venue E', 47),
 
-    (316, 46, 'Book a Ballroom - A', '../assets/Images/VenueImages/image4a.jpg', 200.00, 'Book a Ballroom A', 66),
-    (317, 47, 'Book a Ballroom - B', '../assets/Images/VenueImages/image4b.jpg', 220.00, 'Book a Ballroom B', 66),
-    (318, 48, 'Book a Ballroom - C', '../assets/Images/VenueImages/image4c.jpg', 240.00, 'Book a Ballroom C', 66),
-    (319, 49, 'Book a Ballroom - D', '../assets/Images/VenueImages/image4d.jpg', 260.00, 'Book a Ballroom D', 66),
-    (320, 50, 'Book a Ballroom - E', '../assets/Images/VenueImages/image4e.jpg', 280.00, 'Book a Ballroom E', 66),
+    (316, 46, 'Book a Ballroom - A', '../assets/Images/VenueImages/image4a.jpg', 200.00, 'Book a Ballroom A', 48),
+    (317, 47, 'Book a Ballroom - B', '../assets/Images/VenueImages/image4b.jpg', 220.00, 'Book a Ballroom B', 48),
+    (318, 48, 'Book a Ballroom - C', '../assets/Images/VenueImages/image4c.jpg', 240.00, 'Book a Ballroom C', 48),
+    (319, 49, 'Book a Ballroom - D', '../assets/Images/VenueImages/image4d.jpg', 260.00, 'Book a Ballroom D', 48),
+    (320, 50, 'Book a Ballroom - E', '../assets/Images/VenueImages/image4e.jpg', 280.00, 'Book a Ballroom E', 48),
 
-    (321, 51, 'Book A Restaurant Or A Cafe - A', '../assets/Images/VenueImages/image5a.jpg', 200.00, 'Book A Restaurant Or A Cafe A', 67),
-    (322, 52, 'Book A Restaurant Or A Cafe - B', '../assets/Images/VenueImages/image5b.jpg', 220.00, 'Book A Restaurant Or A Cafe B', 67),
-    (323, 53, 'Book A Restaurant Or A Cafe - C', '../assets/Images/VenueImages/image5c.jpg', 240.00, 'Book A Restaurant Or A Cafe C', 67),
-    (324, 54, 'Book A Restaurant Or A Cafe - D', '../assets/Images/VenueImages/image5d.jpg', 260.00, 'Book A Restaurant Or A Cafe D', 67),
-    (325, 55, 'Book A Restaurant Or A Cafe - E', '../assets/Images/VenueImages/image5e.jpg', 280.00, 'Book A Restaurant Or A Cafe E', 67);
+    (321, 51, 'Book A Restaurant Or A Cafe - A', '../assets/Images/VenueImages/image5a.jpg', 200.00, 'Book A Restaurant Or A Cafe A', 49),
+    (322, 52, 'Book A Restaurant Or A Cafe - B', '../assets/Images/VenueImages/image5b.jpg', 220.00, 'Book A Restaurant Or A Cafe B', 49),
+    (323, 53, 'Book A Restaurant Or A Cafe - C', '../assets/Images/VenueImages/image5c.jpg', 240.00, 'Book A Restaurant Or A Cafe C', 49),
+    (324, 54, 'Book A Restaurant Or A Cafe - D', '../assets/Images/VenueImages/image5d.jpg', 260.00, 'Book A Restaurant Or A Cafe D', 49),
+    (325, 55, 'Book A Restaurant Or A Cafe - E', '../assets/Images/VenueImages/image5e.jpg', 280.00, 'Book A Restaurant Or A Cafe E', 49);
 -- Insert products for "Gourmet Culinary Experiences" into the product table with specific user
 INSERT INTO `product` (`product_id`, `User_Id`, `Name`, `photo`, `price`, `discription`, `theme_id`)
 VALUES
@@ -503,11 +503,11 @@ VALUES
     (179, 59, 'Order Thouma - D', '../assets/Images/GourmetImages/image6d.jpg', 65.00, 'Order Thouma D', 69),
     (180, 60, 'Order Thouma - E', '../assets/Images/GourmetImages/image6e.jpg', 70.00, 'Order Thouma E', 69),
 
-    (181, 61, 'Order Mkhebez Dziriet - A', '../assets/Images/GourmetImages/image7a.jpg', 50.00, 'Order Mkhebez Dziriet A', 70),
-    (182, 62, 'Order Mkhebez Dziriet - B', '../assets/Images/GourmetImages/image7b.jpg', 55.00, 'Order Mkhebez Dziriet B', 70),
-    (183, 63, 'Order Mkhebez Dziriet - C', '../assets/Images/GourmetImages/image7c.jpg', 60.00, 'Order Mkhebez Dziriet C', 70),
-    (184, 64, 'Order Mkhebez Dziriet - D', '../assets/Images/GourmetImages/image7d.jpg', 65.00, 'Order Mkhebez Dziriet D', 70),
-    (185, 65, 'Order Mkhebez Dziriet - E', '../assets/Images/GourmetImages/image7e.jpg', 70.00, 'Order Mkhebez Dziriet E', 70),
+    (181, 61, 'Order  Dziriet - A', '../assets/Images/GourmetImages/image7a.jpg', 50.00, 'Order Mkhebez Dziriet A', 70),
+    (182, 62, 'Order  Dziriet - B', '../assets/Images/GourmetImages/image7b.jpg', 55.00, 'Order Mkhebez Dziriet B', 70),
+    (183, 63, 'Order  Dziriet - C', '../assets/Images/GourmetImages/image7c.jpg', 60.00, 'Order Mkhebez Dziriet C', 70),
+    (184, 64, 'Order  Dziriet - D', '../assets/Images/GourmetImages/image7d.jpg', 65.00, 'Order Mkhebez Dziriet D', 70),
+    (185, 65, 'Order  Dziriet - E', '../assets/Images/GourmetImages/image7e.jpg', 70.00, 'Order Mkhebez Dziriet E', 70),
 
     (186, 66, 'Order Mekrout - A', '../assets/Images/GourmetImages/image8a.jpg', 50.00, 'Order Mekrout A', 71),
     (187, 67, 'Order Mekrout - B', '../assets/Images/GourmetImages/image8b.jpg', 55.00, 'Order Mekrout B', 71),
@@ -535,29 +535,29 @@ VALUES
 -- Insert products for "Event Staffing Services" into the product table with specific user
 INSERT INTO `product` (`product_id`, `User_Id`, `Name`, `photo`, `price`, `discription`, `theme_id`)
 VALUES
-    (206, 31, 'No Photography Team - A', '../assets/Images/AttireImages/Images6/image1a.jpg', 200.00, 'No Photography Team A', 68),
-    (207, 32, 'No Photography Team - B', '../assets/Images/AttireImages/Images6/image1b.jpg', 220.00, 'No Photography Team B', 68),
-    (208, 33, 'No Photography Team - C', '../assets/Images/AttireImages/Images6/image1c.jpg', 240.00, 'No Photography Team C', 68),
-    (209, 34, 'No Photography Team - D', '../assets/Images/AttireImages/Images6/image1d.jpg', 260.00, 'No Photography Team D', 68),
-    (210, 35, 'No Photography Team - E', '../assets/Images/AttireImages/Images6/image1e.jpg', 280.00, 'No Photography Team E', 68),
+    (206, 31, 'No Photography Team - A', '../assets/Images/AttireImages/Images6/image1a.jpg', 200.00, 'No Photography Team A', 39),
+    (207, 32, 'No Photography Team - B', '../assets/Images/AttireImages/Images6/image1b.jpg', 220.00, 'No Photography Team B', 39),
+    (208, 33, 'No Photography Team - C', '../assets/Images/AttireImages/Images6/image1c.jpg', 240.00, 'No Photography Team C', 39),
+    (209, 34, 'No Photography Team - D', '../assets/Images/AttireImages/Images6/image1d.jpg', 260.00, 'No Photography Team D', 39),
+    (210, 35, 'No Photography Team - E', '../assets/Images/AttireImages/Images6/image1e.jpg', 280.00, 'No Photography Team E', 39),
 
-    (211, 36, 'Event Service Staff - A', '../assets/Images/AttireImages/Images6/image2a.jpg', 200.00, 'Event Service Staff A', 69),
-    (212, 37, 'Event Service Staff - B', '../assets/Images/AttireImages/Images6/image2b.jpg', 220.00, 'Event Service Staff B', 69),
-    (213, 38, 'Event Service Staff - C', '../assets/Images/AttireImages/Images6/image2c.jpg', 240.00, 'Event Service Staff C', 69),
-    (214, 39, 'Event Service Staff - D', '../assets/Images/AttireImages/Images6/image2d.jpg', 260.00, 'Event Service Staff D', 69),
-    (215, 40, 'Event Service Staff - E', '../assets/Images/AttireImages/Images6/image2e.jpg', 280.00, 'Event Service Staff E', 69),
+    (211, 36, 'Event Service Staff - A', '../assets/Images/AttireImages/Images6/image2a.jpg', 200.00, 'Event Service Staff A', 40),
+    (212, 37, 'Event Service Staff - B', '../assets/Images/AttireImages/Images6/image2b.jpg', 220.00, 'Event Service Staff B', 40),
+    (213, 38, 'Event Service Staff - C', '../assets/Images/AttireImages/Images6/image2c.jpg', 240.00, 'Event Service Staff C', 40),
+    (214, 39, 'Event Service Staff - D', '../assets/Images/AttireImages/Images6/image2d.jpg', 260.00, 'Event Service Staff D', 40),
+    (215, 40, 'Event Service Staff - E', '../assets/Images/AttireImages/Images6/image2e.jpg', 280.00, 'Event Service Staff E', 40),
 
-    (216, 41, 'Baby Sitting Service - A', '../assets/Images/AttireImages/Images6/image3a.jpg', 200.00, 'Baby Sitting Service A', 70),
-    (217, 42, 'Baby Sitting Service - B', '../assets/Images/AttireImages/Images6/image3b.jpg', 220.00, 'Baby Sitting Service B', 70),
-    (218, 43, 'Baby Sitting Service - C', '../assets/Images/AttireImages/Images6/image3c.jpg', 240.00, 'Baby Sitting Service C', 70),
-    (219, 44, 'Baby Sitting Service - D', '../assets/Images/AttireImages/Images6/image3d.jpg', 260.00, 'Baby Sitting Service D', 70),
-    (220, 45, 'Baby Sitting Service - E', '../assets/Images/AttireImages/Images6/image3e.jpg', 280.00, 'Baby Sitting Service E', 70),
+    (216, 41, 'Baby Sitting Service - A', '../assets/Images/AttireImages/Images6/image3a.jpg', 200.00, 'Baby Sitting Service A', 41),
+    (217, 42, 'Baby Sitting Service - B', '../assets/Images/AttireImages/Images6/image3b.jpg', 220.00, 'Baby Sitting Service B', 41),
+    (218, 43, 'Baby Sitting Service - C', '../assets/Images/AttireImages/Images6/image3c.jpg', 240.00, 'Baby Sitting Service C', 41),
+    (219, 44, 'Baby Sitting Service - D', '../assets/Images/AttireImages/Images6/image3d.jpg', 260.00, 'Baby Sitting Service D', 41),
+    (220, 45, 'Baby Sitting Service - E', '../assets/Images/AttireImages/Images6/image3e.jpg', 280.00, 'Baby Sitting Service E', 41),
 
-    (221, 46, 'Cooking Team - A', '../assets/Images/AttireImages/Images6/image4a.jpg', 200.00, 'Cooking Team A', 71),
-    (222, 47, 'Cooking Team - B', '../assets/Images/AttireImages/Images6/image4b.jpg', 220.00, 'Cooking Team B', 71),
-    (223, 48, 'Cooking Team - C', '../assets/Images/AttireImages/Images6/image4c.jpg', 240.00, 'Cooking Team C', 71),
-    (224, 49, 'Cooking Team - D', '../assets/Images/AttireImages/Images6/image4d.jpg', 260.00, 'Cooking Team D', 71),
-    (225, 50, 'Cooking Team - E', '../assets/Images/AttireImages/Images6/image4e.jpg', 280.00, 'Cooking Team E', 71);
+    (221, 46, 'Cooking Team - A', '../assets/Images/AttireImages/Images6/image4a.jpg', 200.00, 'Cooking Team A', 42),
+    (222, 47, 'Cooking Team - B', '../assets/Images/AttireImages/Images6/image4b.jpg', 220.00, 'Cooking Team B', 42),
+    (223, 48, 'Cooking Team - C', '../assets/Images/AttireImages/Images6/image4c.jpg', 240.00, 'Cooking Team C', 42),
+    (224, 49, 'Cooking Team - D', '../assets/Images/AttireImages/Images6/image4d.jpg', 260.00, 'Cooking Team D', 42),
+    (225, 50, 'Cooking Team - E', '../assets/Images/AttireImages/Images6/image4e.jpg', 280.00, 'Cooking Team E', 42);
 
 -- Insert products for "Photography & Videography" into the product table with specific user
 INSERT INTO `product` (`product_id`, `User_Id`, `Name`, `photo`, `price`, `discription`, `theme_id`) VALUES
@@ -674,70 +674,6 @@ INSERT INTO `product` (`product_id`, `User_Id`, `Name`, `photo`, `price`, `discr
     (150, 30, 'Take The Loveliest Picture Of Your Baby - E', '../assets/Images/PhotographyImages/image5e.jpg', 280.00, 'Take The Loveliest Picture Of Your Baby E', 5);
 
 COMMIT;
+
 -- Update theme IDs for existing products
 
-UPDATE `product` SET `theme_id` = 64 WHERE `product_id` = 151;
-UPDATE `product` SET `theme_id` = 64 WHERE `product_id` = 152;
-UPDATE `product` SET `theme_id` = 64 WHERE `product_id` = 153;
-UPDATE `product` SET `theme_id` = 64 WHERE `product_id` = 154;
-UPDATE `product` SET `theme_id` = 64 WHERE `product_id` = 155;
-
-UPDATE `product` SET `theme_id` = 65 WHERE `product_id` = 156;
-UPDATE `product` SET `theme_id` = 65 WHERE `product_id` = 157;
-UPDATE `product` SET `theme_id` = 65 WHERE `product_id` = 158;
-UPDATE `product` SET `theme_id` = 65 WHERE `product_id` = 159;
-UPDATE `product` SET `theme_id` = 65 WHERE `product_id` = 160;
-
-UPDATE `product` SET `theme_id` = 66 WHERE `product_id` = 161;
-UPDATE `product` SET `theme_id` = 66 WHERE `product_id` = 162;
-UPDATE `product` SET `theme_id` = 66 WHERE `product_id` = 163;
-UPDATE `product` SET `theme_id` = 66 WHERE `product_id` = 164;
-UPDATE `product` SET `theme_id` = 66 WHERE `product_id` = 165;
-
-UPDATE `product` SET `theme_id` =67 WHERE `product_id` = 166;
-UPDATE `product` SET `theme_id` =67 WHERE `product_id` = 167;
-UPDATE `product` SET `theme_id` =67 WHERE `product_id` = 168;
-UPDATE `product` SET `theme_id` =67 WHERE `product_id` = 169;
-UPDATE `product` SET `theme_id` =67 WHERE `product_id` = 170;
-
-UPDATE `product` SET `theme_id` =68 WHERE `product_id` = 171;
-UPDATE `product` SET `theme_id` =68 WHERE `product_id` = 172;
-UPDATE `product` SET `theme_id` =68 WHERE `product_id` = 173;
-UPDATE `product` SET `theme_id` =68 WHERE `product_id` = 174;
-UPDATE `product` SET `theme_id` =68 WHERE `product_id` = 175;
-
-UPDATE `product` SET `theme_id` =69 WHERE `product_id` = 176;
-UPDATE `product` SET `theme_id` =69 WHERE `product_id` = 177;
-UPDATE `product` SET `theme_id` =69 WHERE `product_id` = 178;
-UPDATE `product` SET `theme_id` =69 WHERE `product_id` = 179;
-UPDATE `product` SET `theme_id` =69 WHERE `product_id` = 180;
-
-UPDATE `product` SET `theme_id` =70 WHERE `product_id` = 181;
-UPDATE `product` SET `theme_id` =70 WHERE `product_id` = 182;
-UPDATE `product` SET `theme_id` =70 WHERE `product_id` = 183;
-UPDATE `product` SET `theme_id` =70 WHERE `product_id` = 184;
-UPDATE `product` SET `theme_id` =70 WHERE `product_id` = 185;
-
-UPDATE `product` SET `theme_id` =71 WHERE `product_id` = 186;
-UPDATE `product` SET `theme_id` =71 WHERE `product_id` = 187;
-UPDATE `product` SET `theme_id` =71 WHERE `product_id` = 188;
-UPDATE `product` SET `theme_id` =71 WHERE `product_id` = 189;
-UPDATE `product` SET `theme_id` =71 WHERE `product_id` = 190;
-
-UPDATE `product` SET `theme_id` =72 WHERE `product_id` = 191;
-UPDATE `product` SET `theme_id` =72 WHERE `product_id` = 192;
-UPDATE `product` SET `theme_id` =72 WHERE `product_id` = 193;
-UPDATE `product` SET `theme_id` =72 WHERE `product_id` = 194;
-UPDATE `product` SET `theme_id` =72 WHERE `product_id` = 195;
-
-UPDATE `product` SET `theme_id` =73 WHERE `product_id` = 196;
-UPDATE `product` SET `theme_id` =73 WHERE `product_id` = 197;
-UPDATE `product` SET `theme_id` =73 WHERE `product_id` = 198;
-UPDATE `product` SET `theme_id` =73 WHERE `product_id` = 199;
-UPDATE `product` SET `theme_id` =73 WHERE `product_id` = 200;
-
-UPDATE `product` SET `theme_id` =74 WHERE `product_id` = 201;
-UPDATE `product` SET `theme_id` =74 WHERE `product_id` = 202;
-UPDATE `product` SET `theme_id` =74 WHERE `product_id` = 203;
-UPDATE `product` SET `theme_id` =74 WHERE `product_id` = 204;
-UPDATE `product` SET `theme_id` =74 WHERE `product_id` = 205;
