@@ -135,7 +135,7 @@ include '../components/header.php';
               data-img="../assets/Images/GourmetImages/Images1/img7.jpg">
               <img src="../assets/Images/GourmetImages/Images1/img7.jpg" />
                  <div class="overlay">
-                 <h3>Order Mkhebez Dziriet</h3>
+                 <h3>Order Dziriet</h3>
                  
 
                  <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
@@ -156,9 +156,7 @@ include '../components/header.php';
 
 
 
-               <a href="javascript:void(0);" class="button-explore-details" >Explore Details</a>
-               </div>
-           </div>
+               
 
            <div class="card" onclick="openPopup(72)" data-title="Robe blanche" 
             data-img="../assets/Images/GourmetImages/Images1/img9.jpg">
