@@ -212,8 +212,14 @@ include '../components/header.php';
           </ul>
           <div class="provider-tab-content" id="provider-tab-content">
             <!-- Dynamic content will be injected here -->
-          </div>
-          <div class="message-section">
+            <div class="comment">
+    <div class="user-info">
+        <img src="../assets/Images/photos/account.png" alt="John Doe" class="user-photo">
+        <span class="user-name">John Doe</span>
+    </div>
+    <p class="comment-text">This is a sample comment.</p>
+</div></div>
+          
             <button class="purchase-button" onclick="window.open('https://www.adahabya.com', '_blank')">
                 Purchase
             </button>
