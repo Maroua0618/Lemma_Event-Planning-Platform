@@ -30,7 +30,7 @@
 
 
 
-                <div class="card" onclick="openPopup(0)"
+                <div class="card" onclick="openPopup(59)"
 
 
                     data-img="../assets/Images/DecorImages/Images2/img1.jpg">
@@ -50,7 +50,7 @@
                 </div>
 
 
-                <div class="card" onclick="openPopup(1)"
+                <div class="card" onclick="openPopup(60)"
 
 
                     data-img="../assets/Images/DecorImages/Images2/img2.jpg">
@@ -69,7 +69,7 @@
 
 
 
-                <div class="card" onclick="openPopup(2)"
+                <div class="card" onclick="openPopup(61)"
 
 
 
@@ -94,7 +94,7 @@
 
 
 
-                <div class="card" onclick="openPopup(3)"
+                <div class="card" onclick="openPopup(62)"
                     data-img="../assets/Images/DecorImages/Images2/img4.jpg">
                     <img src="../assets/Images/DecorImages/Images2/img4.jpg" alt="Clothes" />
                     <div class="overlay">
@@ -105,7 +105,7 @@
                     </div>
                 </div>
 
-                <div class="card" onclick="openPopup(4)" data-title="Luxurious Ballroom Wedding Décor"
+                <div class="card" onclick="openPopup(63)" data-title="Luxurious Ballroom Wedding Décor"
                     data-img="../assets/Images/DecorImages/Images2/img5.jpg">
                     <img src="../assets/Images/DecorImages/Images2/img5.jpg" alt="Event Location" />
                     <div class="overlay">
