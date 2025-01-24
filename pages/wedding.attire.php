@@ -195,33 +195,7 @@ include '../components/header.php';
             <button class="purchase-button" onclick="window.open('https://www.adahabya.com', '_blank')">
                 Purchase
             </button>
-            <script>
-// Define the service ID (e.g., 17 for Birthday Attire)
-const serviceId = 5;
-
-// Fetch products for the specified service ID
-fetch(`../pages/fetch_products.php?service_id=${serviceId}`)
-    .then(response => {
-        if (!response.ok) {
-            throw new Error('Network response was not ok');
-        }
-        return response.json();
-    })
-    .then(data => {
-        // Populate the services array
-        window.services = data.map((product, index) => ({
-            name: product.Name,
-            price: `$${product.price}`,
-            image: product.photo,
-            rating: 0,
-            productId: product.product_id
-        }));
-        console.log("Services array:", window.services); // Debugging
-    })
-    .catch(error => {
-        console.error('Error fetching products:', error);
-    });
-</script>
+            
         </div>
         
         
