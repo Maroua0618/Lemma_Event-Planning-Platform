@@ -38,9 +38,10 @@ function closePopup() {
     document.getElementById('overlay').style.display = 'none'; // Hide overlay
   }
  // Updated services.js with database integration
-async function rateService(stars, itemIndex, providerIndex) {
+ async function rateService(stars, providerIndex) {
     try {
-        const productId = services[itemIndex][providerIndex].productId; // You'll need to add this to your services array
+        // Directly access the product ID from the services array
+        const productId = window.services[providerIndex].productId;
         
         const response = await fetch('handle_rating.php', {
             method: 'POST',
@@ -50,34 +51,74 @@ async function rateService(stars, itemIndex, providerIndex) {
             body: JSON.stringify({
                 action: 'add_feedback',
                 product_id: productId,
-                comment: stars.toString() // Store rating as a comment
+                comment: stars.toString()
             })
         });
 
         const data = await response.json();
         
         if (data.success) {
-            // Update visual feedback
-            let starElements = document.querySelectorAll(`#rating-item-${itemIndex}-${providerIndex} .star`);
+            // Update visual star rating
+            let starElements = document.querySelectorAll(`#rating-item-${providerIndex} .star`);
             starElements.forEach((star, i) => {
                 star.classList.toggle('selected', i < stars);
             });
             
             // Update the service's rating in the local array
-            services[itemIndex][providerIndex].rating = stars;
+            window.services[providerIndex].rating = stars;
             
-            // Reload all feedback for this product
-            await loadProductFeedback(productId, itemIndex, providerIndex);
+            // Reload product feedback
+            await loadProductFeedback(productId, providerIndex);
         } else {
             throw new Error(data.error || 'Failed to submit rating');
         }
     } catch (error) {
+        console.error('Rating submission error:', error);
         alert('Error submitting rating: ' + error.message);
     }
 }
 
-async function submitComment(itemIndex, providerIndex) {
-    const commentInput = document.getElementById(`comment-${itemIndex}-${providerIndex}`);
+async function loadProductFeedback(productId, providerIndex) {
+    try {
+        const response = await fetch('handle_rating.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                action: 'get_feedback',
+                product_id: productId
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            // Update comments list
+            const commentsList = document.getElementById(`comments-list-${providerIndex}`);
+            commentsList.innerHTML = data.comments.map(comment => `
+                <div class="comment">
+                    <div class="user-info">
+                        <img src="${comment.Photo || '../assets/Images/photos/account.png'}" alt="${comment.Name}" class="user-photo">
+                        <span class="user-name">${comment.Name}</span>
+                    </div>
+                    <p class="comment-text">${comment.comment}</p>
+                </div>
+            `).join('');
+            
+            // Update rating display
+            const ratingDisplay = document.getElementById(`rating-display-${providerIndex}`);
+            if (ratingDisplay && data.rating_stats) {
+                ratingDisplay.textContent = `Average Rating: ${data.rating_stats.average_rating} (${data.rating_stats.total_ratings} ratings)`;
+            }
+        }
+    } catch (error) {
+        console.error('Error loading feedback:', error);
+    }
+}
+
+async function submitComment(providerIndex) {
+    const commentInput = document.getElementById(`comment-${providerIndex}`);
     const commentText = commentInput.value.trim();
     
     if (!commentText) {
@@ -86,7 +127,7 @@ async function submitComment(itemIndex, providerIndex) {
     }
     
     try {
-        const productId = services[itemIndex][providerIndex].productId;
+        const productId = window.services[providerIndex].productId;
         
         const response = await fetch('handle_rating.php', {
             method: 'POST',
@@ -106,19 +147,20 @@ async function submitComment(itemIndex, providerIndex) {
             // Clear input
             commentInput.value = '';
             
-            // Reload all feedback
-            await loadProductFeedback(productId, itemIndex, providerIndex);
+            // Reload product feedback
+            await loadProductFeedback(productId, providerIndex);
         } else {
             throw new Error(data.error || 'Failed to submit comment');
         }
     } catch (error) {
+        console.error('Comment submission error:', error);
         alert('Error submitting comment: ' + error.message);
     }
 }
 
-async function loadProductFeedback(productId, itemIndex, providerIndex) {
+async function loadProductFeedback(productId, providerIndex) {
     try {
-        const response = await fetch('../../pages/handle_rating.php', {
+        const response = await fetch('handle_rating.php', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -133,7 +175,7 @@ async function loadProductFeedback(productId, itemIndex, providerIndex) {
         
         if (data.success) {
             // Update comments list
-            const commentsList = document.getElementById(`comments-list-${itemIndex}-${providerIndex}`);
+            const commentsList = document.getElementById(`comments-list-${providerIndex}`);
             commentsList.innerHTML = data.comments.map(comment => `
                 <div class="comment">
                     <div class="user-info">
@@ -146,7 +188,7 @@ async function loadProductFeedback(productId, itemIndex, providerIndex) {
             
             // Update rating display if available
             if (data.rating_stats) {
-                const ratingDisplay = document.getElementById(`rating-display-${itemIndex}-${providerIndex}`);
+                const ratingDisplay = document.getElementById(`rating-display-${providerIndex}`);
                 if (ratingDisplay) {
                     ratingDisplay.textContent = `Average Rating: ${data.rating_stats.average_rating} (${data.rating_stats.total_ratings} ratings)`;
                 }
@@ -157,9 +199,11 @@ async function loadProductFeedback(productId, itemIndex, providerIndex) {
     }
 }
 
+
+
 // Modify your generateProviderTabs function to include the productId
 function generateProviderTabs() {
-    console.log("Services array:", window.services); // Debug: Log the entire services array
+    console.log("Services array:", window.services);
 
     if (!window.services || !Array.isArray(window.services)) {
         console.error("Services array is not defined or is not an array.");
@@ -171,7 +215,6 @@ function generateProviderTabs() {
     providerTabList.innerHTML = '';
     providerTabContent.innerHTML = '';
 
-    // Use window.services directly (it's already an array)
     window.services.forEach((service, providerIndex) => {
         providerTabList.innerHTML += `
             <li><button onclick="showProvider(${providerIndex})">${service.name}</button></li>`;
@@ -204,17 +247,23 @@ function generateProviderTabs() {
                 </div>
             </div>`;
     });
+
+    // Load feedback for first service when tabs are generated
+    if (window.services.length > 0) {
+        loadProductFeedback(window.services[0].productId, 0);
+    }
 }
-  
+
+// Modify showProvider to load feedback when switching tabs
 function showProvider(providerIndex) {
-    console.log("Showing provider:", providerIndex); // Debug: Log the provider index
+    console.log("Showing provider:", providerIndex);
 
     if (!window.services || !Array.isArray(window.services)) {
         console.error("Services array is not defined or is not an array.");
         return;
     }
 
-    const selectedService = window.services[providerIndex]; // Access the provider directly
+    const selectedService = window.services[providerIndex];
     if (!selectedService) {
         console.error("No service found at index:", providerIndex);
         return;
@@ -237,8 +286,10 @@ function showProvider(providerIndex) {
             button.classList.add('active');
         }
     });
-}
 
+    // Load feedback for the selected provider
+    loadProductFeedback(selectedService.productId, providerIndex);
+}
   
   function showPopup() {
     document.getElementById('popup').style.display = 'flex';
