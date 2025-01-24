@@ -137,13 +137,7 @@ include '../components/header.php';
             </p> 
 
           <span class="close" onclick="closePopup()">&times;</span>
-          <div class="date-location">
-                <label for="service-dates">Select Dates:</label>
-                <input type="date" id="start-date" onchange="calculatePrice()">
-                <input type="date" id="end-date" onchange="calculatePrice()">
-                <label for="service-location">Enter Location:</label>
-                <input id="service-location" type="text" placeholder="Enter location">
-            </div>
+          
           <p id="popup-desc"></p>
           <ul class="provider-tab-list" id="provider-tab-list">
           </ul>

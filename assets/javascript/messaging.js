@@ -41,13 +41,22 @@ const createMessageElement = (content, ...classes) => {
 
 const generateBotResponse = async (incomingMessageDiv) => {
     const messageElement = incomingMessageDiv.querySelector(".message-text");
-    chatHistory.push({
-        role: "user",
-        parts: [{ text: userData.message || "" }, ...(userData.file.data ? [{ inline_data: userData.file }] : [])]
-    });
+    const requestParts = [{ text: userData.message || "" }];
+
+    if (userData.file.data) {
+        requestParts.push({ 
+            inline_data: {
+                mime_type: userData.file.mime_type,
+                data: userData.file.data
+            }
+        });
+    }
 
     let requestBody = {
-        contents: chatHistory
+        contents: [{
+            role: "user",
+            parts: requestParts
+        }]
     };
 
     try {

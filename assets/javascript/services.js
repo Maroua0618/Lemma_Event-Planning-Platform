@@ -29,7 +29,14 @@ function openPopup(themeId) {
             console.error('Error fetching products:', error);
         });
 }
-  
+function closePopup() {
+    const popup = document.getElementById('popup');
+    popup.style.opacity = 0; // Start fade out
+    setTimeout(() => {
+        popup.style.display = 'none'; // Hide the popup after fading out
+    }, 300); // Duration of fade out
+    document.getElementById('overlay').style.display = 'none'; // Hide overlay
+  }
  // Updated services.js with database integration
 async function rateService(stars, itemIndex, providerIndex) {
     try {
