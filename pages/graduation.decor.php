@@ -40,7 +40,7 @@
                     <div class="overlay">
 
                         <h3>Enchanting Outdoor Graduation Décor</h3>
-                        
+
 
 
                         <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
@@ -59,7 +59,7 @@
 
                     <div class="overlay">
                         <h3>Elegant Home Graduation Décor</h3>
-                        
+
 
                         <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
 
@@ -80,7 +80,7 @@
                     <div class="overlay">
 
                         <h3>Garden Graduation Décor</h3>
-                        
+
 
 
                         <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
@@ -99,7 +99,7 @@
                     <img src="../assets/Images/DecorImages/Images2/img4.jpg" alt="Clothes" />
                     <div class="overlay">
                         <h3>Modern Indoor Graduation Décor</h3>
-                        
+
 
                         <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
                     </div>
@@ -110,7 +110,7 @@
                     <img src="../assets/Images/DecorImages/Images2/img5.jpg" alt="Event Location" />
                     <div class="overlay">
                         <h3>Luxurious Ballroom Graduation Décor</h3>
-                        
+
 
                         <a href="javascript:void(0);" class="button-explore-details">Explore Details</a>
                     </div>
@@ -142,9 +142,12 @@
             <div class="provider-tab-content" id="provider-tab-content">
             </div>
             <div class="message-section">
-                <button class="purchase-button" onclick="window.open('https://www.adahabya.com', '_blank')">
+
+                <button class="purchase-button" onclick="window.open('purchase.php', '_self')">
                     Purchase
                 </button>
+
+
                 <script>
                     let services = Array.from({
                         length: 5

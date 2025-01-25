@@ -165,10 +165,10 @@
                 <!-- Dynamic content will be injected here -->
             </div>
             <div class="message-section">
-                <button class="purchase-button" onclick="window.open('https://www.adahabya.com', '_blank')">
+                <button class="purchase-button" onclick="window.open('purchase.php', '_self')">
                     Purchase
                 </button>
-                
+
             </div>
 
 
